@@ -1,0 +1,28 @@
+第四回ハイパースプラ大会アプリ 公開手順
+
+【1】データベースを作る（Firebase・無料）
+ 1. https://console.firebase.google.com/ を開き、Googleアカウントでログイン
+ 2. 「プロジェクトを作成」→ 名前（例: hyper-spla）→ Googleアナリティクスはオフでよい → 作成
+ 3. 左メニュー「構築」→「Realtime Database」→「データベースを作成」
+ 4. 場所は「シンガポール（asia-southeast1）」→「テストモードで開始」→ 有効にする
+ 5. 「ルール」タブを開き、中身を下の内容に置きかえて「公開」
+    {
+      "rules": {
+        "hs4": { ".read": true, ".write": true }
+      }
+    }
+ 6. 「データ」タブの上に出ているURL（https://〜.firebasedatabase.app）をコピー
+
+【2】config.js にURLを貼る
+ config.js をメモ帳などで開き、 window.HS_DB = ""; の "" の中に【1】-6のURLを貼って保存
+ 例: window.HS_DB = "https://hyper-spla-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+【3】サイトとして公開する（Netlify・無料）
+ 1. https://app.netlify.com/drop を開く（無料アカウントを作ってログイン）
+ 2. この hyper-spla フォルダごとドラッグ＆ドロップ
+ 3. 出てきたURL（https://〜.netlify.app）が大会アプリのアドレス。参加者に共有
+ ※ あとで直すときは、Netlifyのサイト画面「Deploys」に同じフォルダをもう一度ドロップ
+
+【4】動作確認
+ 運営で入室 → 設定 → 「途中まで進んだデモを入れる」で試す → 本番前に「すべてリセット」
+ 入室IDは 設定 で変更できます（初期値 HYPER4）
