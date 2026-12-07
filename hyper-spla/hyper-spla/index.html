@@ -112,7 +112,7 @@ button{font:inherit;color:inherit}
 .sx-tx{min-width:0}
 .sx-k{display:inline-block;font:400 clamp(10px,1.4vw,13px) "Mochiy Pop One",sans-serif;letter-spacing:.3em;color:#1a1030;background:linear-gradient(90deg,#b8860b,#f5c542,#fff3b0,#f5c542,#b8860b);background-size:200% 100%;animation:goldsh 4s linear infinite;padding:4px 12px;border-radius:4px}
 .sx-n{margin:10px 0 6px;font:400 clamp(44px,9vw,96px)/1.05 "Mochiy Pop One",sans-serif;overflow-wrap:anywhere;background:linear-gradient(180deg,#ffffff 0%,#fff3b0 35%,#f5c542 60%,#c98d0c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #120c2e) drop-shadow(0 0 18px rgba(245,197,66,.55))}
-.sx-r{margin:0}.sx-r span{display:inline-block;font:400 clamp(14px,2vw,20px) "Mochiy Pop One",sans-serif;padding:4px 16px;border-radius:99px;background:linear-gradient(90deg,#ff4fa3,#a347ff);box-shadow:0 0 18px rgba(255,79,163,.6)}
+.sx-r{margin:4px 0 0}
 .sx-ev{margin:12px 0 0;font-weight:800;color:#d9ccff;letter-spacing:.08em}
 .stlive{display:inline-block;margin-top:14px;font-weight:800;font-size:14px;color:#fff;background:#ff2d55;padding:6px 14px;border-radius:99px;text-decoration:none;box-shadow:0 0 0 3px rgba(255,45,85,.3)}
 .sx-sib{margin-top:16px}
@@ -162,6 +162,53 @@ button{font:inherit;color:inherit}
 .scd .qk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 .sx-sib a{width:60px;height:60px;padding:0;border-radius:50%;border:3px solid transparent}.sx-sib a.on{border-color:#f5c542}.sx-sib .sfp{width:100%}
 .sx-sib .sfph>*,.scd header .sfph>*{display:none}
+/* role logos */
+.rlgs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.sx-r .rlgs{justify-content:flex-start}
+.rlg{--g1:#ff4fa3;--g2:#a347ff;display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:99px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:2px solid #fff3b0;box-shadow:0 0 0 2px #120c2e,0 0 14px color-mix(in srgb,var(--g1) 70%,transparent);transform:skew(-6deg)}
+.rlg>*{transform:skew(6deg)}
+.rlg svg{width:20px;height:20px;padding:3px;border-radius:50%;background:#120c2e;fill:none;stroke:#fff3b0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rlg span{display:grid;line-height:1.05;font:400 12px "Mochiy Pop One",sans-serif;white-space:nowrap}
+.rlg small{font:800 7px "M PLUS Rounded 1c",sans-serif;letter-spacing:.2em;opacity:.85}
+.rlg.big{padding:5px 16px 5px 6px}.rlg.big svg{width:34px;height:34px;padding:6px}.rlg.big span{font-size:clamp(14px,2.2vw,20px)}.rlg.big small{font-size:9px}
+.rlg.r1{--g1:#ff3b5c;--g2:#ff9206}.rlg.r2{--g1:#00c2ff;--g2:#3d5bff}.rlg.r3{--g1:#5fe08a;--g2:#00a88f}.rlg.r4{--g1:#f5c542;--g2:#e07a00}.rlg.r5{--g1:#ff6fb5;--g2:#b04bff}
+/* 配信中 badge */
+.onair{position:absolute;z-index:3;top:-8px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font:800 11px/1 "M PLUS Rounded 1c",sans-serif;color:#fff;background:#ff2d55;padding:4px 8px;border-radius:99px;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.35),0 0 12px rgba(255,45,85,.6)}
+.onair i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.pc .onair{top:-6px}.stc{position:relative}.stc .onair{top:4px}
+.pfw{position:relative;display:inline-block}.pfw .onair{top:-10px;font-size:13px;padding:5px 12px}
+.sx-ring .onair{top:2px;font-size:14px;padding:6px 14px}
+.sfph.off{border-style:solid;background:radial-gradient(circle,#ff2d55,#7a0020)}.sfph.off b{color:#fff}
+/* who picker */
+.wpbox{max-height:420px;overflow:auto;border:2px solid #ddd;border-radius:10px;padding:10px;background:#fafafa}
+.wph{margin:6px 0;font-weight:800;font-size:13px;display:inline-block;padding:2px 10px;border-radius:4px;color:#fff}.wph.sop{background:#1d0f4a;color:#f5c542}.wph.sme{background:#333}
+.wpt{margin:6px 0 10px;padding:6px;border-left:6px solid var(--c)}.wpt>small{font-weight:800;font-size:12px}
+.wpr{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:6px}
+.wp{position:relative;display:grid;justify-items:center;gap:4px;padding:12px 4px 6px;border:2px solid #ddd;border-radius:10px;background:#fff;cursor:pointer;font-size:12px;text-align:center}
+.wp input{position:absolute;opacity:0;pointer-events:none}
+.wp b{font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+.wpi{position:relative;display:block;width:52px;height:52px}
+.wpi img,.wpi .sfp{width:52px;height:52px;object-fit:cover;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #ccc}
+.wpi .sfph>*{display:none}.wpi .sfph.off>b{display:block;font-size:10px}
+.wp .onair{top:-14px;font-size:9px;padding:2px 6px}
+.wp:has(input:checked){border-color:var(--k);background:#fff8d6;box-shadow:0 0 0 3px #f5c542}
+.wp:has(input:checked) .wpi img,.wp:has(input:checked) .wpi .sfp{box-shadow:0 0 0 3px #f5c542}
+.wpme{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--c) 25%,#fff);border:2px solid var(--c)}
+.wpme .wpi{width:60px;height:60px}.wpme .wpi img{width:60px;height:60px}.wpme span{display:grid}.wpme small{font-weight:800;color:#555;font-size:12px}
+/* stream cards v2 */
+.sci{position:relative;flex:none;width:44px;height:44px}.sci img,.sci .sfp{width:44px!important;height:44px!important;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.sci .onair{top:-10px;font-size:8px;padding:2px 5px}
+.scd header{padding:12px 8px 8px}
+.scn{display:grid;min-width:0}
+.sc-say{margin:0;font-weight:800;font-size:14px}
+.scd.sop{background:#fff8e1}
+.sgrid.sop{margin-top:14px}
+.soff .scd{color:var(--k)}
+.soff .scd header small{color:#1a1030}.soff .scd header{margin:-12px -12px 0}
+.stc .rlgs{gap:4px;width:100%}.stc .rlg{transform:none;max-width:100%;padding:2px 8px 2px 3px;gap:4px}.stc .rlg>*{transform:none}.stc .rlg span{white-space:normal;overflow-wrap:anywhere;font-size:11px;text-align:left}.stc .rlg svg{width:18px;height:18px}
+@media(max-width:560px){.stc .rlg span{font-size:9px}.stc .rlg svg{width:15px;height:15px;padding:2px}.rlg.big span{font-size:13px}.rlg.big svg{width:28px;height:28px}}
+@media(max-width:700px){.sx-r .rlgs{justify-content:center}}
 </style></head>
 <body>
 <svg id="bgsp" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></svg>
@@ -823,7 +870,7 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
    <li><b>マイチーム</b> で、いまの試合の <b>会場</b> と、自分が <b>出場</b> か <b>お休み</b> かを確認します。全試合のお休みは <b>リザーブ</b> 画面にあります。</li>
    <li>ステージ・ルールが決まると、右上のベルに通知が届きます。</li>
    <li>黄色い <b>「準備してください」</b> が出たら、書かれた会場（例：オモテα）に移動します。</li>
-   <li><b>順位</b> タブで、全チームのポイントが見られます。</li><li><b>選手</b> タブで全員のプロフィール（もち武器・注目選手とその理由・アピールポイント・最近はまっていること・意気込み）が見られます。自分のプロフィールは <b>マイチーム</b> の「プロフィールを書く」から書けます。いちばん下には実況・解説の3人も載っています。</li><li><b>配信</b> タブで、YouTube・Twitchで配信している人の画面が見られます。自分も配信するときは、配信ページのURLを登録してください。</li>
+   <li><b>順位</b> タブで、全チームのポイントが見られます。</li><li><b>選手</b> タブで全員のプロフィール（もち武器・注目選手とその理由・アピールポイント・最近はまっていること・意気込み）が見られます。自分のプロフィールは <b>マイチーム</b> の「プロフィールを書く」から書けます。いちばん下には運営スタッフの3人も載っています。</li><li><b>配信</b> タブで、YouTube・Twitchで配信している人の画面が見られます。運営が公開すると見られるようになります。自分も配信するときは、配信ページのURLを登録してください（配信している人のアイコンには「配信中」が付きます）。</li>
   </ol></article>
   <article class="hc2" id="h-ad"><h3><i>運</i>運営の使い方</h3><ol>
    <li><b>運営</b> 画面の「設定」で、運営・リーダー・メンバー（観戦）の3つの入室IDを決めて、それぞれの人に伝えます。</li><li><b>集計</b> 画面で、集計表と同じ形（試合ごとの勝利チーム・ノックアウト・勝ち点、チームごとの合計）を見ながら結果を入力できます。</li>
@@ -929,7 +976,7 @@ const isAdmin=()=>me&&me.kind==="admin";
 const kindName={leader:"リーダー",member:"メンバー",admin:"運営",guest:"観戦・配信"};
 
 /* ---------- state ---------- */
-const S={picks:{},status:{},res:{},fres:{},rep:{},rdy:{},prof:{},str:{},code:DEMO_ID,lcode:DEMO_L,acode:DEMO_A,ppub:false};
+const S={picks:{},status:{},res:{},fres:{},rep:{},rdy:{},prof:{},str:{},spub:false,code:DEMO_ID,lcode:DEMO_L,acode:DEMO_A,ppub:false};
 let mode="init",room=null,peers=[];
 const validPick=(id,v)=>{if(!v||typeof v!=="object")return null;const i0=id.split("_")[0];const g=Number(id.split("_")[1]);if(mById[i0]){if(!(g===0||g===1))return null}else if(FIDS.has(i0)){if(!(g>=0&&g<=2))return null}else return null;
  if(!RULES.includes(v.rule)||!POOL[v.rule].includes(v.stage))return null;const w=v.by==="admin"||by[v.by]?v.by:null;if(!w)return null;return {rule:v.rule,stage:v.stage,by:w,at:Number(v.at)||0}};
@@ -972,14 +1019,14 @@ const seedLocal=()=>{const now=Date.now();return {picks:{"m1_0":{rule:"ガチエ
 /* ---------- 保存：データはページ自体に埋め込み（artifact）。だれでもサインインなしで閲覧でき、書き込みは編集者だけ ---------- */
 const ss={get:(k,d)=>{try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 const readEmbedded=()=>{try{const el=document.getElementById("hs-state");const t=el?el.textContent:"";return t&&t.trim()[0]==="{"?JSON.parse(t):{}}catch(e){return {}}};
-const loadFrom=d=>{d=d||{};S.picks={};S.status={};S.res={};S.fres={};S.rep={};S.rdy={};S.prof={};S.str={};for(const k in d.str||{}){const v=validStr(k,d.str[k]);if(v)S.str[k]=v}for(const k in d.picks||{}){const v=validPick(k,d.picks[k]);if(v)S.picks[k]=v}for(const k in d.res||{}){const v=validRes(d.res[k]);if(v&&mById[k])S.res[k]=v}for(const k in d.fres||{}){const v=validFres(d.fres[k]);if(v&&FIDS.has(k))S.fres[k]=v}for(const k in d.rep||{}){const v=validRep(k,d.rep[k]);if(v)S.rep[k]=v}for(const k in d.rdy||{}){const v=validRdy(k,d.rdy[k]);if(v)S.rdy[k]=v}for(const k in d.prof||{}){const v=validProf(k,d.prof[k]);if(v)S.prof[k]=v}S.code=cleanCode(d.code)||DEMO_ID;S.lcode=cleanCode(d.lcode)||DEMO_L;S.acode=cleanCode(d.acode)||DEMO_A;S.started=Number(d.started)>0?Number(d.started):0;S.ppub=d.ppub===true};
+const loadFrom=d=>{d=d||{};S.picks={};S.status={};S.res={};S.fres={};S.rep={};S.rdy={};S.prof={};S.str={};for(const k in d.str||{}){const v=validStr(k,d.str[k]);if(v)S.str[k]=v}for(const k in d.picks||{}){const v=validPick(k,d.picks[k]);if(v)S.picks[k]=v}for(const k in d.res||{}){const v=validRes(d.res[k]);if(v&&mById[k])S.res[k]=v}for(const k in d.fres||{}){const v=validFres(d.fres[k]);if(v&&FIDS.has(k))S.fres[k]=v}for(const k in d.rep||{}){const v=validRep(k,d.rep[k]);if(v)S.rep[k]=v}for(const k in d.rdy||{}){const v=validRdy(k,d.rdy[k]);if(v)S.rdy[k]=v}for(const k in d.prof||{}){const v=validProf(k,d.prof[k]);if(v)S.prof[k]=v}S.code=cleanCode(d.code)||DEMO_ID;S.lcode=cleanCode(d.lcode)||DEMO_L;S.acode=cleanCode(d.acode)||DEMO_A;S.started=Number(d.started)>0?Number(d.started):0;S.ppub=d.ppub===true;S.spub=d.spub===true};
 const loadLocal=()=>loadFrom(readEmbedded());
-const snapshot=()=>({picks:S.picks,res:S.res,fres:S.fres,rep:S.rep,rdy:S.rdy,prof:S.prof,str:S.str,code:S.code,lcode:S.lcode,acode:S.acode,ppub:S.ppub,started:S.started||null});
+const snapshot=()=>({picks:S.picks,res:S.res,fres:S.fres,rep:S.rep,rdy:S.rdy,prof:S.prof,str:S.str,code:S.code,lcode:S.lcode,acode:S.acode,ppub:S.ppub,spub:S.spub,started:S.started||null});
 const saveLocal=()=>lsSet("hs-demo4",snapshot());
 let art=null,readOnly=false,tplText=null;
-const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy","str"].forEach(x=>S[x]={});S.started=0;return}if(v===null)delete S[c][k];else S[c][k]=v});
+const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="spub"){S.spub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy","str"].forEach(x=>S[x]={});S.started=0;return}if(v===null)delete S[c][k];else S[c][k]=v});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="started"?S.started===(Number(v)||0):c==="wipe"?["picks","res","fres","rep","rdy","str"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
+const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="spub"?S.spub===!!v:c==="started"?S.started===(Number(v)||0):c==="wipe"?["picks","res","fres","rep","rdy","str"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
 const MARK="__HS_"+"STATE__";
 const getTpl=async()=>{if(tplText)return tplText;try{const r=await fetch("tpl.txt",{cache:"no-store"});if(r.ok){const t=await r.text();if(t.includes(MARK)&&/^<!DOCTYPE html>/i.test(t.trim())){tplText=t;return t}}}catch(e){}return null};
 const buildHTML=t=>t.replace(MARK,JSON.stringify(snapshot()).replace(/</g,"\\u003c"));
@@ -992,7 +1039,7 @@ const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.
 let fbLater=false;addEventListener("focusout",()=>setTimeout(()=>{const ae=document.activeElement;if(fbLater&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){fbLater=false;rerender()}},50));
 const fbSoon=()=>{clearTimeout(fbT);fbT=setTimeout(()=>fbLoad().catch(()=>{}),250)};
 const fbReq=(path,method,body)=>fetch(FB+path+".json",{method,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r});
-const fbSave=async(ps,msg,col)=>{applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,str:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
+const fbSave=async(ps,msg,col)=>{applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="spub")await fbReq("/spub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,str:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
 const fbStart=()=>{mode="fb";setMode();fbLoad().catch(()=>toast("データを読み込めませんでした。通信を確認してください","#ff3b5c"));
  const go=()=>{try{const es=new EventSource(FB+".json");es.addEventListener("put",fbSoon);es.addEventListener("patch",fbSoon);es.onerror=()=>{es.close();setTimeout(go,3000)}}catch(e){setInterval(fbSoon,4000)}};go();
  addEventListener("visibilitychange",()=>{if(!document.hidden)fbSoon()})};
@@ -1021,7 +1068,7 @@ const readyAt=m=>bothReady(m)?Math.max(rdyOf(m,m.a).at,rdyOf(m,m.b).at):null;
 /* 選手プロフィール：profiles/{チーム}_{番号} = {w,fav,ap,hb,msg,at} */
 const pkey=(t,n)=>t.id+"_"+t.mem.indexOf(n);
 const pByKey=k=>{const [tid,i]=String(k).split("_");const t=by[tid];return t&&t.mem[+i]!==undefined?{t,n:t.mem[+i],i:+i}:null};
-const STF=[{n:"おいら",img:"img/st0.webp"},{n:"コンクリ",img:"img/st1.webp"},{n:"ひかり",img:"img/st2.webp"}];const STROLE="実況・解説";
+const STF=[{n:"おいら",img:"img/st0.webp",r:["実況"]},{n:"コンクリ",img:"img/st1.webp",r:["スーパーアシスタント"]},{n:"ひかり",img:"img/st2.webp",r:["デザイン","ロゴ作成","サポート"]}];
 const isStf=k=>/^st_[0-2]$/.test(String(k));const stfOf=k=>isStf(k)?STF[+String(k).slice(3)]:null;
 const stImg=(k,cls)=>{const f=stfOf(k);return `<span class="sfp ${cls||""}"><span class="sfph"><b>PHOTO</b><small>${esc(f.n)}</small></span><img src="${f.img}" alt="" onerror="this.remove()"></span>`};
 const PF=[["w","もち武器",40],["fy","注目した理由",200],["ap","アピールポイント",200],["hb","最近はまっていること",200],["msg","試合に向けての意気込み",200]];
@@ -1350,11 +1397,11 @@ const renderFinal=()=>{const sf1=fObj("sf1"),sf2=fObj("sf2"),fin=fObj("fin");con
 /* ---------- players / profiles ---------- */
 const pubBox=()=>isAdmin()?`<div class="pubbox ${S.ppub?"on":""}"><span><b>プロフィール：${S.ppub?"公開中":"非公開"}</b><small>${S.ppub?"全員が全選手のプロフィールを見られます":"いまは本人と運営だけが見られます。公開すると全員に見えます"}</small></span><button class="btn ${S.ppub?"w":""}" type="button" data-ppub="${S.ppub?0:1}">${S.ppub?"非公開に戻す":"プロフィールを公開する"}</button></div>`:(S.ppub?"":`<div class="pubbox"><span><b>プロフィールは公開前です</b><small>運営が公開するまで、ほかの人のプロフィールは見られません。自分のプロフィールは今のうちに書いておけます（公開まで自分と運営だけが見られます）</small></span></div>`);
 const renderPlayers=()=>{const ord=myTeam()?[by[myTeam()],...T.filter(t=>t.id!==myTeam())]:T;
- $("pl").innerHTML=pubBox()+ord.map(t=>`<section class="rost" style="${tv(t)}"><header>${tbg(t)}${sq(t)}<span><span class="tn">${esc(t.name)}</span><small>${esc(t.sub)}</small></span></header><div class="rgrid">${t.mem.map((n,i)=>{const k=t.id+"_"+i,pf=profOf(k);return `<a class="pc" href="#${phash(k)}">${im(n)}<span class="tag">${esc(lab(t,n))}</span>${i===0?`<em class="ldr">リーダー</em>`:""}<small>${profVis(k)?(pf.w?esc(pf.w):"もち武器：未入力"):"公開前"}</small></a>`}).join("")}</div></section>`).join("")+stfSec()};
+ $("pl").innerHTML=pubBox()+ord.map(t=>`<section class="rost" style="${tv(t)}"><header>${tbg(t)}${sq(t)}<span><span class="tn">${esc(t.name)}</span><small>${esc(t.sub)}</small></span></header><div class="rgrid">${t.mem.map((n,i)=>{const k=t.id+"_"+i,pf=profOf(k);return `<a class="pc" href="#${phash(k)}">${onAir(k)}${im(n)}<span class="tag">${esc(lab(t,n))}</span>${i===0?`<em class="ldr">リーダー</em>`:""}<small>${profVis(k)?(pf.w?esc(pf.w):"もち武器：未入力"):"公開前"}</small></a>`}).join("")}</div></section>`).join("")+stfSec()};
 const renderProf=h=>{const k=h.slice(3).replace("-","_");if(isStf(k))return renderStaff(k);const P=pByKey(k);const box=$("pf");if(!P){box.innerHTML=`<div class="ok">選手が見つかりません</div>`;return}
  const {t,n,i}=P,ed=profEdit&&canEditProf(k);const pf=ed&&pfRestore&&pfRestore.k===k?{...profOf(k),...pfRestore}:profOf(k);const fv=pByKey(pf.fav);
  const val=x=>x?esc(x).replace(/\n/g,"<br>"):`<span class="emp">まだ入力されていません</span>`;
- const hero=`<div class="ph" style="${tv(t)}">${tbg(t)}${im(n,"pface")}<div><span class="tag big">${esc(lab(t,n))}</span><div class="pt">${sq(t)}<span><b>${esc(t.name)}</b><small>${esc(t.sub)}${i===0?"・リーダー":""}</small></span></div>${favBy(k)}${S.str[k]?`<a class="stlive" href="#stream">配信あり ▶ 見る</a>`:""}</div></div>`;
+ const hero=`<div class="ph" style="${tv(t)}">${tbg(t)}<span class="pfw">${im(n,"pface")}${onAir(k)}</span><div><span class="tag big">${esc(lab(t,n))}</span><div class="pt">${sq(t)}<span><b>${esc(t.name)}</b><small>${esc(t.sub)}${i===0?"・リーダー":""}</small></span></div>${favBy(k)}${strShown(k)?`<a class="stlive" href="#stream">配信中 ▶ 見る</a>`:""}</div></div>`;
  let body;
  if(!profVis(k)){body=`<div class="pubbox"><span><b>このプロフィールは公開前です</b><small>運営が公開すると見られるようになります</small></span></div>`}
  else if(ed){const opts=T.map(tt=>`<optgroup label="${esc(sn(tt))}">${tt.mem.map((nn,j)=>{const kk=tt.id+"_"+j;return kk===k?"":`<option value="${kk}" ${pf.fav===kk?"selected":""}>${esc(lab(tt,nn))}</option>`}).join("")}</optgroup>`).join("");
@@ -1375,14 +1422,18 @@ const renderProf=h=>{const k=h.slice(3).replace("-","_");if(isStf(k))return rend
  const sib=t.mem.map((nn,j)=>`<a href="#${phash(t.id+"_"+j)}" class="${j===i?"on":""}" title="${esc(lab(t,nn))}">${im(nn)}</a>`).join("");
  box.innerHTML=`<p style="margin:0 0 12px"><a class="btn w" href="#players">← 選手一覧</a></p>${hero}<div class="psib">${sib}</div>${body}`};
 
-/* ---------- 実況・解説（運営）---------- */
-const favBy=k=>{if(!S.ppub&&!isAdmin())return "";const who=STF.map((f,i)=>({f,k:"st_"+i})).filter(x=>(S.prof[x.k]||{}).fav===k);return who.length?`<div class="favby">${who.map(x=>`<a href="#${phash(x.k)}"><i>★</i>${STROLE} <b>${esc(x.f.n)}</b> の注目選手</a>`).join("")}</div>`:""};
-const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL COMMENTARY</span><span class="tn">運営｜${STROLE}</span><small>当日の配信で実況・解説を担当します</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profOf(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${stImg(k)}<span class="stc-n">${esc(f.n)}</span><em>${STROLE}</em><small>${profVis(k)?(fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"):"公開前"}</small></a>`}).join("")}</div></section>`;
+/* ---------- 運営スタッフ ---------- */
+const RLI={"実況":'<path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',"スーパーアシスタント":'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',"デザイン":'<path d="M3 21l3-1 12-12-2-2L4 18zM14 6l2 2M17 3l4 4"/>',"ロゴ作成":'<path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/>',"サポート":'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>'};
+const RLC={"実況":"r1","スーパーアシスタント":"r2","デザイン":"r3","ロゴ作成":"r4","サポート":"r5"};
+const roleB=(r,big)=>`<span class="rlg ${RLC[r]||""} ${big?"big":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${RLI[r]||""}</svg><span><small>STAFF</small>${esc(r)}</span></span>`;
+const roles=(f,big)=>`<span class="rlgs">${f.r.map(r=>roleB(r,big)).join("")}</span>`;
+const favBy=k=>{if(!S.ppub&&!isAdmin())return "";const who=STF.map((f,i)=>({f,k:"st_"+i})).filter(x=>(S.prof[x.k]||{}).fav===k);return who.length?`<div class="favby">${who.map(x=>`<a href="#${phash(x.k)}"><i>★</i>運営 <b>${esc(x.f.n)}</b>（${esc(x.f.r[0])}）の注目選手</a>`).join("")}</div>`:""};
+const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profOf(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}<small>${profVis(k)?(fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"):"公開前"}</small></a>`}).join("")}</div></section>`;
 const renderStaff=k=>{const box=$("pf"),f=stfOf(k),i=+k.slice(3),ed=profEdit&&isAdmin();
  const pf=ed&&pfRestore&&pfRestore.k===k?{...profOf(k),...pfRestore}:profOf(k);const fv=pByKey(pf.fav);
  const hero=`<div class="sx"><div class="sx-rays" aria-hidden="true"></div><div class="sx-spark" aria-hidden="true">${"<i></i>".repeat(14)}</div>
-  <div class="sx-ring">${stImg(k,"big")}</div>
-  <div class="sx-tx"><span class="sx-k">OFFICIAL COMMENTARY</span><h2 class="sx-n">${esc(f.n)}</h2><p class="sx-r"><span>${STROLE}</span></p><p class="sx-ev">第四回 ハイパースプラ大会</p>${S.str[k]||S.str.off?`<a class="stlive" href="#stream">配信を見る ▶</a>`:""}</div></div>`;
+  <div class="sx-ring">${stImg(k,"big")}${onAir(k)}</div>
+  <div class="sx-tx"><span class="sx-k">OFFICIAL STAFF</span><h2 class="sx-n">${esc(f.n)}</h2><p class="sx-r">${roles(f,true)}</p><p class="sx-ev">第四回 ハイパースプラ大会 運営</p>${strShown(k)?`<a class="stlive" href="#stream">配信中 ▶ 見る</a>`:""}</div></div>`;
  let body;
  if(!profVis(k))body=`<div class="pubbox"><span><b>注目選手は公開前です</b><small>運営が公開すると見られるようになります</small></span></div>`;
  else if(ed){const opts=T.map(tt=>`<optgroup label="${esc(sn(tt))}">${tt.mem.map((nn,j)=>{const kk=tt.id+"_"+j;return `<option value="${kk}" ${pf.fav===kk?"selected":""}>${esc(lab(tt,nn))}</option>`}).join("")}</optgroup>`).join("");
@@ -1405,27 +1456,39 @@ const strInfo=raw=>{let x;try{x=new URL(String(raw||"").trim())}catch(e){return 
  if(h==="twitch.tv"){const m=x.pathname.match(/^\/([a-zA-Z0-9_]{3,25})\/?$/);if(m){const c=m[1].toLowerCase();return {p:"tw",u:"https://www.twitch.tv/"+c,ch:c,emb:location.hostname?`https://player.twitch.tv/?channel=${c}&parent=${location.hostname}&autoplay=false`:"",th:`https://static-cdn.jtvnw.net/previews-ttv/live_user_${c}-640x360.jpg`}}return null}
  return null};
 const validStr=(k,v)=>{if(!(k==="off"||isStf(k)||pByKey(k))||!v||typeof v!=="object")return null;const i=strInfo(v.u);return i?{u:i.u,t:typeof v.t==="string"?v.t.slice(0,40):"",at:Number(v.at)||0}:null};
-const strOwner=k=>k==="off"?{n:"公式配信",sub:STROLE,c:"#f5c542",img:`<span class="sfp"><span class="sfph"><b>LIVE</b></span></span>`}:isStf(k)?{n:stfOf(k).n,sub:STROLE,c:"#f5c542",img:stImg(k)}:(()=>{const P=pByKey(k);return {n:lab(P.t,P.n),sub:sn(P.t),c:P.t.c,img:im(P.n)}})();
-const myStrKey=()=>{const t=myTeam()&&by[myTeam()];return t&&me.name&&t.mem.includes(me.name)?pkey(t,me.name):null};
+const myStrKey=()=>{const t=myTeam()&&by[myTeam()];return t&&me&&me.name&&t.mem.includes(me.name)?pkey(t,me.name):null};
+const strShown=k=>!!S.str[k]&&(S.spub||isAdmin()||k===myStrKey());
+const onAir=k=>strShown(k)?`<span class="onair"><i></i>配信中</span>`:"";
+const offIcon=`<span class="sfp"><span class="sfph off"><b>LIVE</b></span></span>`;
+const strOwner=k=>k==="off"?{n:"公式配信",sub:"運営視点",c:"#f5c542",img:offIcon,v:"sop"}:isStf(k)?{n:stfOf(k).n,sub:"運営視点・"+stfOf(k).r.join("・"),c:"#f5c542",img:stImg(k),v:"sop"}:(()=>{const P=pByKey(k);return {n:lab(P.t,P.n),sub:"個人視点・"+sn(P.t),c:P.t.c,img:im(P.n),v:"sme"}})();
 let strSig="";const strOpen=new Set();
 const strEmb=(i,big)=>i.emb?`<div class="se-f ${big?"big":""}"><iframe src="${esc(i.emb)}" title="配信" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:"";
+const pfName=i=>i.p==="yt"?"YouTube":"Twitch";
 const strCard=k=>{const v=S.str[k],i=strInfo(v.u),o=strOwner(k);if(!i)return "";const open=strOpen.has(k)&&i.emb;
- return `<article class="scd" style="--c:${o.c}"><header>${o.img}<span><b>${esc(o.n)}</b><small>${esc(o.sub)}</small></span><em class="pf ${i.p}">${i.p==="yt"?"YouTube":"Twitch"}</em></header>
- ${open?strEmb(i):`<div class="se-th">${i.th?`<img src="${esc(i.th)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${esc(v.t||(i.p==="yt"?"YouTube 配信":"Twitch 配信"))}</span></div>`}
- ${v.t&&open?`<p class="sc-t">${esc(v.t)}</p>`:""}<div class="qk">${i.emb?(open?`<button class="btn w" type="button" data-sclose="${k}">閉じる</button>`:`<button class="btn" type="button" data-sopen="${k}">ここで見る ▶</button>`):`<span class="hint">ここでは再生できないURLです</span>`}<a class="btn w" href="${esc(i.u)}" target="_blank" rel="noopener">${i.p==="yt"?"YouTube":"Twitch"}で開く</a>${isAdmin()||k===myStrKey()?`<button class="btn w" type="button" data-sdel="${k}">削除</button>`:""}</div></article>`};
-const renderStream=()=>{const el=$("strm");const sig=JSON.stringify([S.str,me&&me.kind,me&&me.name,[...strOpen]]);if(sig===strSig&&el.innerHTML)return;strSig=sig;
- const off=S.str.off,oi=off&&strInfo(off.u);const mk=myStrKey();
- const keys=Object.keys(S.str).filter(k=>k!=="off").sort((a,b)=>(isStf(b)-isStf(a))||(S.str[b].at-S.str[a].at));
- const ownOpts=()=>`<option value="off">公式配信（${STROLE}）</option><optgroup label="${STROLE}">${STF.map((f,i)=>`<option value="st_${i}">${esc(f.n)}</option>`).join("")}</optgroup>${T.map(t=>`<optgroup label="${esc(sn(t))}">${t.mem.map((n,j)=>`<option value="${t.id}_${j}">${esc(lab(t,n))}</option>`).join("")}</optgroup>`).join("")}`;
- const form=isAdmin()?`<form id="sform" class="sform"><b>配信を登録する（運営）</b><label>だれの配信<select name="k">${ownOpts()}</select></label><label>配信ページのURL<input name="u" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=… / https://www.twitch.tv/…" required></label><label>ひとこと（なくてもOK）<input name="t" maxlength="40" placeholder="例：〇〇チーム視点"></label><button class="btn" type="submit">登録する</button><p class="hint" id="serr"></p></form>`
-  :mk?`<form id="sform" class="sform" data-k="${mk}"><b>自分の配信を登録する</b><small>YouTubeは配信ページのURL（watch?v=… や youtube.com/live/…）、Twitchはチャンネルのページ（twitch.tv/名前）を貼ってください。</small><label>配信ページのURL<input name="u" type="url" inputmode="url" value="${S.str[mk]?esc(S.str[mk].u):""}" placeholder="https://www.youtube.com/live/… / https://www.twitch.tv/…" required></label><label>ひとこと（なくてもOK）<input name="t" maxlength="40" value="${S.str[mk]?esc(S.str[mk].t):""}" placeholder="例：〇〇視点で配信します"></label><div class="qk"><button class="btn" type="submit">${S.str[mk]?"更新する":"登録する"}</button>${S.str[mk]?`<button class="btn w" type="button" data-sdel="${mk}">削除</button>`:""}</div><p class="hint" id="serr"></p></form>`:"";
- el.innerHTML=`<section class="soff">${oi?`<header><span class="sx-k">OFFICIAL LIVE</span><b>公式配信</b><small>${esc(off.t||STROLE+"：おいら・コンクリ・ひかり")}</small></header>${oi.emb?strEmb(oi,true):""}<div class="qk"><a class="btn" href="${esc(oi.u)}" target="_blank" rel="noopener">${oi.p==="yt"?"YouTube":"Twitch"}で開く</a>${isAdmin()?`<button class="btn w" type="button" data-sdel="off">削除</button>`:""}</div>`:`<header><span class="sx-k">OFFICIAL LIVE</span><b>公式配信</b><small>URLが決まったらここに表示されます</small></header>`}</section>
- ${form}<p class="lbl" style="margin-top:22px">みんなの配信 <small>${keys.length}件</small></p>${keys.length?`<div class="sgrid">${keys.map(strCard).join("")}</div>`:`<div class="ok">まだ登録された配信はありません</div>`}`};
-document.addEventListener("submit",async e=>{if(e.target.id!=="sform")return;e.preventDefault();const f=e.target;const k=isAdmin()?f.elements.k.value:f.dataset.k;if(!k||!(isAdmin()||k===myStrKey()))return;
- const v=validStr(k,{u:f.elements.u.value,t:(f.elements.t.value||"").trim(),at:Date.now()});const er=$("serr");if(!v){if(er)er.textContent="YouTubeかTwitchの配信ページのURLを入れてください";return}
- strSig="";await save([["str",k,v]],"配信を登録しました","#5fe08a");if(isAdmin())f.reset()});
+ return `<article class="scd ${o.v}" style="--c:${o.c}"><header><span class="sci">${o.img}<span class="onair"><i></i>配信中</span></span><span class="scn"><b>${esc(o.n)}</b><small>${esc(o.sub)}</small></span><em class="pf ${i.p}">${pfName(i)}</em></header>
+ <p class="sc-say">${esc(v.t||(o.v==="sop"?"運営視点で配信しています":`${o.n} が配信しています`))}</p>
+ ${open?strEmb(i):`<div class="se-th">${i.th?`<img src="${esc(i.th)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${pfName(i)} で配信中</span></div>`}
+ <div class="qk">${i.emb?(open?`<button class="btn w" type="button" data-sclose="${k}">閉じる</button>`:`<button class="btn" type="button" data-sopen="${k}">ここで見る ▶</button>`):`<span class="hint">ここでは再生できないURLです</span>`}<a class="btn w" href="${esc(i.u)}" target="_blank" rel="noopener">${pfName(i)}で開く</a>${isAdmin()||k===myStrKey()?`<button class="btn w" type="button" data-sdel="${k}">削除</button>`:""}</div></article>`};
+const spubBox=()=>isAdmin()?`<div class="pubbox ${S.spub?"on":""}"><span><b>配信ページ：${S.spub?"公開中":"非公開"}</b><small>${S.spub?"全員が配信を見られます。アイコンに「配信中」が表示されています":"いまは運営と、登録した本人だけが見られます。公開すると全員に見えます"}</small></span><button class="btn ${S.spub?"w":""}" type="button" data-spub="${S.spub?0:1}">${S.spub?"非公開に戻す":"配信を公開する"}</button></div>`:(S.spub?"":`<div class="pubbox"><span><b>配信はまだ公開されていません</b><small>運営が公開すると、運営視点・個人視点の配信が見られるようになります。自分の配信URLは今のうちに登録できます（公開まで自分と運営だけが見られます）</small></span></div>`);
+const whoPick=(sel)=>{const it=(k,img,n)=>`<label class="wp ${S.str[k]?"has":""}"><input type="radio" name="k" value="${k}" ${sel===k?"checked":""} required><span class="wpi">${img}${S.str[k]?`<span class="onair"><i></i>配信中</span>`:""}</span><b>${esc(n)}</b></label>`;
+ return `<div class="wpg"><p class="wph sop">運営視点</p><div class="wpr">${it("off",offIcon,"公式配信")}${STF.map((f,i)=>it("st_"+i,stImg("st_"+i),f.n)).join("")}</div>
+ <p class="wph sme">個人視点</p>${T.map(t=>`<div class="wpt" style="--c:${t.c}"><small>${esc(sn(t))}</small><div class="wpr">${t.mem.map((n,j)=>it(t.id+"_"+j,im(n),lab(t,n))).join("")}</div></div>`).join("")}</div>`};
+const renderStream=()=>{const el=$("strm");const sig=JSON.stringify([S.str,S.spub,me&&me.kind,me&&me.name,[...strOpen]]);if(sig===strSig&&el.innerHTML)return;strSig=sig;
+ const vis=k=>strShown(k)&&strInfo(S.str[k].u);
+ const off=vis("off")?S.str.off:null,oi=off&&strInfo(off.u);const mk=myStrKey();
+ const ops=STF.map((f,i)=>"st_"+i).filter(vis);
+ const mes=Object.keys(S.str).filter(k=>pByKey(k)&&vis(k)).sort((a,b)=>S.str[b].at-S.str[a].at);
+ const form=isAdmin()?`<form id="sform" class="sform"><b>配信を登録する（運営）</b><small>だれの視点かをアイコンから選んでください。「配信中」が付いている人は登録ずみです（選ぶとURLが入ります）。</small><div class="wpbox">${whoPick("")}</div><label>配信ページのURL<input name="u" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=… / https://www.twitch.tv/…" required></label><label>ひとこと（なくてもOK）<input name="t" maxlength="40" placeholder="例：〇〇チーム視点で配信中"></label><button class="btn" type="submit">登録する</button><p class="hint" id="serr"></p></form>`
+  :mk?(()=>{const P=pByKey(mk);return `<form id="sform" class="sform" data-k="${mk}"><b>自分の配信を登録する（個人視点）</b><div class="wpme" style="--c:${P.t.c}"><span class="wpi">${im(P.n)}${S.str[mk]?`<span class="onair"><i></i>配信中</span>`:""}</span><span><b>${esc(lab(P.t,P.n))}</b><small>${esc(sn(P.t))}・個人視点</small></span></div><small>YouTubeは配信ページのURL（watch?v=… や youtube.com/live/…）、Twitchはチャンネルのページ（twitch.tv/名前）を貼ってください。</small><label>配信ページのURL<input name="u" type="url" inputmode="url" value="${S.str[mk]?esc(S.str[mk].u):""}" placeholder="https://www.youtube.com/live/… / https://www.twitch.tv/…" required></label><label>ひとこと（なくてもOK）<input name="t" maxlength="40" value="${S.str[mk]?esc(S.str[mk].t):""}" placeholder="例：〇〇視点で配信してます"></label><div class="qk"><button class="btn" type="submit">${S.str[mk]?"更新する":"登録する"}</button>${S.str[mk]?`<button class="btn w" type="button" data-sdel="${mk}">削除</button>`:""}</div><p class="hint" id="serr"></p></form>`})():"";
+ const opSec=`<section class="soff"><header><span class="sx-k">OFFICIAL</span><b>運営視点</b><small>${off?esc(off.t||"公式配信"):(S.spub||isAdmin()?"公式配信のURLが決まったらここに表示されます":"公開までお待ちください")}</small></header>${oi?`${oi.emb?strEmb(oi,true):""}<div class="qk"><a class="btn" href="${esc(oi.u)}" target="_blank" rel="noopener">${pfName(oi)}で開く</a>${isAdmin()?`<button class="btn w" type="button" data-sdel="off">削除</button>`:""}</div>`:""}${ops.length?`<div class="sgrid sop">${ops.map(strCard).join("")}</div>`:""}</section>`;
+ el.innerHTML=`${spubBox()}${opSec}${form}<p class="lbl" style="margin-top:22px">個人視点 <small>${mes.length}件</small></p>${mes.length?`<div class="sgrid">${mes.map(strCard).join("")}</div>`:`<div class="ok">${S.spub||isAdmin()?"まだ登録された配信はありません":"運営が公開すると見られます"}</div>`}`};
+document.addEventListener("change",e=>{const r=e.target;if(r.name!=="k"||!r.closest("#sform"))return;const f=r.form,v=S.str[r.value];f.elements.u.value=v?v.u:"";f.elements.t.value=v?v.t:""});
+document.addEventListener("submit",async e=>{if(e.target.id!=="sform")return;e.preventDefault();const f=e.target;const k=isAdmin()?(f.elements.k&&f.elements.k.value):f.dataset.k;const er=$("serr");if(!k){if(er)er.textContent="だれの視点かを選んでください";return}if(!(isAdmin()||k===myStrKey()))return;
+ const v=validStr(k,{u:f.elements.u.value,t:(f.elements.t.value||"").trim(),at:Date.now()});if(!v){if(er)er.textContent="YouTubeかTwitchの配信ページのURLを入れてください";return}
+ strSig="";await save([["str",k,v]],"配信を登録しました","#5fe08a")});
 document.addEventListener("click",async e=>{const o=e.target.closest("[data-sopen]");if(o){strOpen.add(o.dataset.sopen);strSig="";renderStream();return}
  const c=e.target.closest("[data-sclose]");if(c){strOpen.delete(c.dataset.sclose);strSig="";renderStream();return}
+ const sp=e.target.closest("[data-spub]");if(sp&&isAdmin()){strSig="";await save([["spub",null,sp.dataset.spub==="1"]],sp.dataset.spub==="1"?"配信を全員に公開しました":"配信を非公開に戻しました",sp.dataset.spub==="1"?"#5fe08a":undefined);return}
  const d=e.target.closest("[data-sdel]");if(d){const k=d.dataset.sdel;if(!(isAdmin()||k===myStrKey()))return;if(d.dataset.arm!=="1"){d.dataset.arm="1";d.textContent="もう一度押すと削除";return}strOpen.delete(k);strSig="";await save([["str",k,null]],"配信を削除しました")}});
 
 /* ---------- chrome ---------- */
@@ -1453,7 +1516,7 @@ const TUT={
  leader:[[null,"大会が始まりました！","リーダーの操作で大会が進みます。お願いするのは3つだけです。"],["a[href='#battle']","試合タブ（いちばん大事）","①部屋にそろったら「全員入室しました」②自分の番にルールとステージを選んで「決定して通知する」③試合が終わったら勝敗とノックアウトを「報告する」。"],["a[href='#home']","マイチーム","黄色いお知らせ＝次は自分のチームの試合。メンバーを部屋に集めてください。"],["a[href='#resv']","リザーブ","各試合の1戦目・2戦目のお休みの人。"],["a[href='#order']","試合順・順位・決勝","全体の流れと順位。結果は2人の報告が一致すると自動で反映されます。"],["#bell","お知らせ","相手の決定や試合の準備のお知らせが届きます。"],["#tutbtn","使い方はいつでも","この案内は「？」からいつでも見られます。"]],
  guest:[[null,"大会が始まりました！","観戦・配信用の画面です。"],["a[href='#order']","試合順","全試合の組み合わせと、いまの試合。"],["a[href='#rank']","順位","いまの順位。結果が入ると自動で更新されます。"],["a[href='#final']","決勝","決勝トーナメント。"],["#tutbtn","使い方はいつでも","この案内は「？」からいつでも見られます。"]],
  admin:[[null,"運営画面へようこそ","試合はリーダーの操作で自動で進みます。運営は「大会の開始」「見守り・声かけ」「順位表の共有」「決勝の入力」を担当します。"],["#startbox","大会の開始",S=>"開始前は、メンバーとリーダーには待機画面が表示されています。準備ができたら「大会を開始する」を2回押すと、全員に試合の画面が表示されます。"],[".atabs","運営の5つのタブ","進行＝止まっている部屋やピック時間超過、会場＝4部屋の状況、対戦＝全試合の報告と食い違い、連絡＝お知らせの記録、設定＝入室ID・Excel・プロフィール公開・リセット。"],["a[href='#tally']","集計","いつもの集計表と同じ形で自動計算。Excelでも書き出せます。"],["a[href='#rank']","順位","いちばん下の「画像を作る」でDiscord用の順位表画像。"],["a[href='#final']","決勝","予選後に組み合わせが自動で作られます。結果は運営が勝ったチームのボタンで入力。"],["#bell","お知らせ","ピックや結果のお知らせが届きます。"],["#tutbtn","使い方はいつでも","この案内は「？」からいつでも見られます。"]]};
-["pre","member","leader","guest","admin"].forEach(k=>{const a=TUT[k];if(!a)return;const i=a.findIndex(x=>x[0]==="#tutbtn");a.splice(i<0?a.length:i,0,["a[href='#stream']","配信",k==="admin"?"公式配信（実況・解説）のURLと、選手の配信URLを登録・削除できます。登録した配信はここでみんなが見られます。":"YouTubeやTwitchで配信している人の画面が見られます。自分も配信するときはURLを登録してください。"])});
+["pre","member","leader","guest","admin"].forEach(k=>{const a=TUT[k];if(!a)return;const i=a.findIndex(x=>x[0]==="#tutbtn");a.splice(i<0?a.length:i,0,["a[href='#stream']","配信",k==="admin"?"運営視点（公式配信・スタッフ）と個人視点の配信URLを、アイコンを選んで登録できます。「配信を公開する」を押すと全員に見えます。":"運営が公開すると、運営視点と個人視点の配信が見られます。自分も配信するときはURLを登録してください。"])});
 let tutS=null;
 const tutKey=()=>me?(me.kind==="admin"?"admin":pre()?"pre":me.kind):null;
 const tutOpen=(force)=>{const k=tutKey();if(!k)return;const flag="hs-tut-"+k;if(!force&&lsGet(flag,false))return;lsSet(flag,true);
