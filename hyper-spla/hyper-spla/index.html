@@ -241,6 +241,23 @@ button{font:inherit;color:inherit}
 .chpick .wp:has(input:checked){background:#ffe3ef;box-shadow:0 0 0 3px #ff4f8b}
 .chbd{font-weight:800;font-size:11px;color:#777}
 .chrk .bar{position:relative;height:auto;background:none;border-radius:0;overflow:visible;display:grid;gap:2px}.chrk .bar i{height:10px;border-radius:99px;background:linear-gradient(90deg,#ff6fb5,#ff2d6f);box-shadow:inset 0 0 0 0 #eee}.chrk .bar small{font-weight:800;font-size:11px;color:#777}
+/* staff profile intro (gorgeous) */
+.sx-cc{margin:12px 0 0;font:400 clamp(16px,2.6vw,24px) "Mochiy Pop One",sans-serif;color:#fff3b0;text-shadow:0 0 18px rgba(245,197,66,.7)}
+.stc-cc{font-style:normal;font-weight:800;font-size:12px;color:#fff3b0;text-align:center;line-height:1.4}
+.sxi{position:relative;overflow:hidden;isolation:isolate;margin-top:18px;padding:clamp(18px,4vw,36px);border-radius:22px;color:#fff;background:radial-gradient(120% 80% at 85% 0%,#4b1d8f 0%,#1d0f4a 45%,#07051a 100%);box-shadow:0 0 0 3px #f5c542,0 0 0 6px #120c2e,0 0 40px rgba(245,197,66,.35)}
+.sxi::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,rgba(255,231,140,.05) 0 2px,transparent 2px 22px)}
+.sxi-glow{position:absolute;z-index:-1;right:-15%;top:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,.35),transparent 65%);animation:sxiG 6s ease-in-out infinite alternate}
+@keyframes sxiG{to{transform:translate(-10%,10%) scale(1.15)}}
+.sxi-hd{display:grid;gap:10px;justify-items:start;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid rgba(245,197,66,.45)}
+.sxi-hd h3{margin:0;font:400 clamp(24px,5vw,42px)/1.2 "Mochiy Pop One",sans-serif;background:linear-gradient(180deg,#fff 0%,#fff3b0 40%,#f5c542 75%,#c98d0c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #120c2e) drop-shadow(0 0 14px rgba(245,197,66,.45))}
+.sxi-hd p{margin:0;font-weight:800;font-size:clamp(14px,2.2vw,17px);line-height:1.8;color:#e9dcff}
+.sxi-qa{display:grid;gap:14px}
+.sxi-item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(245,197,66,.4);animation:sxiIn .6s calc(.15s + var(--i)*.12s) both}
+@keyframes sxiIn{from{opacity:0;transform:translateY(14px)}}
+.sxi-n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:400 16px "Mochiy Pop One",sans-serif;color:#1a1030;background:conic-gradient(from 210deg,#fff3b0,#f5c542,#b8860b,#fff3b0);box-shadow:0 0 0 3px #120c2e,0 0 16px rgba(245,197,66,.6)}
+.sxi-item b{display:block;font:400 clamp(14px,2.2vw,17px) "Mochiy Pop One",sans-serif;color:#f5c542;margin:2px 0 6px}
+.sxi-item p{margin:0;font-weight:800;font-size:clamp(14px,2.2vw,16px);line-height:1.85;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.sxi-glow,.sxi-item{animation:none}}
 </style><style>
 /* ===== FX common ===== */
 .fx{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#07051a;color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;animation:fxIn .25s ease-out both;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -576,6 +593,20 @@ button{font:inherit;color:inherit}
  .fxc-logo img{max-height:11vh}
  .fx-champl .fx-ct b{font-size:clamp(18px,3.6vh,34px)}.fx-champl .fx-ct .sqi{width:6.5vh}
 }
+/* feature article */
+.nw-feat{margin:0 0 18px;border:3px double #1d1a14;padding:14px;background:rgba(255,248,220,.7)}
+.nw-feat>h5{margin:0 0 10px;font:400 16px "Mochiy Pop One",sans-serif;display:flex;align-items:center;gap:8px}.nw-feat>h5::before{content:"★";color:#d61f2c}
+.nf{display:grid;gap:10px}
+.nf-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.nf-ph{display:block;width:clamp(70px,14vw,110px)}.nf-ph .sfp{box-shadow:0 0 0 3px #f5c542,0 0 0 5px #1d1a14}.nf-ph .sfph>*{display:none}
+.nf h4{margin:6px 0 4px;font:400 clamp(18px,3vw,26px)/1.35 "Mochiy Pop One",sans-serif}
+.nf-lead{margin:0;font-weight:800;font-size:14px;line-height:1.7}
+.nf-qa{margin:0;display:grid;gap:6px}
+.nf-qa dt{font:400 14px "Mochiy Pop One",sans-serif;color:#d61f2c}.nf-qa dt::before{content:"Q. "}
+.nf-qa dd{margin:0 0 6px;font-weight:700;font-size:14px;line-height:1.8;padding-left:14px;border-left:3px solid #f5c542}
+.nf-by{font-weight:800;color:#6b6250;text-align:right}
+.sx-int{margin-top:18px;padding:clamp(14px,3vw,24px);border-radius:18px;background:#fff8e1;color:#1d1a14;border:2px solid #f5c542}
+.sx-int .nf-hd{grid-template-columns:1fr}
 </style></head>
 <body>
 <svg id="bgsp" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></svg>
@@ -1797,12 +1828,12 @@ const RLC={"実況":"r1","スーパーアシスタント":"r2","デザイン":"r
 const roleB=(r,big)=>`<span class="rlg ${RLC[r]||""} ${big?"big":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${RLI[r]||""}</svg><span><small>STAFF</small>${esc(r)}</span></span>`;
 const roles=(f,big)=>`<span class="rlgs">${f.r.map(r=>roleB(r,big)).join("")}</span>`;
 const favBy=k=>{const who=STF.map((f,i)=>({f,k:"st_"+i})).filter(x=>(S.prof[x.k]||{}).fav===k);return who.length?`<div class="favby">${who.map(x=>`<a href="#${phash(x.k)}"><i>★</i>運営 <b>${esc(x.f.n)}</b>（${esc(x.f.r[0])}）の注目選手</a>`).join("")}</div>`:""};
-const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profRaw(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}<small>${fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"}</small></a>`}).join("")}</div></section>`;
+const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profRaw(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}${stIntro(k)?`<i class="stc-cc">「${esc(stIntro(k).cc)}」</i>`:""}<small>${fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"}</small></a>`}).join("")}</div></section>`;
 const renderStaff=k=>{const box=$("pf"),f=stfOf(k),i=+k.slice(3),ed=profEdit&&isAdmin();
  const pf=ed&&pfRestore&&pfRestore.k===k?{...profRaw(k),...pfRestore}:profRaw(k);const fv=pByKey(pf.fav);
  const hero=`<div class="sx"><div class="sx-rays" aria-hidden="true"></div><div class="sx-spark" aria-hidden="true">${"<i></i>".repeat(14)}</div>
   <div class="sx-ring">${stImg(k,"big")}${onAir(k)}</div>
-  <div class="sx-tx"><span class="sx-k">OFFICIAL STAFF</span><h2 class="sx-n">${esc(f.n)}</h2><p class="sx-r">${roles(f,true)}</p><p class="sx-ev">第四回 ハイパースプラ大会 運営</p>${strShown(k)?`<a class="stlive" href="#stream">配信中 ▶ 見る</a>`:""}</div></div>`;
+  <div class="sx-tx"><span class="sx-k">OFFICIAL STAFF</span><h2 class="sx-n">${esc(f.n)}</h2><p class="sx-r">${roles(f,true)}</p><p class="sx-ev">第四回 ハイパースプラ大会 運営</p>${stIntro(k)?`<p class="sx-cc">“${esc(stIntro(k).cc)}”</p>`:""}${strShown(k)?`<a class="stlive" href="#stream">配信中 ▶ 見る</a>`:""}</div></div>`;
  let body;
  if(ed){const opts=T.map(tt=>`<optgroup label="${esc(sn(tt))}">${tt.mem.map((nn,j)=>{const kk=tt.id+"_"+j;return `<option value="${kk}" ${pf.fav===kk?"selected":""}>${esc(lab(tt,nn))}</option>`}).join("")}</optgroup>`).join("");
   body=`<form id="pform" class="pform sx-form" data-k="${k}"><p class="hint" style="margin:0">${esc(f.n)}さんの注目選手を入力します（運営だけが編集できます）</p>
@@ -1812,7 +1843,7 @@ const renderStaff=k=>{const box=$("pf"),f=stfOf(k),i=+k.slice(3),ed=profEdit&&is
  else body=`<div class="sx-fav"><p class="sx-h"><span>${esc(f.n)}の注目選手</span></p>${fv?`<a class="sx-pick" href="#${phash(pf.fav)}" style="${tv(fv.t)}">${tbg(fv.t)}<span class="sx-pi">${im(fv.n)}</span><span class="sx-pn"><small>PICK UP PLAYER</small><b>${esc(lab(fv.t,fv.n))}</b><span class="sx-pt">${sq(fv.t)}${esc(fv.t.name)}</span></span></a>${pf.fy?`<blockquote class="sx-q"><small>注目した理由</small>${esc(pf.fy).replace(/\n/g,"<br>")}</blockquote>`:""}`:`<p class="sx-none">注目選手はまだ発表されていません</p>`}</div>
   ${isAdmin()?`${!S.ppub?`<p class="hint" style="margin-top:12px">いまは非公開です。プロフィールを公開すると全員に見えます。</p>`:""}<p class="qk"><button class="btn" type="button" data-pedit>${pf.at?"注目選手を編集":"注目選手を入力する"}</button></p>`:""}`;
  const sib=STF.map((ff,j)=>`<a href="#${phash("st_"+j)}" class="${j===i?"on":""}" title="${esc(ff.n)}">${stImg("st_"+j)}</a>`).join("");
- box.innerHTML=`<div class="sxwrap"><p style="margin:0 0 12px"><a class="btn w" href="#players">← 選手一覧</a></p>${hero}<div class="psib sx-sib">${sib}</div>${body}</div>`};
+ const fi=stIntro(k);box.innerHTML=`<div class="sxwrap"><p style="margin:0 0 12px"><a class="btn w" href="#players">← 選手一覧</a></p>${hero}<div class="psib sx-sib">${sib}</div>${body}${fi?introHTML(fi):""}</div>`};
 
 /* ---------- 配信（YouTube / Twitch）---------- */
 const ytI=(id)=>/^[\w-]{11}$/.test(id||"")?{p:"yt",u:"https://www.youtube.com/watch?v="+id,id,emb:"https://www.youtube.com/embed/"+id,th:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"}:null;
@@ -1894,6 +1925,23 @@ document.addEventListener("submit",async e=>{if(e.target.id!=="chform")return;e.
 document.addEventListener("click",async e=>{const g=e.target.closest("[data-chgo]");if(g){chSel=g.dataset.chgo;chSig="";location.hash="#cheer";return}
  const c=e.target.closest("[data-chcancel]");if(c&&canCheer()){if(c.dataset.arm!=="1"){c.dataset.arm="1";c.textContent="もう一度押すとやめます";return}chSel="";chSig="";const f=$("chform");if(f)f.reset();await save([["ch",DEV,null]],"応援をやめました");return}
  const d=e.target.closest("[data-chdel]");if(d&&isAdmin()){if(d.dataset.arm!=="1"){d.dataset.arm="1";d.textContent="もう一度押すと削除";return}const id=d.dataset.chdel,cur=S.ch[id];if(!cur)return;chSig="";await save([["ch",id,{...cur,m:""}]],"メッセージを削除しました")}});
+
+/* ---------- 特集記事（スタッフインタビュー）---------- */
+const FEAT=[
+ {st:"st_0",cc:"実況席から大会を熱く！",
+  lead:"第四回ハイパースプラ大会の実況を担当。注目するところや良いシーンで、観戦のみんなと一緒にバッと盛り上げます。",
+  qa:[["注目選手は？","あかしー（てんちーむ）"],
+      ["選手たちに聞いてみたいことは？","大会への意気込みや、どれだけ練習してきたか、どれだけ作戦を練ってきたかが気になる。それから、良くも悪くもどのチームに注目しているのかも聞いてみたい。"],
+      ["大会を盛り上げるにあたって","今回は実況に専念！ 注目するところや試合の良いシーンでは、バッと盛り上がれるように心がけたい。もちろん観戦で見てくれる人も一緒に盛り上がって、みんなで楽しんでいきたい。"]]},
+ {st:"st_2",cc:"デザインで大会を支える！",
+  lead:"大会のロゴやサムネイルを作成。デザインの力でみんなをサポートして、大会を盛り上げます。",
+  qa:[["注目選手は？","ベビースター（CALAMITY）。武器枠が広くて、前回同じチームだったから応援したい。"],
+      ["大会の準備で大変だったことは？","いつも使っているツールが使えなくて、スマホで作業していたので大変だった。"],
+      ["大会を盛り上げるにあたって","それこそロゴやサムネイルを作成して、デザインでみんなをサポートして盛り上げます！"]]}
+];
+const stIntro=k=>FEAT.find(x=>x.st===k);
+const introHTML=f=>`<section class="sxi"><div class="sxi-glow" aria-hidden="true"></div><header class="sxi-hd"><span class="sx-k">STAFF PROFILE</span><h3>${esc(f.cc)}</h3><p>${esc(f.lead)}</p></header>
+ <div class="sxi-qa">${f.qa.map(([q,a],i)=>`<div class="sxi-item" style="--i:${i}"><span class="sxi-n">${String(i+1).padStart(2,"0")}</span><div><b>${esc(q)}</b><p>${esc(a)}</p></div></div>`).join("")}</div></section>`;
 
 
 /* ================= 演出（入場・勝利・優勝）================= */
