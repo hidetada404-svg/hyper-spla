@@ -33,6 +33,43 @@ button{font:inherit;color:inherit}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.tutb{width:46px;height:46px;border-radius:50%;border:3px solid var(--k);background:#fff;color:var(--k);font:900 22px/1 'Mochiy Pop One',sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--k);flex:none}
+@media(max-width:560px){.tutb{width:38px;height:38px;font-size:18px}}
+#tut{position:fixed;inset:0;z-index:300}
+.tut-mask{position:fixed;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:14px;box-shadow:0 0 0 9999px rgba(20,19,26,.72);outline:4px solid #f3ef3a;transition:all .25s}
+.tut-mask.all{inset:0;width:auto;height:auto;left:0;top:0;border-radius:0;box-shadow:none;background:rgba(20,19,26,.72);outline:0}
+.tut-card{position:fixed;width:min(340px,calc(100vw - 24px));background:#fff;color:var(--k);border:4px solid var(--k);border-radius:16px;box-shadow:6px 6px 0 #f3ef3a;padding:16px 18px}
+.tut-card.center{left:50%;top:50%;transform:translate(-50%,-50%)}
+.tut-card h3{font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px;margin:2px 0 8px}
+.tut-card p{margin:0;font-weight:700;line-height:1.6}
+.tut-n{font-size:12px;color:#777}
+.tut-b{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.tut-hl{position:relative;z-index:301}
+.startbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;color:var(--k);border:4px solid var(--k);padding:16px 18px;margin:0 0 20px;box-shadow:6px 6px 0 #ff9206}
+.startbox.on{box-shadow:6px 6px 0 #5fe08a}
+.startbox span{flex:1;min-width:220px}.startbox b{display:block;font-size:20px;font-family:'Mochiy Pop One',sans-serif;font-weight:400}.startbox small{display:block;color:#555;font-weight:700}
+.lb-hero{background:var(--k);color:#fff;border:4px solid var(--k);padding:22px;box-shadow:6px 6px 0 #f3ef3a;position:relative;overflow:hidden}
+.lb-hero h2{font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:clamp(26px,6vw,40px);margin:8px 0 6px;color:#f3ef3a}
+.lb-hero p{margin:4px 0 0;font-weight:700;color:#e8e6dd}
+.lb-tag{display:inline-block;background:#ff9206;color:var(--k);font-weight:900;padding:2px 12px;border-radius:999px}
+.lb-cd b{color:#f3ef3a}
+.lb-me{display:flex;align-items:center;gap:12px;background:#fff;color:var(--k);border:3px solid var(--k);padding:10px 14px}
+.lb-me img{width:54px;height:54px;border-radius:50%;border:3px solid var(--k);object-fit:cover}
+.lb-me b{display:block;font-size:18px}.lb-me small{font-weight:700;color:#555}
+.lb-prof{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;background:#fffbd1;color:var(--k);border:3px solid var(--k);padding:12px 14px;box-shadow:4px 4px 0 #ff9206}
+.lb-prof.ok2{background:#e9fbe9;box-shadow:4px 4px 0 #5fe08a}
+.lb-prof span{flex:1;min-width:200px}.lb-prof b{display:block}.lb-prof small{font-weight:700;color:#555}
+.lb-team{border:3px solid var(--k);background:#fff;color:var(--k)}
+.lt-h{background:var(--c);color:#fff;padding:10px 14px;text-shadow:0 1px 0 rgba(0,0,0,.4)}.lt-h b{font-size:18px;margin-right:8px}
+.lt-m{display:flex;flex-wrap:wrap;gap:10px;padding:12px}
+.lt-m span{display:flex;flex-direction:column;align-items:center;gap:4px;width:76px;font-size:12px;font-weight:800;text-align:center}
+.lt-m img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--k)}
+.lt-m .me img{outline:4px solid #f3ef3a}
+.lb-do{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.lb-do a,.lb-do button{display:block;text-align:left;text-decoration:none;background:#fff;color:var(--k);border:3px solid var(--k);padding:12px 14px;font:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--k)}
+.lb-do b{display:block;font-size:17px}.lb-do small{font-weight:700;color:#555}
+</style>
 </head>
 <body>
 <svg id="bgsp" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></svg>
@@ -86,6 +123,7 @@ button{font:inherit;color:inherit}
   <div class="brand"><img src="img/logo.webp" alt="" class="blogo"><span><small>第四回</small><b>ハイパースプラ大会</b></span></div>
   <span class="onl" id="onl"></span>
   <button class="who2" id="me" type="button" aria-label="入室情報"></button>
+  <button class="tutb" id="tutbtn" type="button" aria-label="アプリの使い方" data-tut>？</button>
   <button class="bell" id="bell" type="button" aria-label="通知"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><b id="badge"></b></button>
   <div class="feed" id="feed" role="dialog" aria-label="通知"><h4>通知 <button class="btn w" id="readall" type="button" style="min-height:34px;font-size:12px;padding:2px 12px">すべて既読</button></h4><div id="feedlist"></div></div>
  </div>
@@ -234,6 +272,7 @@ button{font:inherit;color:inherit}
 .ok{background:#fff;color:var(--k);border:3px solid var(--k);padding:12px 14px;font-weight:800}
 @media(max-width:600px){.hero{grid-template-columns:1fr;justify-items:start}.duty{grid-template-columns:1fr}}
 </style>
+<main id="v-lobby" class="view"><section class="wrap sec" id="lobby"></section></main>
 <main id="v-home" class="view"><section class="wrap sec" id="home"></section></main>
 
 <style>
@@ -840,14 +879,14 @@ const seedLocal=()=>{const now=Date.now();return {picks:{"m1_0":{rule:"ガチエ
 /* ---------- 保存：データはページ自体に埋め込み（artifact）。だれでもサインインなしで閲覧でき、書き込みは編集者だけ ---------- */
 const ss={get:(k,d)=>{try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 const readEmbedded=()=>{try{const el=document.getElementById("hs-state");const t=el?el.textContent:"";return t&&t.trim()[0]==="{"?JSON.parse(t):{}}catch(e){return {}}};
-const loadFrom=d=>{d=d||{};S.picks={};S.status={};S.res={};S.fres={};S.rep={};S.rdy={};S.prof={};for(const k in d.picks||{}){const v=validPick(k,d.picks[k]);if(v)S.picks[k]=v}for(const k in d.res||{}){const v=validRes(d.res[k]);if(v&&mById[k])S.res[k]=v}for(const k in d.fres||{}){const v=validFres(d.fres[k]);if(v&&FIDS.has(k))S.fres[k]=v}for(const k in d.rep||{}){const v=validRep(k,d.rep[k]);if(v)S.rep[k]=v}for(const k in d.rdy||{}){const v=validRdy(k,d.rdy[k]);if(v)S.rdy[k]=v}for(const k in d.prof||{}){const v=validProf(k,d.prof[k]);if(v)S.prof[k]=v}S.code=cleanCode(d.code)||DEMO_ID;S.lcode=cleanCode(d.lcode)||DEMO_L;S.acode=cleanCode(d.acode)||DEMO_A;S.ppub=d.ppub===true};
+const loadFrom=d=>{d=d||{};S.picks={};S.status={};S.res={};S.fres={};S.rep={};S.rdy={};S.prof={};for(const k in d.picks||{}){const v=validPick(k,d.picks[k]);if(v)S.picks[k]=v}for(const k in d.res||{}){const v=validRes(d.res[k]);if(v&&mById[k])S.res[k]=v}for(const k in d.fres||{}){const v=validFres(d.fres[k]);if(v&&FIDS.has(k))S.fres[k]=v}for(const k in d.rep||{}){const v=validRep(k,d.rep[k]);if(v)S.rep[k]=v}for(const k in d.rdy||{}){const v=validRdy(k,d.rdy[k]);if(v)S.rdy[k]=v}for(const k in d.prof||{}){const v=validProf(k,d.prof[k]);if(v)S.prof[k]=v}S.code=cleanCode(d.code)||DEMO_ID;S.lcode=cleanCode(d.lcode)||DEMO_L;S.acode=cleanCode(d.acode)||DEMO_A;S.started=Number(d.started)>0?Number(d.started):0;S.ppub=d.ppub===true};
 const loadLocal=()=>loadFrom(readEmbedded());
-const snapshot=()=>({picks:S.picks,res:S.res,fres:S.fres,rep:S.rep,rdy:S.rdy,prof:S.prof,code:S.code,lcode:S.lcode,acode:S.acode,ppub:S.ppub});
+const snapshot=()=>({picks:S.picks,res:S.res,fres:S.fres,rep:S.rep,rdy:S.rdy,prof:S.prof,code:S.code,lcode:S.lcode,acode:S.acode,ppub:S.ppub,started:S.started||null});
 const saveLocal=()=>lsSet("hs-demo4",snapshot());
 let art=null,readOnly=false,tplText=null;
-const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="wipe"){["picks","res","fres","rep","rdy"].forEach(x=>S[x]={});return}if(v===null)delete S[c][k];else S[c][k]=v});
+const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy"].forEach(x=>S[x]={});S.started=0;return}if(v===null)delete S[c][k];else S[c][k]=v});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="wipe"?["picks","res","fres","rep","rdy"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
+const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="started"?S.started===(Number(v)||0):c==="wipe"?["picks","res","fres","rep","rdy"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
 const MARK="__HS_"+"STATE__";
 const getTpl=async()=>{if(tplText)return tplText;try{const r=await fetch("tpl.txt",{cache:"no-store"});if(r.ok){const t=await r.text();if(t.includes(MARK)&&/^<!DOCTYPE html>/i.test(t.trim())){tplText=t;return t}}}catch(e){}return null};
 const buildHTML=t=>t.replace(MARK,JSON.stringify(snapshot()).replace(/</g,"\\u003c"));
@@ -860,7 +899,7 @@ const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.
 let fbLater=false;addEventListener("focusout",()=>setTimeout(()=>{const ae=document.activeElement;if(fbLater&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){fbLater=false;rerender()}},50));
 const fbSoon=()=>{clearTimeout(fbT);fbT=setTimeout(()=>fbLoad().catch(()=>{}),250)};
 const fbReq=(path,method,body)=>fetch(FB+path+".json",{method,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r});
-const fbSave=async(ps,msg,col)=>{applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
+const fbSave=async(ps,msg,col)=>{applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
 const fbStart=()=>{mode="fb";setMode();fbLoad().catch(()=>toast("データを読み込めませんでした。通信を確認してください","#ff3b5c"));
  const go=()=>{try{const es=new EventSource(FB+".json");es.addEventListener("put",fbSoon);es.addEventListener("patch",fbSoon);es.onerror=()=>{es.close();setTimeout(go,3000)}}catch(e){setInterval(fbSoon,4000)}};go();
  addEventListener("visibilitychange",()=>{if(!document.hidden)fbSoon()})};
@@ -917,8 +956,9 @@ const events=()=>{const ev=[];
  for(const k in S.rep){const [mid,g,t]=k.split("_");const m=mById[mid];const v=S.rep[k];ev.push({k:"q"+k+v.r+v.ko,at:v.at,m,c:by[t].c,by:t,txt:`${sn(by[t])} が ${gcode(m,Number(g))} の結果を報告：${v.r==="w"?"勝ち":"負け"}・${v.ko?"ノックアウトあり":"ノックアウトなし"}`})}
  {const now=Date.now();M.forEach(m=>[0,1].forEach(g=>{const dl=pickDl(m,g);if(!dl||now<dl)return;const P=picker(m,g);const p=pk(m,g);if(!p&&curGame(m)===g&&stOf(m)==="live")ev.push({k:"o"+m.id+g,at:dl,m,c:"#ff3b5c",by:"sys",txt:`ピック時間超過：${gcode(m,g)}（${m.lab}）${sn(by[P])} がまだ選んでいません`});else if(p&&p.at>dl)ev.push({k:"l"+m.id+g,at:p.at,m,c:"#ff9206",by:"sys",txt:`${gcode(m,g)}：${sn(by[P])} がピック時間を ${fmtMS(p.at-dl)} 過ぎて決定しました`})}))}
  M.forEach(m=>{if(!isReady(m))return;const at=prevDoneAt(m);if(!at)return;ev.push({k:"y"+m.id,at,m,c:"#f3ef3a",by:"sys",txt:`${m.lab}（${sn(by[m.a])} vs ${sn(by[m.b])}）の準備をお願いします：${venue(m,m.a)}／${venue(m,m.b)}`})});
+ if(S.started)ev.push({k:"b"+S.started,at:S.started,m:{id:"home"},c:"#5fe08a",by:"sys",txt:"大会が始まりました！「試合」タブから試合の画面が見られます"});
  return ev.sort((a,b)=>b.at-a.at)};
-const mineEv=e=>{if(!me)return false;if(isAdmin())return "prfole".includes(e.k[0]);if(e.k[0]==="x")return false;const t=myTeam();if(!t)return e.k[0]==="s"||e.k[0]==="r"||e.k[0]==="f";
+const mineEv=e=>{if(!me)return false;if(e.k[0]==="b")return !isAdmin();if(isAdmin())return "prfole".includes(e.k[0]);if(e.k[0]==="x")return false;const t=myTeam();if(!t)return e.k[0]==="s"||e.k[0]==="r"||e.k[0]==="f";
  const inv=e.m.a===t||e.m.b===t;if(!inv)return false;if(isLeader())return e.by!==t;return true};
 let seen=lsGet("hs-seen",{});
 const sk=()=>me?(me.kind+":"+(me.team||"")):"x";
@@ -956,6 +996,8 @@ const resetMatch=async m=>{const ps=[];Object.keys(S.picks).filter(k=>k.split("_
  for(const k in draft)if(k.split("_")[0]===m.id)delete draft[k];await save(ps,`${m.lab} をリセットしました`)};
 const resetAll=async()=>{for(const k in draft)delete draft[k];await save([["wipe",null,null]],"すべての結果・ピック・報告・集計をリセットしました")};
 let armed="";
+const writeStart=async on=>save([["started",null,on?Date.now():0]],on?"大会を開始しました！全員に試合の画面が表示されます":"大会を開始前に戻しました",on?"#5fe08a":undefined);
+const pre=()=>!S.started&&!!me&&me.kind!=="admin";
 const writePub=async on=>save([["ppub",null,!!on]],on?"プロフィールを全員に公開しました":"プロフィールを非公開に戻しました",on?"#5fe08a":undefined);
 const CODEN={code:"メンバー・観戦",lcode:"リーダー",acode:"運営"};
 const writeCode=async(key,c)=>{if(key==="acode"&&isAdmin()){me={...me,room:c};lsSet("hs-me",me)}else if(key==="lcode"&&me&&me.kind==="leader"){me={...me,room:c};lsSet("hs-me",me)}return save([[key,null,c]],CODEN[key]+"の入室IDを「"+c+"」に変えました")};
@@ -1128,7 +1170,8 @@ const renderAdmin=()=>{
  const bad=[];
  const nav=`<nav class="atabs">${ADT.map(([k,l])=>`<button type="button" data-atab="${k}" aria-pressed="${admTab===k}">${l}${k==="prog"&&overdue().length?` <i>${overdue().length}</i>`:""}</button>`).join("")}</nav>`;
  let body="";const od=overdue();
- if(admTab==="prog"){body=`<p class="lbl">ピック時間超過</p>${od.length?od.map(({m,g,late})=>`<div class="td urgent"><span class="w">${gcode(m,g)}（${m.lab}）：${esc(sn(by[picker(m,g)]))} がまだ選んでいません<small>${venue(m,picker(m,g))}・超過 <span class="ptimer over" data-dl="${pickDl(m,g)}" data-st="${pickStart(m,g)}">+${fmtMS(late)}</span></small></span><a class="btn w" href="#${m.id}">見る</a></div>`).join(""):`<div class="ok">ピック時間を過ぎているチームはありません。</div>`}
+ const startbox=`<div id="startbox" class="startbox ${S.started?"on":""}"><span><b>${S.started?"大会中":"大会開始前"}</b><small>${S.started?"全員に試合の画面が表示されています（"+new Date(S.started).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"})+" 開始）":"メンバー・リーダー・観戦の人には待機画面が表示されています。リーダーは「全員入室しました」を押せません"}</small></span>${S.started?`<button class="btn w ${armed==="start0"?"danger":""}" type="button" data-start="0">${armed==="start0"?"もう一度押すと開始前に戻ります":"開始前に戻す"}</button>`:`<button class="btn big ${armed==="start1"?"danger":""}" type="button" data-start="1">${armed==="start1"?"もう一度押すと開始します":"大会を開始する"}</button>`}</div>`;
+ if(admTab==="prog"){body=startbox+`<p class="lbl">ピック時間超過</p>${od.length?od.map(({m,g,late})=>`<div class="td urgent"><span class="w">${gcode(m,g)}（${m.lab}）：${esc(sn(by[picker(m,g)]))} がまだ選んでいません<small>${venue(m,picker(m,g))}・超過 <span class="ptimer over" data-dl="${pickDl(m,g)}" data-st="${pickStart(m,g)}">+${fmtMS(late)}</span></small></span><a class="btn w" href="#${m.id}">見る</a></div>`).join(""):`<div class="ok">ピック時間を過ぎているチームはありません。</div>`}
  <div style="height:16px"></div>`;body+=`<div class="kp"><div><b>${done}/10</b><small>終わった試合</small></div><div><b>${live.length}</b><small>進行中</small></div><div><b>${M.reduce((a,m)=>a+(resOf(m,0)?1:0)+(resOf(m,1)?1:0),0)}/20</b><small>確定した結果</small></div><div><b>${room?peers.length:"—"}</b><small>いま入室中</small></div></div>
   <p class="lbl" style="margin-top:20px">いま進行中の試合</p>${live.length?`<div class="rooms">${live.flatMap(m=>[roomCard(m,m.a),roomCard(m,m.b)]).join("")}</div>`:`<div class="ok">${done===10?"予選は全試合終了しました。決勝タブへ。":"—"}</div>`}`}
  else if(admTab==="venue"){const cur=live.length?live:[];const nxt=M.filter(m=>stOf(m)==="wait").slice(0,2);
@@ -1241,24 +1284,54 @@ const renderChrome=()=>{const bar=$("bar");bar.classList.toggle("hide",!me);if(!
  const t=by[myTeam()];
  $("me").style.setProperty("--c",t?t.c:"#ccc");
  $("me").innerHTML=`${t?im(me.name):`<img alt="" src="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#f3ef3a"/><text x="20" y="27" font-size="18" text-anchor="middle" font-family="sans-serif" font-weight="bold">'+(isAdmin()?"運":"観")+'</text></svg>')}">`}<span><b>${t?esc(lab(t,me.name)):kindName[me.kind]}</b><small>${t?esc(sn(t))+"・"+kindName[me.kind]:"退室・変更"}</small></span>`;
- const cv=route().v;const cur=cv==="match"?"order":cv==="prof"?"players":cv;
- $("tabs").innerHTML=TABS[me.kind].map(([h,l])=>`<a href="#${h}" aria-current="${cur===h?"page":"false"}">${l}</a>`).join("");
+ const cv=route().v;const cur=cv==="lobby"?"lobby":cv==="match"?"order":cv==="prof"?"players":cv;
+ $("tabs").innerHTML=(pre()?[["lobby","ホーム"],["players","選手"],["help","ルール"]]:TABS[me.kind]).map(([h,l])=>`<a href="#${h}" aria-current="${cur===h?"page":"false"}">${l}</a>`).join("");
  $("onl").textContent=room&&peers.length?`${peers.length}人が入室中`:""};
 const setMode=()=>{$("mode").textContent=mode==="fb"?"":mode==="local"?"閲覧モード：見るだけならこのままでOK。入力・保存はサインインした編集者だけができます":mode==="art"&&readOnly&&me&&me.kind!=="guest"&&me.kind!=="member"?"閲覧専用：入力は運営から編集者として招待された人だけができます":""};
+/* ---------- lobby (before start) ---------- */
+const renderLobby=()=>{const el=$("lobby");const t=by[myTeam()];const kn=kindName[me.kind];
+ let prof="";if(t&&me.name){const k=pkey(t,me.name);const done=!!(S.prof[k]&&S.prof[k].w);prof=`<div class="lb-prof ${done?"ok2":""}"><span><b>${done?"プロフィール：入力ずみ":"大会前にプロフィールを書いてください"}</b><small>${done?"運営が公開すると全員に表示されます。いつでも直せます":"もち武器・注目選手・アピールポイントなど。配信で紹介されるかも！"}</small></span><a class="btn" href="#pf-${t.id}-${t.mem.indexOf(me.name)}">${done?"プロフィールを見る":"プロフィールを書く"}</a></div>`}
+ const team=t?`<div class="lb-team" style="--c:${t.c}"><div class="lt-h"><b>${esc(t.name)}</b><small>${esc(t.sub||"")}</small></div><div class="lt-m">${t.mem.map(n=>`<span class="${n===me.name?"me":""}">${im(n)}<i>${esc(lab(t,n))}</i></span>`).join("")}</div></div>`:"";
+ el.innerHTML=`<div class="lb-hero"><span class="lb-tag">大会開始前</span><h2>まもなく開始！</h2><p>運営が大会を開始すると、試合・試合順・順位などの画面がここに表示されます。開始したらお知らせが届きます。</p><p class="lb-cd">12月10日（木）20:00〜　<b>${esc(cdText())}</b></p></div>
+ <p class="lbl" style="margin-top:22px">あなた</p><div class="lb-me">${t?im(me.name):""}<span><b>${t?esc(lab(t,me.name)):kn}</b><small>${t?esc(sn(t))+"・"+kn:"観戦・配信"}</small></span></div>
+ ${prof}${team?`<p class="lbl" style="margin-top:22px">チームのメンバー</p>${team}`:""}
+ <p class="lbl" style="margin-top:22px">今のうちにできること</p><div class="lb-do"><a href="#players"><b>選手</b><small>全チームの選手とプロフィール</small></a><a href="#help"><b>ルール</b><small>大会ルールとアプリの使い方</small></a><button type="button" data-tut><b>アプリの使い方</b><small>どこに何があるかを案内します</small></button></div>`};
+/* ---------- tutorial (coach marks) ---------- */
+const TUT={
+ pre:[[null,"ようこそ！","ここは大会開始前の画面です。運営が大会を開始すると、試合の画面が見られるようになります。"],["#tabs","上のメニュー","開始前は「ホーム・選手・ルール」だけ。開始すると「試合・リザーブ・試合順・順位・決勝」が増えます。"],[".lb-prof","プロフィール","大会前に自分のプロフィールを書いておいてください。運営が公開するまでは自分と運営だけが見られます。"],["#bell","お知らせ","大会の開始や、自分のチームの試合の準備などのお知らせが届きます。新着があると数字がつきます。"],["#me","自分のアイコン","入室した人の確認と「退室・変更」はここから。"],["#tutbtn","使い方はいつでも","この案内は右上の「？」からいつでも見られます。"]],
+ member:[[null,"大会が始まりました！","メンバーの画面の見方を案内します。メンバーが押すボタンはほとんどありません。"],["a[href='#home']","マイチーム","黄色いお知らせが出たら次は自分のチームの試合。集合する部屋と、自分が「出場」か「休み」かがわかります。"],["a[href='#battle']","試合","いまの試合の対戦相手、部屋、お休みの人、決まったルールとステージ。結果が出ると自動で切り替わります。"],["a[href='#resv']","リザーブ","各試合の1戦目・2戦目で誰がお休みか。"],["a[href='#order']","試合順・順位・決勝","全試合の組み合わせ、いまの順位、決勝トーナメント。自動で更新されます。"],["#bell","お知らせ","次の試合の準備や結果のお知らせが届きます。"],["#tutbtn","使い方はいつでも","この案内は「？」からいつでも見られます。"]],
+ leader:[[null,"大会が始まりました！","リーダーの操作で大会が進みます。お願いするのは3つだけです。"],["a[href='#battle']","試合タブ（いちばん大事）","①部屋にそろったら「全員入室しました」②自分の番にルールとステージを選んで「決定して通知する」③試合が終わったら勝敗とノックアウトを「報告する」。"],["a[href='#home']","マイチーム","黄色いお知らせ＝次は自分のチームの試合。メンバーを部屋に集めてください。"],["a[href='#resv']","リザーブ","各試合の1戦目・2戦目のお休みの人。"],["a[href='#order']","試合順・順位・決勝","全体の流れと順位。結果は2人の報告が一致すると自動で反映されます。"],["#bell","お知らせ","相手の決定や試合の準備のお知らせが届きます。"],["#tutbtn","使い方はいつでも","この案内は「？」からいつでも見られます。"]],
+ guest:[[null,"大会が始まりました！","観戦・配信用の画面です。"],["a[href='#order']","試合順","全試合の組み合わせと、いまの試合。"],["a[href='#rank']","順位","いまの順位。結果が入ると自動で更新されます。"],["a[href='#final']","決勝","決勝トーナメント。"],["#tutbtn","使い方はいつでも","この案内は「？」からいつでも見られます。"]],
+ admin:[[null,"運営画面へようこそ","試合はリーダーの操作で自動で進みます。運営は「大会の開始」「見守り・声かけ」「順位表の共有」「決勝の入力」を担当します。"],["#startbox","大会の開始",S=>"開始前は、メンバーとリーダーには待機画面が表示されています。準備ができたら「大会を開始する」を2回押すと、全員に試合の画面が表示されます。"],[".atabs","運営の5つのタブ","進行＝止まっている部屋やピック時間超過、会場＝4部屋の状況、対戦＝全試合の報告と食い違い、連絡＝お知らせの記録、設定＝入室ID・Excel・プロフィール公開・リセット。"],["a[href='#tally']","集計","いつもの集計表と同じ形で自動計算。Excelでも書き出せます。"],["a[href='#rank']","順位","いちばん下の「画像を作る」でDiscord用の順位表画像。"],["a[href='#final']","決勝","予選後に組み合わせが自動で作られます。結果は運営が勝ったチームのボタンで入力。"],["#bell","お知らせ","ピックや結果のお知らせが届きます。"],["#tutbtn","使い方はいつでも","この案内は「？」からいつでも見られます。"]]};
+let tutS=null;
+const tutKey=()=>me?(me.kind==="admin"?"admin":pre()?"pre":me.kind):null;
+const tutOpen=(force)=>{const k=tutKey();if(!k)return;const flag="hs-tut-"+k;if(!force&&lsGet(flag,false))return;lsSet(flag,true);
+ if(k==="admin"&&location.hash!=="#admin"){location.hash="admin"}
+ tutS={k,i:0};tutShow()};
+const tutClose=()=>{tutS=null;const o=$("tut");if(o)o.remove();document.querySelectorAll(".tut-hl").forEach(e=>e.classList.remove("tut-hl"))};
+const tutShow=()=>{document.querySelectorAll(".tut-hl").forEach(e=>e.classList.remove("tut-hl"));let o=$("tut");if(!o){o=document.createElement("div");o.id="tut";document.body.appendChild(o)}
+ const steps=TUT[tutS.k];const [sel,ttl,txt]=steps[tutS.i];let tg=sel?document.querySelector(sel):null;if(tg&&!tg.getClientRects().length)tg=null;
+ let pos="";if(tg){tg.classList.add("tut-hl");tg.scrollIntoView({block:"center",behavior:"instant"});const r=tg.getBoundingClientRect();const below=r.bottom+230<innerHeight||r.top<230;const top=below?Math.min(r.bottom+14,innerHeight-220):Math.max(r.top-14,220);
+  pos=`style="${below?`top:${top}px`:`bottom:${innerHeight-top}px`};left:${Math.max(12,Math.min(r.left+r.width/2-170,innerWidth-352))}px"`;
+  o.innerHTML=`<div class="tut-mask" style="--x:${r.left-6}px;--y:${r.top-6}px;--w:${r.width+12}px;--h:${r.height+12}px"></div>`}else o.innerHTML=`<div class="tut-mask all"></div>`;
+ o.innerHTML+=`<div class="tut-card ${tg?"":"center"}" ${pos} role="dialog" aria-label="アプリの使い方"><p class="tut-n">${tutS.i+1} / ${steps.length}</p><h3>${esc(ttl)}</h3><p>${esc(typeof txt==="function"?txt():txt)}</p><div class="tut-b"><button type="button" class="btn w" data-tutx>閉じる</button>${tutS.i?`<button type="button" class="btn w" data-tutp>戻る</button>`:""}<button type="button" class="btn" data-tutn>${tutS.i===steps.length-1?"はじめる":"次へ"}</button></div></div>`};
+
 /* ---------- routing ---------- */
 const home=()=>me?(me.kind==="admin"?"admin":me.kind==="guest"?"order":"home"):"gate";
 const route=()=>{if(me&&S.loaded&&mode!=="init"&&cleanCode(me.room)!==roleCode(me.kind)){me=null;lsSet("hs-me",null);gstep=0;gtmp={};setTimeout(()=>toast("入室IDが変わりました。新しいIDで入り直してください","#ff3b5c"),0)}let h=location.hash.slice(1);let v;
- if(!me)v=h==="help"?"help":"gate";else if(h.startsWith("pf-"))v="prof";else if(mById[h])v="match";else if(["home","order","rest","admin","rank","help","final","pick","resv","tally","battle","players"].includes(h))v=h==="pick"?"battle":h;else v=home();
- if(me&&["home","pick","resv","battle"].includes(v)&&!myTeam())v=home();if(me&&v==="tally"&&!isAdmin())v=home();if(me&&v==="admin"&&!isAdmin())v=home();
+ if(!me)v=h==="help"?"help":"gate";else if(h.startsWith("pf-"))v="prof";else if(mById[h])v="match";else if(["home","order","rest","admin","rank","help","final","pick","resv","tally","battle","players","lobby"].includes(h))v=h==="pick"?"battle":h;else v=home();
+ if(me&&["home","pick","resv","battle"].includes(v)&&!myTeam())v=home();if(me&&v==="tally"&&!isAdmin())v=home();if(pre()&&!["players","prof","help"].includes(v))v="lobby";if(!pre()&&v==="lobby")v=home();if(me&&v==="admin"&&!isAdmin())v=home();
  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));return {v,h}};
 const rerender=()=>{const {v,h}=route();renderChrome();setTimeout(tickTimers,0);
- if(v==="gate"){renderGate();const c=$("cd");if(c)c.textContent=cdText()}if(v==="home")renderHome();if(v==="order")renderOrder();if(v==="match")renderMatch(h);if(v==="rest")renderRest();if(v==="admin")renderAdmin();if(v==="rank")renderRank();if(v==="final")renderFinal();if(v==="pick")renderPick();if(v==="battle")renderBattle();if(v==="players")renderPlayers();if(v==="prof")renderProf(h);if(v==="resv")renderResv();if(v==="tally")renderTally();
- if(me)renderFeed()};
+ if(v==="gate"){renderGate();const c=$("cd");if(c)c.textContent=cdText()}if(v==="home")renderHome();if(v==="lobby")renderLobby();if(v==="order")renderOrder();if(v==="match")renderMatch(h);if(v==="rest")renderRest();if(v==="admin")renderAdmin();if(v==="rank")renderRank();if(v==="final")renderFinal();if(v==="pick")renderPick();if(v==="battle")renderBattle();if(v==="players")renderPlayers();if(v==="prof")renderProf(h);if(v==="resv")renderResv();if(v==="tally")renderTally();
+ if(me)renderFeed();if(me&&S.loaded&&!tutS)setTimeout(()=>{if(!tutS&&me)tutOpen(false)},600)};
 addEventListener("hashchange",()=>{profEdit=false;$("feed").classList.remove("on");rerender();scrollTo(0,0)});
 
 /* ---------- interactions ---------- */
 document.addEventListener("submit",e=>{if(e.target.id==="pform"){e.preventDefault();const f=e.target,k=f.dataset.k;if(!canEditProf(k))return;const v={};["w","fav","ap","hb","msg"].forEach(x=>v[x]=(f.elements[x].value||"").trim());writeProf(k,v);return}if(e.target.id==="gid"){e.preventDefault();const c=cleanCode($("gcode").value);gtmp.code=c;if(c&&c===S.acode){enter({room:c,kind:"admin"})}else if(c&&c===S.lcode){gtmp.kind="leader";gstep=2;renderGate()}else if(c&&c===S.code){gstep=1;renderGate()}else{$("gerr").textContent=c?"入室IDがちがいます":"入室IDを入れてください"}}});
 document.addEventListener("click",async e=>{
+ if(e.target.closest("[data-tutx]")){tutClose();return}if(e.target.closest("[data-tutn]")&&tutS){if(tutS.i>=TUT[tutS.k].length-1)tutClose();else{tutS.i++;tutShow()}return}if(e.target.closest("[data-tutp]")&&tutS){tutS.i--;tutShow();return}if(e.target.closest("[data-tut]")){tutOpen(true);return}
+ const sto=e.target.closest("[data-start]");if(sto&&isAdmin()){const on=sto.dataset.start==="1";const key="start"+(on?1:0);if(armed!==key){armed=key;renderAdmin();setTimeout(()=>{if(armed===key){armed="";if(route().v==="admin")renderAdmin()}},5000);return}armed="";await writeStart(on);return}
  const jp=e.target.closest("[data-jump]");if(jp){e.preventDefault();const el=$(jp.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
  const tb=e.target.closest("[data-team]");if(tb&&by[tb.dataset.team]){gtmp.team=tb.dataset.team;if(gtmp.kind==="leader")enter({room:gtmp.code,team:gtmp.team,kind:"leader",name:by[gtmp.team].mem[0]});else{gstep=4;renderGate()}return}
  const kb=e.target.closest("[data-kind]");if(kb){const k=kb.dataset.kind;if(k==="admin"||k==="guest"){enter({room:gtmp.code,kind:k});return}gtmp.kind=k;gstep=2;renderGate();return}
@@ -1285,7 +1358,7 @@ document.addEventListener("click",async e=>{
  if(e.target.closest("[data-pedit]")){profEdit=true;rerender();return}
  if(e.target.closest("[data-pcancel]")){profEdit=false;pfRestore=null;rerender();return}
  const plc=e.target.closest(".pl[data-pk]");if(plc){location.hash=phash(plc.dataset.pk);return}
- const rdb=e.target.closest("[data-ready]");if(rdb&&isLeader()){const m=mById[rdb.dataset.ready];if(m&&isMyCur(m,0)){rdb.disabled=true;await writeReady(m)}return}
+ const rdb=e.target.closest("[data-ready]");if(rdb&&isLeader()&&S.started){const m=mById[rdb.dataset.ready];if(m&&isMyCur(m,0)){rdb.disabled=true;await writeReady(m)}return}
  const rp=e.target.closest("[data-rp]");if(rp&&isLeader()){const k=rp.dataset.rp;rdraft[k]={...(rdraft[k]||{}),r:rp.dataset.v};rerender();return}
  const rk=e.target.closest("[data-rk]");if(rk&&isLeader()){const k=rk.dataset.rk;rdraft[k]={...(rdraft[k]||{}),ko:rk.dataset.v==="1"};rerender();return}
  const re=e.target.closest("[data-redit]");if(re&&isLeader()){const k=re.dataset.redit;const [mid,g]=k.split("_");const v=repOf(mById[mid],Number(g),myTeam());rdraft[k]=v?{r:v.r,ko:v.ko}:{};rerender();return}
