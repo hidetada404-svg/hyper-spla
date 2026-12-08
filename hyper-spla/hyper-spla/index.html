@@ -512,8 +512,8 @@ button{font:inherit;color:inherit}
 .fxw-rays{position:absolute;z-index:2;left:50%;top:42%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;object-fit:cover;mix-blend-mode:screen;opacity:0;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 25%,transparent 65%);mask:radial-gradient(circle,#000 25%,transparent 65%);animation:fxRays 1.2s .9s ease-out forwards,fxSpin 40s 1s linear infinite}
 @keyframes fxRays{to{opacity:.38}}
 .fxw-vig{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.6) 100%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 50%)}
-.fxw-crack{position:absolute;z-index:25;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;object-fit:contain;animation:fxCrack 1s .02s ease-out both;pointer-events:none}
-@keyframes fxCrack{0%{opacity:1;transform:scale(.9)}55%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
+.fxw-crack{position:absolute;z-index:4;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;object-fit:contain;opacity:0;animation:fxCrack .6s .02s ease-out both;pointer-events:none}
+@keyframes fxCrack{0%{opacity:.45;transform:scale(.95)}100%{opacity:0;transform:scale(1.1)}}
 .fxw-hd{position:relative;display:grid;place-items:center}
 .fxw-hd>*{grid-area:1/1}.fxw-boom,.ko-boom,.fxc-boom{position:absolute;left:50%;top:50%}
 .fxw-boom{width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;opacity:0;animation:fxBoom .9s .95s cubic-bezier(.1,.9,.3,1) both,fxSpin 24s 1.8s linear infinite}
