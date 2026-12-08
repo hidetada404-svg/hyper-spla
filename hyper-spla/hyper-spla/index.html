@@ -607,12 +607,6 @@ button{font:inherit;color:inherit}
 .nf-by{font-weight:800;color:#6b6250;text-align:right}
 .sx-int{margin-top:18px;padding:clamp(14px,3vw,24px);border-radius:18px;background:#fff8e1;color:#1d1a14;border:2px solid #f5c542}
 .sx-int .nf-hd{grid-template-columns:1fr}
-</style><style>.pvx{position:fixed;inset:0;z-index:99999;background:#000;display:grid;place-items:center}
-.pvx video{width:100%;height:100%;object-fit:contain;background:#000}
-.pv-go{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 44px;border:4px solid #fff;border-radius:18px;background:linear-gradient(135deg,#ffcf3a,#ff7a1a);color:#2a1100;font-weight:900;cursor:pointer;box-shadow:0 0 40px rgba(255,200,60,.7);animation:pvpulse 1.2s ease-in-out infinite}
-.pv-go b{font-size:clamp(30px,7vw,56px);letter-spacing:.06em;white-space:nowrap}.pv-go small{font-size:clamp(12px,2.6vw,16px);font-weight:800}
-.pv-skip{position:absolute;right:14px;top:14px;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;font-weight:800;cursor:pointer;z-index:2}
-@keyframes pvpulse{50%{transform:translate(-50%,-50%) scale(1.06)}}
 </style></head>
 <body>
 <svg id="bgsp" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></svg>
@@ -1950,18 +1944,6 @@ const introHTML=f=>`<section class="sxi"><div class="sxi-glow" aria-hidden="true
  <div class="sxi-qa">${f.qa.map(([q,a],i)=>`<div class="sxi-item" style="--i:${i}"><span class="sxi-n">${String(i+1).padStart(2,"0")}</span><div><b>${esc(q)}</b><p>${esc(a)}</p></div></div>`).join("")}</div></section>`;
 
 
-
-/* ================= 開幕PV ================= */
-const PV_SRC="op.mp4",PVK="hs-pvseen";let pvOn=false;
-const pvClose=()=>{const o=$("pvx");if(o){const v=o.querySelector("video");try{v.pause()}catch(x){}o.remove()}pvOn=false;if(S.started)lsSet(PVK,S.started);try{fxCheck()}catch(x){}};
-const pvShow=()=>{if(pvOn||$("pvx"))return;pvOn=true;const o=document.createElement("div");o.id="pvx";o.className="pvx";
-o.innerHTML=`<video playsinline preload="auto" src="${PV_SRC}"></video><button type="button" class="pv-go"><b>▶ 開幕！</b><small>タップして再生（音が出ます）</small></button><button type="button" class="pv-skip">スキップ ✕</button>`;
-document.body.appendChild(o);const v=o.querySelector("video");
-o.querySelector(".pv-go").onclick=e=>{e.currentTarget.remove();v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})};
-o.querySelector(".pv-skip").onclick=pvClose;v.addEventListener("ended",()=>setTimeout(pvClose,600));v.addEventListener("error",pvClose)};
-const pvCheck=()=>{if(!me||!S.loaded||!S.started||pvOn)return;if(Number(lsGet(PVK,0))===S.started)return;
-if(fxOff||Date.now()-S.started>45*60000){lsSet(PVK,S.started);return}pvShow()};
-document.addEventListener("click",e=>{if(e.target.closest("[data-pvplay]"))pvShow()});
 /* ================= 演出（入場・勝利・優勝）================= */
 const FX_OFF_K="hs-fxoff";
 let fxOff=!!lsGet(FX_OFF_K,false);
@@ -2081,7 +2063,7 @@ const renderNews=()=>{const el=$("news");const A=newsList();const st=standings()
  const d=new Date(EVENT_AT);
  el.innerHTML=`<div class="nwp">
  <header class="nw-mast"><div class="nw-ttl"><small>HYPER SPLA TIMES</small><b>ハイパースプラ新聞</b></div><div class="nw-meta"><span>第四回大会 特別号</span><span>${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日</span><span>記事 ${A.length}本</span></div>
- <div class="nw-tools"><button class="btn w nw-off" type="button" data-fxoff>${fxOff?"演出：OFF":"演出：ON"}</button><button class="btn w" type="button" data-pvplay>▶ 開幕PV</button>${isAdmin()?`<span class="nw-demo">お試し：<button type="button" class="btn w" data-fxdemo="intro">入場</button><button type="button" class="btn w" data-fxdemo="win">勝利</button><button type="button" class="btn w" data-fxdemo="champ">優勝</button></span>`:""}</div></header>
+ <div class="nw-tools"><button class="btn w nw-off" type="button" data-fxoff>${fxOff?"演出：OFF":"演出：ON"}</button>${isAdmin()?`<span class="nw-demo">お試し：<button type="button" class="btn w" data-fxdemo="intro">入場</button><button type="button" class="btn w" data-fxdemo="win">勝利</button><button type="button" class="btn w" data-fxdemo="champ">優勝</button></span>`:""}</div></header>
  ${top?`<article class="nw-top ${top.champ?"nwch":""}" style="--c:${top.c}">${top.t?`<div class="nw-tbg">${tbg(top.t)}</div>`:""}<div class="nw-tin">${top.champ?`<span class="nw-stamp">号外</span>`:`<span class="nw-tag">${esc(top.tag)}</span>`}<h3>${esc(top.h)}</h3><p>${esc(top.b)}</p><small>${hhmm(top.at)}${top.sub?"・"+esc(top.sub):""}</small>${top.t?`<div class="nw-team">${sq(top.t)}<b>${esc(top.t.name)}</b></div>`:""}${fxBtn(top)}</div></article>`
  :`<div class="nw-empty"><b>まだ記事はありません</b><span>試合の結果が入ると、自動で記事が書かれていきます</span></div>`}
  <div class="nw-cols"><div class="nw-main">${rest.map(a=>`<article class="nw-a" style="--c:${a.c}"><span class="nw-tag">${esc(a.tag)}</span><h4>${esc(a.h)}</h4><p>${esc(a.b)}</p><small>${hhmm(a.at)}${a.sub?"・"+esc(a.sub):""}</small>${fxBtn(a)}</article>`).join("")}</div>
@@ -2141,7 +2123,7 @@ const route=()=>{if(me&&S.loaded&&mode!=="init"&&cleanCode(me.room)!==roleCode(m
  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));return {v,h}};
 const rerender=()=>{const {v,h}=route();renderChrome();setTimeout(tickTimers,0);
  if(v==="gate"){renderGate();const c=$("cd");if(c)c.textContent=cdText()}if(v==="home")renderHome();if(v==="lobby")renderLobby();if(v==="order")renderOrder();if(v==="match")renderMatch(h);if(v==="rest")renderRest();if(v==="admin")renderAdmin();if(v==="rank")renderRank();if(v==="final")renderFinal();if(v==="pick")renderPick();if(v==="battle")renderBattle();if(v==="players")renderPlayers();if(v==="prof")renderProf(h);if(v==="resv")renderResv();if(v==="tally")renderTally();if(v==="cheer")renderCheer();if(v==="news")renderNews();if(v==="stream")renderStream();else if(strSig){$("strm").innerHTML="";strSig=""}
- if(me)renderFeed();try{pvCheck();if(!pvOn)fxCheck()}catch(x){console.error(x)}if(me&&S.loaded&&!tutS)setTimeout(()=>{if(!tutS&&me)tutOpen(false)},600)};
+ if(me)renderFeed();try{fxCheck()}catch(x){console.error(x)}if(me&&S.loaded&&!tutS)setTimeout(()=>{if(!tutS&&me)tutOpen(false)},600)};
 addEventListener("hashchange",()=>{profEdit=false;$("feed").classList.remove("on");rerender();scrollTo(0,0)});
 
 /* ---------- interactions ---------- */
