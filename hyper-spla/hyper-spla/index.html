@@ -512,8 +512,8 @@ button{font:inherit;color:inherit}
 .fxw-rays{position:absolute;z-index:2;left:50%;top:42%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;object-fit:cover;mix-blend-mode:screen;opacity:0;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 25%,transparent 65%);mask:radial-gradient(circle,#000 25%,transparent 65%);animation:fxRays 1.2s .9s ease-out forwards,fxSpin 40s 1s linear infinite}
 @keyframes fxRays{to{opacity:.38}}
 .fxw-vig{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.6) 100%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 50%)}
-.fxw-crack{position:absolute;z-index:4;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;object-fit:contain;opacity:0;animation:fxCrack .6s .02s ease-out both;pointer-events:none}
-@keyframes fxCrack{0%{opacity:.45;transform:scale(.95)}100%{opacity:0;transform:scale(1.1)}}
+.fxw-crack{position:absolute;z-index:25;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;object-fit:contain;animation:fxCrack 1s .02s ease-out both;pointer-events:none}
+@keyframes fxCrack{0%{opacity:1;transform:scale(.9)}55%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
 .fxw-hd{position:relative;display:grid;place-items:center}
 .fxw-hd>*{grid-area:1/1}.fxw-boom,.ko-boom,.fxc-boom{position:absolute;left:50%;top:50%}
 .fxw-boom{width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;opacity:0;animation:fxBoom .9s .95s cubic-bezier(.1,.9,.3,1) both,fxSpin 24s 1.8s linear infinite}
@@ -607,6 +607,15 @@ button{font:inherit;color:inherit}
 .nf-by{font-weight:800;color:#6b6250;text-align:right}
 .sx-int{margin-top:18px;padding:clamp(14px,3vw,24px);border-radius:18px;background:#fff8e1;color:#1d1a14;border:2px solid #f5c542}
 .sx-int .nf-hd{grid-template-columns:1fr}
+</style><style>
+.own-hand{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,30px);margin:6px 0 14px;flex-wrap:wrap}
+.own-p{margin:0;text-align:center}
+.own-p img{width:clamp(72px,20vw,110px);height:clamp(72px,20vw,110px);border-radius:50%;object-fit:cover;border:4px solid var(--k);box-shadow:0 3px 0 rgba(0,0,0,.3);background:#fff}
+.own-p figcaption{margin-top:6px;font-weight:800;font-size:15px;line-height:1.3}
+.own-p figcaption small{display:block;font-weight:700;font-size:12px;opacity:.7}
+.own-arrow{font-size:clamp(28px,7vw,44px);font-weight:900;color:var(--k);text-align:center;line-height:1}
+.own-arrow small{display:block;font-size:12px;font-weight:800;opacity:.8}
+.own-note{margin:0 0 12px;line-height:1.7}
 </style></head>
 <body>
 <svg id="bgsp" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></svg>
@@ -1239,7 +1248,7 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
 <main id="v-rank" class="view"><section class="wrap sec"><div class="sh"><h2>順位</h2><p>運営が結果を入れると自動で更新されます</p></div><div id="rk"></div></section></main>
 <main id="v-help" class="view"><section class="wrap sec">
  <p style="margin:0 0 10px"><a class="btn w" href="#home">← もどる</a></p><div class="sh"><h2>大会ルールと使い方</h2><p>大会当日：12月10日（木）20:00〜</p></div>
- <nav class="hnav"><a href="javascript:void 0" data-jump="h-rule">大会ルール</a><a href="javascript:void 0" data-jump="h-in">入室のしかた</a><a href="javascript:void 0" data-jump="h-ld">リーダー</a><a href="javascript:void 0" data-jump="h-mb">メンバー</a><a href="javascript:void 0" data-jump="h-ad">運営</a><a href="javascript:void 0" data-jump="h-vn">会場の見方</a><a href="javascript:void 0" data-jump="h-qa">こまったとき</a></nav>
+ <nav class="hnav"><a href="javascript:void 0" data-jump="h-rule">大会ルール</a><a href="javascript:void 0" data-jump="h-in">入室のしかた</a><a href="javascript:void 0" data-jump="h-ld">リーダー</a><a href="javascript:void 0" data-jump="h-mb">メンバー</a><a href="javascript:void 0" data-jump="h-ad">運営</a><a href="javascript:void 0" data-jump="h-vn">会場の見方</a><a href="javascript:void 0" data-jump="h-qa">こまったとき</a><a href="javascript:void 0" data-jump="h-own">権利・利用</a></nav>
  <div class="hp">
   <article class="hc2" id="h-rule"><h3><i>R</i>大会ルール</h3>
    <table><tbody>
@@ -1287,6 +1296,21 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
    <li><b>「閲覧モード」と出る</b>：Claudeにログインしていないか、送信の権限がありません。リーダーは運営に招待してもらってください。</li>
    <li><b>入室IDがちがうと言われる</b>：大文字・小文字は気にしなくて大丈夫です。運営に最新のIDを確認してください。</li>
   </ul></article>
+  <article class="hc2" id="h-own"><h3><i>©</i>所有権・利用について</h3>
+   <div class="own-hand">
+    <figure class="own-p"><img src="img/p20.webp" alt="" loading="lazy"><figcaption>最低さん<small>前の管理者</small></figcaption></figure>
+    <div class="own-arrow">→<small>引き継ぎ</small></div>
+    <figure class="own-p"><img src="img/p13.webp" alt="" loading="lazy"><figcaption>ベビースター<small>現在の管理者</small></figcaption></figure>
+   </div>
+   <p class="own-note">このアプリの所有・管理は、<b>最低さん</b> から <b>ベビースター</b> へ引き継がれました。運用・更新・当日の対応は、現在の管理者が行います。</p>
+   <table><tbody>
+   <tr><th>作成の目的</th><td>第四回ハイパースプラ大会の運営・観戦のために作られたアプリです。</td></tr>
+   <tr><th>無断使用の禁止</th><td>管理者の許可なく、このアプリやその一部を使用・複製・再配布することを禁止します。</td></tr>
+   <tr><th>転用の禁止</th><td>他の大会・イベント・サービスへの転用や流用、外部サイトへの組み込みを禁止します。</td></tr>
+   <tr><th>悪用の禁止</th><td>データの改ざん、なりすまし、嫌がらせ、その他の悪用を禁止します。</td></tr>
+   <tr><th>使いたいとき</th><td>利用・引き継ぎを希望する場合は、必ず現在の管理者に連絡し、許可を得てください。</td></tr>
+   </tbody></table>
+  </article>
  </div>
 </section></main>
 
