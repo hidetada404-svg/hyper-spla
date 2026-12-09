@@ -1475,9 +1475,9 @@ const loadLocal=()=>loadFrom(readEmbedded());
 const snapshot=()=>({picks:S.picks,res:S.res,fres:S.fres,rep:S.rep,rdy:S.rdy,prof:S.prof,str:S.str,ch:S.ch,seen:S.seen,code:S.code,lcode:S.lcode,acode:S.acode,gcode:S.gcode,ppub:S.ppub,spub:S.spub,started:S.started||null});
 const saveLocal=()=>lsSet("hs-demo4",snapshot());
 let art=null,readOnly=false,tplText=null;
-const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="spub"){S.spub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy","str","ch","seen"].forEach(x=>S[x]={});S.started=0;return}if(v===null)delete S[c][k];else S[c][k]=v});
+const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="spub"){S.spub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy","str","seen"].forEach(x=>S[x]={});S.started=0;return}if(v===null)delete S[c][k];else S[c][k]=v});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="spub"?S.spub===!!v:c==="started"?S.started===(Number(v)||0):c==="wipe"?["picks","res","fres","rep","rdy","str","ch"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
+const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="spub"?S.spub===!!v:c==="started"?S.started===(Number(v)||0):c==="wipe"?["picks","res","fres","rep","rdy","str"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
 const MARK="__HS_"+"STATE__";
 const getTpl=async()=>{if(tplText)return tplText;try{const r=await fetch("tpl.txt",{cache:"no-store"});if(r.ok){const t=await r.text();if(t.includes(MARK)&&/^<!DOCTYPE html>/i.test(t.trim())){tplText=t;return t}}}catch(e){}return null};
 const buildHTML=t=>t.replace(MARK,JSON.stringify(snapshot()).replace(/</g,"\\u003c"));
@@ -1490,7 +1490,7 @@ const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.
 let fbLater=false;addEventListener("focusout",()=>setTimeout(()=>{const ae=document.activeElement;if(fbLater&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){fbLater=false;rerender()}},50));
 const fbSoon=()=>{clearTimeout(fbT);fbT=setTimeout(()=>fbLoad().catch(()=>{}),250)};
 const fbReq=(path,method,body)=>fetch(FB+path+".json",{method,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r});
-const fbSave=async(ps,msg,col)=>{applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="spub")await fbReq("/spub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,str:null,ch:null,seen:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
+const fbSave=async(ps,msg,col)=>{applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="spub")await fbReq("/spub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,str:null,seen:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
 const fbStart=()=>{mode="fb";setMode();fbLoad().catch(()=>toast("データを読み込めませんでした。通信を確認してください","#ff3b5c"));
  const go=()=>{try{const es=new EventSource(FB+".json");es.addEventListener("put",fbSoon);es.addEventListener("patch",fbSoon);es.onerror=()=>{es.close();setTimeout(go,3000)}}catch(e){setInterval(fbSoon,4000)}};go();
  addEventListener("visibilitychange",()=>{if(!document.hidden)fbSoon()})};
@@ -1795,7 +1795,7 @@ const renderAdmin=()=>{
   <div class="qk"><button class="btn" type="button" data-xlsx>Excelで書き出す</button><a class="btn w" href="#rank">順位表の画像</a><a class="btn w" href="#tally">集計</a></div>
   <p class="lbl" style="margin-top:22px">選手プロフィール</p>${pubBox()}
   <p class="lbl" style="margin-top:22px">リセット</p>
-  <div class="rst"><div class="rst1"><span><b>すべてリセット</b><small>全試合の結果・ピック・リーダーの報告・集計・決勝を消して、最初の状態に戻します</small></span><button class="btn ${armed==="all"?"danger":""}" type="button" data-rall>${armed==="all"?"本当にリセット（もう一度押す）":"すべてリセット"}</button></div>
+  <div class="rst"><div class="rst1"><span><b>すべてリセット</b><small>全試合の結果・ピック・リーダーの報告・集計・決勝を消して、最初の状態に戻します。<b>応援コメントと選手プロフィールは消えません</b></small></span><button class="btn ${armed==="all"?"danger":""}" type="button" data-rall>${armed==="all"?"本当にリセット（もう一度押す）":"すべてリセット"}</button></div>
   ${[...M,...FM.map(f=>fObj(f.id))].map(m=>{const has=Object.keys(S.rdy).some(k=>k.split("_")[0]===m.id)||Object.keys(S.picks).some(k=>k.split("_")[0]===m.id)||Object.keys(S.rep).some(k=>k.split("_")[0]===m.id)||(m.kind?fRes(m.id).w.length:!!S.res[m.id]);return `<div class="rst1 sm"><span><b>${m.lab}</b><small>${m.a&&m.b?esc(sn(by[m.a]))+" vs "+esc(sn(by[m.b])):"—"}　${stTag(m)}</small></span><button class="btn w ${armed===m.id?"danger":""}" type="button" data-rone="${m.id}" ${has?"":"disabled"}>${armed===m.id?"本当にリセット":"この試合をリセット"}</button></div>`}).join("")}</div>`}
  $("adm").innerHTML=nav+body};
 /* ---------- standings ---------- */
