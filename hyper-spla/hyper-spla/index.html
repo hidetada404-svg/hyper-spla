@@ -512,8 +512,8 @@ button{font:inherit;color:inherit}
 .fxw-rays{position:absolute;z-index:2;left:50%;top:42%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;object-fit:cover;mix-blend-mode:screen;opacity:0;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 25%,transparent 65%);mask:radial-gradient(circle,#000 25%,transparent 65%);animation:fxRays 1.2s .9s ease-out forwards,fxSpin 40s 1s linear infinite}
 @keyframes fxRays{to{opacity:.38}}
 .fxw-vig{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.6) 100%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 50%)}
-.fxw-crack{position:absolute;z-index:25;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;object-fit:contain;animation:fxCrack 1s .02s ease-out both;pointer-events:none}
-@keyframes fxCrack{0%{opacity:1;transform:scale(.9)}55%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
+.fxw-crack{position:absolute;z-index:4;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;object-fit:contain;opacity:0;animation:fxCrack .6s .02s ease-out both;pointer-events:none}
+@keyframes fxCrack{0%{opacity:.45;transform:scale(.95)}100%{opacity:0;transform:scale(1.1)}}
 .fxw-hd{position:relative;display:grid;place-items:center}
 .fxw-hd>*{grid-area:1/1}.fxw-boom,.ko-boom,.fxc-boom{position:absolute;left:50%;top:50%}
 .fxw-boom{width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;opacity:0;animation:fxBoom .9s .95s cubic-bezier(.1,.9,.3,1) both,fxSpin 24s 1.8s linear infinite}
@@ -608,41 +608,15 @@ button{font:inherit;color:inherit}
 .sx-int{margin-top:18px;padding:clamp(14px,3vw,24px);border-radius:18px;background:#fff8e1;color:#1d1a14;border:2px solid #f5c542}
 .sx-int .nf-hd{grid-template-columns:1fr}
 </style><style>
-.own-hand{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,30px);margin:6px 0 14px;flex-wrap:wrap}
-.own-p{margin:0;text-align:center}
-.own-p img{width:clamp(72px,20vw,110px);height:clamp(72px,20vw,110px);border-radius:50%;object-fit:cover;border:4px solid var(--k);box-shadow:0 3px 0 rgba(0,0,0,.3);background:#fff}
-.own-p figcaption{margin-top:6px;font-weight:800;font-size:15px;line-height:1.3}
-.own-p figcaption small{display:block;font-weight:700;font-size:12px;opacity:.7}
-.own-arrow{font-size:clamp(28px,7vw,44px);font-weight:900;color:var(--k);text-align:center;line-height:1}
-.own-arrow small{display:block;font-size:12px;font-weight:800;opacity:.8}
-.own-note{margin:0 0 12px;line-height:1.7}
-</style><style>
-.jn{display:grid;grid-template-columns:1fr;gap:8px}
-@media(min-width:620px){.jn{grid-template-columns:1fr 1fr}}
-.jn-t{border:2px solid #eee;border-left:6px solid var(--tc,#ccc);border-radius:10px;padding:8px 10px}
-.jn-th{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
-.jn-b{font-size:12px;font-weight:800;color:#fff;background:#c0392b;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.jn-b.ok{background:#2e9e4f}
-.jn-ms{display:flex;flex-wrap:wrap;gap:6px}
-.jn-m{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f3f3f3;color:#999}
-.jn-m i{width:9px;height:9px;border-radius:50%;background:#ccc;display:inline-block;flex:none}
-.jn-m.on{background:#e6f7ec;color:#1c7a3c}.jn-m.on i{background:#22b14c}
-.jn-m.away{background:#fff6e5;color:#9a6a12}.jn-m.away i{background:#f0a52a}
-.jn-m.no{background:#fdecec;color:#c0392b}.jn-m.no i{background:#fff;box-shadow:inset 0 0 0 2px #e4a9a9}
-.jn-m em{font-style:normal;font-size:10px;font-weight:900;background:var(--tc,#333);color:#fff;border-radius:4px;padding:0 3px;margin-left:1px}
-.jn-m small{font-weight:700;opacity:.85;margin-left:1px}
-.jn-miss{font-size:13px;color:#c0392b;font-weight:800}
-.jn-all{font-size:13px;color:#2e9e4f;font-weight:800}
-.jn-help{font-size:12px;color:#999;margin:9px 0 0;line-height:1.6}
-</style><style>
-.stsec .stgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:680px){.stsec .stgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stc-adm{border:2px solid #f5c542;background:linear-gradient(135deg,rgba(245,197,66,.12),rgba(255,79,163,.08));box-shadow:0 0 0 1px rgba(245,197,66,.4) inset}
-.stc-admk{font-size:10px;font-weight:900;letter-spacing:.14em;color:#f5c542;margin-top:2px}
-.stc-admr{font-size:12px;font-weight:700;opacity:.85;text-align:center;line-height:1.35}
-.adm-mans{display:flex;flex-direction:column;gap:6px;width:100%;max-width:200px;padding:0 6px;margin-top:6px}
-.adm-m{font-size:12px;padding:7px 8px}
-.adm-note{font-size:11px;opacity:.7;text-align:center;line-height:1.5;padding:0 8px;margin-top:4px}
+.frsx{display:grid;gap:6px;margin-top:8px}
+.frsx-r{display:grid;gap:4px;padding:6px 8px;border-left:6px solid var(--c);background:#f5f5f8}
+.frsx-r>b{font-size:13px;font-weight:800}
+.frsx-o{display:flex;flex-wrap:wrap;gap:4px}
+.frsx-b{display:flex;align-items:center;gap:4px;min-height:36px;padding:2px 8px 2px 2px;border:2px solid #ccc;border-radius:99px;background:#fff;color:var(--k);font-weight:800;font-size:12px;cursor:pointer}
+.frsx-b img,.frsx-v img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.frsx-b[aria-pressed="true"]{border-color:var(--k);background:var(--c);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.frsx-v{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}
+.frsx-n{font-size:13px;color:#999;font-weight:800}
 </style></head>
 <body>
 <svg id="bgsp" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></svg>
@@ -1222,7 +1196,7 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
 .rp small{font-family:"Lilita One",sans-serif;font-size:16px}
 .exp{margin-top:22px}
 #imgbox img{display:block;width:100%;max-width:720px;margin-top:12px;border:3px solid var(--k)}
-@media(max-width:640px){.rkr{grid-template-columns:44px 44px minmax(0,1fr) auto;gap:8px}.rkr .rn{font-size:28px}.rkr img{width:40px;height:40px}.rs2{min-width:46px;padding:2px 6px}.rs2 b{font-size:16px}.rs2 small{font-size:10px}.rkr{grid-template-columns:40px 40px minmax(0,1fr) auto auto auto auto;gap:4px;padding-right:6px}.rkr .rt .tn{font-size:14px}.rs2{min-width:38px}.rp b{font-size:26px}}
+@media(max-width:640px){.rkr{grid-template-columns:44px 44px minmax(0,1fr) auto;gap:8px}.rkr .rn{font-size:28px}.rkr img{width:40px;height:40px}.rs2{min-width:46px;padding:2px 6px}.rs2 b{font-size:16px}.rs2 small{font-size:10px}.rkr{grid-template-columns:40px 40px minmax(0,1fr) auto auto auto auto;gap:4px;padding-right:6px}.rkr .rt .tn{font-size:14px}.rs2{min-width:38px}.rp b{font-size:26px}.rkr{grid-template-columns:40px 44px repeat(3,minmax(0,1fr)) auto;grid-template-rows:auto auto;gap:4px 6px;padding:6px 8px 6px 0;min-height:0}.rkr .rn{grid-column:1;grid-row:1/3;margin:-6px 0}.rkr>.sqi,.rkr>img{grid-column:2;grid-row:1/3}.rkr .rt{grid-column:3/6;grid-row:1}.rkr .rt .tn{font-size:15px;white-space:normal;overflow:visible;line-height:1.25}.rkr .rs2{grid-row:2;min-width:0;padding:2px 2px}.rkr .rs2 small{font-size:9px;white-space:nowrap}.rkr .rp{grid-column:6;grid-row:1/3;align-self:center;padding:2px 8px}}
 .hp{display:grid;gap:16px}
 .hc2{background:#fff;color:var(--k);border:3px solid var(--k);box-shadow:0 4px 0 rgba(0,0,0,.45)}
 .hc2>h3{margin:0;padding:10px 16px;background:var(--k);color:var(--tag);font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:19px;display:flex;align-items:center;gap:10px}
@@ -1247,7 +1221,7 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
 .ft img{width:44px;height:44px;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px var(--c)}
 .ft .sd{align-self:stretch;display:grid;place-items:center;background:var(--c);font-family:"Mochiy Pop One",sans-serif;font-size:13px;color:var(--k)}
 .ft .fn{font-weight:800;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ft .fn small{display:block;font-size:11px;color:#d61f45}
+.ft .fn small{display:block;width:fit-content;font-size:11px;color:#fff;background:#d61f45;padding:0 6px;margin:1px 0 2px}
 .ft .fn em{display:inline-block;font-style:normal;font-size:11px;background:var(--k);color:var(--tag);padding:0 6px;margin-top:2px}
 .ft .fw{font-family:"Lilita One",sans-serif;font-size:34px;text-align:center}
 .ft.win{background:var(--c)}
@@ -1275,7 +1249,7 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
 <main id="v-rank" class="view"><section class="wrap sec"><div class="sh"><h2>順位</h2><p>運営が結果を入れると自動で更新されます</p></div><div id="rk"></div></section></main>
 <main id="v-help" class="view"><section class="wrap sec">
  <p style="margin:0 0 10px"><a class="btn w" href="#home">← もどる</a></p><div class="sh"><h2>大会ルールと使い方</h2><p>大会当日：12月10日（木）20:00〜</p></div>
- <nav class="hnav"><a href="javascript:void 0" data-jump="h-rule">大会ルール</a><a href="javascript:void 0" data-jump="h-in">入室のしかた</a><a href="javascript:void 0" data-jump="h-ld">リーダー</a><a href="javascript:void 0" data-jump="h-mb">メンバー</a><a href="javascript:void 0" data-jump="h-ad">運営</a><a href="javascript:void 0" data-jump="h-vn">会場の見方</a><a href="javascript:void 0" data-jump="h-qa">こまったとき</a><a href="javascript:void 0" data-jump="h-own">権利・利用</a></nav>
+ <nav class="hnav"><a href="javascript:void 0" data-jump="h-rule">大会ルール</a><a href="javascript:void 0" data-jump="h-in">入室のしかた</a><a href="javascript:void 0" data-jump="h-ld">リーダー</a><a href="javascript:void 0" data-jump="h-mb">メンバー</a><a href="javascript:void 0" data-jump="h-ad">運営</a><a href="javascript:void 0" data-jump="h-vn">会場の見方</a><a href="javascript:void 0" data-jump="h-qa">こまったとき</a></nav>
  <div class="hp">
   <article class="hc2" id="h-rule"><h3><i>R</i>大会ルール</h3>
    <table><tbody>
@@ -1311,7 +1285,7 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
   <article class="hc2" id="h-ad"><h3><i>運</i>運営の使い方</h3><ol>
    <li><b>運営</b> 画面の「設定」で、運営・リーダー・メンバー（観戦）の3つの入室IDを決めて、それぞれの人に伝えます。</li><li><b>集計</b> 画面で、集計表と同じ形（試合ごとの勝利チーム・ノックアウト・勝ち点、チームごとの合計）を見ながら結果を入力できます。</li>
    <li>進行は <b>自動</b> です。両チームのリーダーの報告が一致して2ゲームの結果がそろうと、その試合は終了になり、次の試合のチームに準備の合図が出ます。</li><li>運営画面は <b>進行／会場／対戦／連絡／設定</b> のタブに分かれています。「会場」でオモテα・オモテβ・ウラα・ウラβに今どのチームがいるか、「対戦」で全試合の状況が見られます。</li>
-   <li>結果は <b>リーダー2人の報告が一致すると自動で集計に反映</b> されます。運営は「会場」「対戦」タブで、報告が一致していない試合を確認して直接声をかけてください。</li><li><b>設定</b> タブから「すべてリセット」「この試合をリセット」ができます（押したあと、もう一度押すと実行）。応援コメントと選手プロフィールはリセットでは消えません。</li><li><b>設定</b> タブの「ファイルに保存」で全データを控えておけます。運営でログイン中の端末には自動の控えも残り、「この状態に戻す」で戻せます。</li><li>決勝トーナメントは <b>決勝</b> タブで、勝ったチームのボタンを押して進めます。予選の順位から組み合わせが自動で決まります。</li><li><span class="kbd">Excelで書き出す</span> で、いつもの集計表と同じ形のファイルを保存できます。</li>
+   <li>結果は <b>リーダー2人の報告が一致すると自動で集計に反映</b> されます。運営は「会場」「対戦」タブで、報告が一致していない試合を確認して直接声をかけてください。</li><li><b>設定</b> タブから「すべてリセット」「この試合をリセット」ができます（押したあと、もう一度押すと実行）。</li><li>決勝トーナメントは <b>決勝</b> タブで、勝ったチームのボタンを押して進めます。予選の順位から組み合わせが自動で決まります。</li><li><span class="kbd">Excelで書き出す</span> で、いつもの集計表と同じ形のファイルを保存できます。</li>
    <li><b>順位</b> タブ → <span class="kbd">画像を作る</span> → <span class="kbd">画像を保存</span> で、Discordの結果チャンネルに貼れる画像ができます。</li>
    <li>チームが決めたステージ・ルールと、<b>ピック時間（1分）の超過</b> は、ベルと「連絡の記録」に届きます。「進行」タブにも超過しているチームが出ます。</li>
   </ol></article>
@@ -1323,21 +1297,6 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
    <li><b>「閲覧モード」と出る</b>：Claudeにログインしていないか、送信の権限がありません。リーダーは運営に招待してもらってください。</li>
    <li><b>入室IDがちがうと言われる</b>：大文字・小文字は気にしなくて大丈夫です。運営に最新のIDを確認してください。</li>
   </ul></article>
-  <article class="hc2" id="h-own"><h3><i>©</i>所有権・利用について</h3>
-   <div class="own-hand">
-    <figure class="own-p"><img src="img/p20.webp" alt="" loading="lazy"><figcaption>最低さん<small>前の管理者</small></figcaption></figure>
-    <div class="own-arrow">→<small>引き継ぎ</small></div>
-    <figure class="own-p"><img src="img/p13.webp" alt="" loading="lazy"><figcaption>ベビースター<small>現在の管理者</small></figcaption></figure>
-   </div>
-   <p class="own-note">このアプリの所有・管理は、<b>最低さん</b> から <b>ベビースター</b> へ引き継がれました。運用・更新・当日の対応は、現在の管理者が行います。</p>
-   <table><tbody>
-   <tr><th>作成の目的</th><td>第四回ハイパースプラ大会の運営・観戦のために作られたアプリです。</td></tr>
-   <tr><th>無断使用の禁止</th><td>管理者の許可なく、このアプリやその一部を使用・複製・再配布することを禁止します。</td></tr>
-   <tr><th>転用の禁止</th><td>他の大会・イベント・サービスへの転用や流用、外部サイトへの組み込みを禁止します。</td></tr>
-   <tr><th>悪用の禁止</th><td>データの改ざん、なりすまし、嫌がらせ、その他の悪用を禁止します。</td></tr>
-   <tr><th>使いたいとき</th><td>利用・引き継ぎを希望する場合は、必ず現在の管理者に連絡し、許可を得てください。</td></tr>
-   </tbody></table>
-  </article>
  </div>
 </section></main>
 
@@ -1427,7 +1386,7 @@ const isAdmin=()=>me&&me.kind==="admin";
 const kindName={leader:"リーダー",member:"メンバー",admin:"運営",guest:"観戦・配信"};
 
 /* ---------- state ---------- */
-const S={picks:{},status:{},res:{},fres:{},rep:{},rdy:{},prof:{},str:{},ch:{},seen:{},spub:false,code:DEMO_ID,lcode:DEMO_L,acode:DEMO_A,gcode:DEMO_G,ppub:false};
+const S={picks:{},status:{},res:{},fres:{},rep:{},rdy:{},prof:{},str:{},ch:{},frs:{},spub:false,code:DEMO_ID,lcode:DEMO_L,acode:DEMO_A,gcode:DEMO_G,ppub:false};
 let mode="init",room=null,peers=[];
 const validPick=(id,v)=>{if(!v||typeof v!=="object")return null;const i0=id.split("_")[0];const g=Number(id.split("_")[1]);if(mById[i0]){if(!(g===0||g===1))return null}else if(FIDS.has(i0)){if(!(g>=0&&g<=2))return null}else return null;
  if(!RULES.includes(v.rule)||!POOL[v.rule].includes(v.stage))return null;const w=v.by==="admin"||by[v.by]?v.by:null;if(!w)return null;return {rule:v.rule,stage:v.stage,by:w,at:Number(v.at)||0}};
@@ -1470,14 +1429,14 @@ const seedLocal=()=>{const now=Date.now();return {picks:{"m1_0":{rule:"ガチエ
 /* ---------- 保存：データはページ自体に埋め込み（artifact）。だれでもサインインなしで閲覧でき、書き込みは編集者だけ ---------- */
 const ss={get:(k,d)=>{try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 const readEmbedded=()=>{try{const el=document.getElementById("hs-state");const t=el?el.textContent:"";return t&&t.trim()[0]==="{"?JSON.parse(t):{}}catch(e){return {}}};
-const loadFrom=d=>{d=d||{};S.picks={};S.status={};S.res={};S.fres={};S.rep={};S.rdy={};S.prof={};S.ch={};for(const k in d.ch||{}){const v=validCh(k,d.ch[k]);if(v)S.ch[k]=v}S.seen={};for(const k in d.seen||{}){const v=validSeen(k,d.seen[k]);if(v)S.seen[k]=v}S.str={};for(const k in d.str||{}){const v=validStr(k,d.str[k]);if(v)S.str[k]=v}for(const k in d.picks||{}){const v=validPick(k,d.picks[k]);if(v)S.picks[k]=v}for(const k in d.res||{}){const v=validRes(d.res[k]);if(v&&mById[k])S.res[k]=v}for(const k in d.fres||{}){const v=validFres(d.fres[k]);if(v&&FIDS.has(k))S.fres[k]=v}for(const k in d.rep||{}){const v=validRep(k,d.rep[k]);if(v)S.rep[k]=v}for(const k in d.rdy||{}){const v=validRdy(k,d.rdy[k]);if(v)S.rdy[k]=v}for(const k in d.prof||{}){const v=validProf(k,d.prof[k]);if(v)S.prof[k]=v}S.code=cleanCode(d.code)||DEMO_ID;S.lcode=cleanCode(d.lcode)||DEMO_L;S.acode=cleanCode(d.acode)||DEMO_A;S.gcode=cleanCode(d.gcode)||DEMO_G;S.started=Number(d.started)>0?Number(d.started):0;S.ppub=d.ppub===true;S.spub=d.spub===true};
+const loadFrom=d=>{d=d||{};S.picks={};S.status={};S.res={};S.fres={};S.rep={};S.rdy={};S.prof={};S.ch={};for(const k in d.ch||{}){const v=validCh(k,d.ch[k]);if(v)S.ch[k]=v}S.frs={};for(const k in d.frs||{}){const v=validFrs(k,d.frs[k]);if(v)S.frs[k]=v}S.str={};for(const k in d.str||{}){const v=validStr(k,d.str[k]);if(v)S.str[k]=v}for(const k in d.picks||{}){const v=validPick(k,d.picks[k]);if(v)S.picks[k]=v}for(const k in d.res||{}){const v=validRes(d.res[k]);if(v&&mById[k])S.res[k]=v}for(const k in d.fres||{}){const v=validFres(d.fres[k]);if(v&&FIDS.has(k))S.fres[k]=v}for(const k in d.rep||{}){const v=validRep(k,d.rep[k]);if(v)S.rep[k]=v}for(const k in d.rdy||{}){const v=validRdy(k,d.rdy[k]);if(v)S.rdy[k]=v}for(const k in d.prof||{}){const v=validProf(k,d.prof[k]);if(v)S.prof[k]=v}S.code=cleanCode(d.code)||DEMO_ID;S.lcode=cleanCode(d.lcode)||DEMO_L;S.acode=cleanCode(d.acode)||DEMO_A;S.gcode=cleanCode(d.gcode)||DEMO_G;S.started=Number(d.started)>0?Number(d.started):0;S.ppub=d.ppub===true;S.spub=d.spub===true};
 const loadLocal=()=>loadFrom(readEmbedded());
-const snapshot=()=>({picks:S.picks,res:S.res,fres:S.fres,rep:S.rep,rdy:S.rdy,prof:S.prof,str:S.str,ch:S.ch,seen:S.seen,code:S.code,lcode:S.lcode,acode:S.acode,gcode:S.gcode,ppub:S.ppub,spub:S.spub,started:S.started||null});
+const snapshot=()=>({picks:S.picks,res:S.res,fres:S.fres,rep:S.rep,rdy:S.rdy,frs:S.frs,prof:S.prof,str:S.str,ch:S.ch,code:S.code,lcode:S.lcode,acode:S.acode,gcode:S.gcode,ppub:S.ppub,spub:S.spub,started:S.started||null});
 const saveLocal=()=>lsSet("hs-demo4",snapshot());
 let art=null,readOnly=false,tplText=null;
-const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="spub"){S.spub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy","str","seen"].forEach(x=>S[x]={});S.started=0;return}if(c==="restore"){loadFrom(Object.assign({},snapshot(),v));return}if(v===null)delete S[c][k];else S[c][k]=v});
+const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="spub"){S.spub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy","str","ch","frs"].forEach(x=>S[x]={});S.started=0;return}if(v===null)delete S[c][k];else S[c][k]=v});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="spub"?S.spub===!!v:c==="started"?S.started===(Number(v)||0):c==="restore"?true:c==="wipe"?["picks","res","fres","rep","rdy","str"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
+const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="spub"?S.spub===!!v:c==="started"?S.started===(Number(v)||0):c==="wipe"?["picks","res","fres","rep","rdy","str","ch","frs"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
 const MARK="__HS_"+"STATE__";
 const getTpl=async()=>{if(tplText)return tplText;try{const r=await fetch("tpl.txt",{cache:"no-store"});if(r.ok){const t=await r.text();if(t.includes(MARK)&&/^<!DOCTYPE html>/i.test(t.trim())){tplText=t;return t}}}catch(e){}return null};
 const buildHTML=t=>t.replace(MARK,JSON.stringify(snapshot()).replace(/</g,"\\u003c"));
@@ -1486,56 +1445,15 @@ const RO_MSG="この画面は閲覧専用です。入力できるのは、運営
 const stashUI=()=>{const f=document.getElementById("pform");let pf=null;if(f){pf={k:f.dataset.k};["w","fav","fy","ap","hb","msg"].forEach(x=>pf[x]=f.elements[x]?f.elements[x].value:"")}ss.set("hs-ui",{h:location.hash,y:scrollY,draft,rdraft,profEdit,pf})};
 const FB=(()=>{try{const u=String(window.HS_DB||"").trim().replace(/\/+$/,"");return (/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(u)||/^http:\/\/localhost:\d+\/fb$/.test(u))?u+"/"+(String(window.HS_KEY||"hs4").replace(/[^a-zA-Z0-9_-]/g,"")||"hs4"):""}catch(e){return ""}})();
 let fbBusy=0,fbT=null;
-const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);const d=await r.json();if(fbBusy)return;const f=document.getElementById("pform");if(f){pfRestore={k:f.dataset.k};["w","fav","fy","ap","hb","msg"].forEach(x=>pfRestore[x]=f.elements[x]?f.elements[x].value:"")}loadFrom(d||{});S.loaded=true;try{autoBk(d||{})}catch(e){}const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){fbLater=true}else{setMode();rerender()}toastNew()};
+const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);const d=await r.json();if(fbBusy)return;const f=document.getElementById("pform");if(f){pfRestore={k:f.dataset.k};["w","fav","fy","ap","hb","msg"].forEach(x=>pfRestore[x]=f.elements[x]?f.elements[x].value:"")}loadFrom(d||{});S.loaded=true;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){fbLater=true}else{setMode();rerender()}toastNew();autoSettle()};
+/* 両リーダーの報告が一致しているのに結果が入っていない試合を、リーダー・運営の端末が自動で反映する（同時に報告したときの取りこぼし対策） */
+let settling=false;const autoSettle=()=>{if(settling||mode!=="fb"||!S.loaded||!(isAdmin()||isLeader()))return;const ps=[];
+ M.forEach(m=>{if(!isAdmin()&&![m.a,m.b].includes(myTeam()))return;let cur=null;[0,1].forEach(g=>{if(resOf(m,g))return;const c=repCheck(m,g);if(c.n===2&&c.ok){cur=cur||{...(S.res[m.id]||{})};cur["g"+g]=c.w;cur["t"+g]=c.at||Date.now();cur["k"+g]=!!c.ko}});if(cur)ps.push(["res",m.id,cur])});
+ if(!ps.length)return;settling=true;save(ps,"両チームの報告が一致したので、結果を集計に反映しました","#5fe08a").finally(()=>{setTimeout(()=>{settling=false},1500)})};
 let fbLater=false;addEventListener("focusout",()=>setTimeout(()=>{const ae=document.activeElement;if(fbLater&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){fbLater=false;rerender()}},50));
 const fbSoon=()=>{clearTimeout(fbT);fbT=setTimeout(()=>fbLoad().catch(()=>{}),250)};
 const fbReq=(path,method,body)=>fetch(FB+path+".json",{method,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r});
-const fbSave=async(ps,msg,col)=>{try{autoBk(snapshot())}catch(e){}applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="spub")await fbReq("/spub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="restore")await fbReq("","PATCH",v);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,str:null,seen:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
-
-/* ---------- backup ---------- */
-const BKF=["picks","res","fres","rep","rdy","prof","str","ch","started"];
-const BKK=()=>"hs-bk-"+((FB||"").split("/").pop()||"local");
-const bkData=d=>{const o={};BKF.forEach(k=>{if(d&&d[k]!=null&&d[k]!==0)o[k]=d[k]});return o};
-const bkN=(d,k)=>Object.keys((d&&d[k])||{}).length;
-const bkCount=d=>["ch","res","fres","prof","picks","rep","rdy","str"].reduce((n,k)=>n+bkN(d,k),0);
-const bkGet=()=>{const b=lsGet(BKK(),null);return b&&typeof b==="object"&&Array.isArray(b.hist)?b:{latest:null,hist:[]}};
-const bkPush=(b,e)=>{if(!e||!bkCount(e.d))return;if(b.hist.some(h=>same(h.d,e.d)))return;b.hist.unshift(e);b.hist=b.hist.slice(0,8)};
-const autoBk=d=>{if(!isAdmin())return;const b=bkGet(),cur=bkData(d),now=Date.now(),L=b.latest;
- if(L&&same(L.d,cur))return;
- if(L&&(bkCount(cur)<bkCount(L.d)||!b.hist.length||now-b.hist[0].t>1800000))bkPush(b,L);
- b.latest={t:now,d:cur};lsSet(BKK(),b)};
-const bkFmt=t=>{const x=new Date(t),p=n=>String(n).padStart(2,"0");return `${x.getMonth()+1}/${x.getDate()} ${p(x.getHours())}:${p(x.getMinutes())}`};
-const bkSum=d=>`応援 ${bkN(d,"ch")}件・結果 ${bkN(d,"res")+bkN(d,"fres")}件・プロフィール ${bkN(d,"prof")}件・報告 ${bkN(d,"rep")}件`;
-let bkPend=null;
-const bkDl=async()=>{let d=null;try{if(FB){const r=await fetch(FB+".json",{cache:"no-store"});if(r.ok)d=await r.json()}}catch(e){}if(!d)d=snapshot();
- const t=new Date(),p=n=>String(n).padStart(2,"0");
- const o={app:"hyper-spla",key:(FB||"").split("/").pop()||"local",savedAt:t.toISOString(),data:d};
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));
- a.download=`hyperspla_backup_${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}_${p(t.getHours())}${p(t.getMinutes())}.json`;
- document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
- toast(`バックアップを保存しました（${bkSum(d)}）`)};
-const bkRestore=async(d,label)=>{const b=bkGet();bkPush(b,{t:Date.now(),d:bkData(snapshot())});lsSet(BKK(),b);
- const o=bkData(d),v={};BKF.forEach(k=>v[k]=o[k]===undefined?null:o[k]);
- return save([["restore",null,v]],`${label}の状態に戻しました`)};
-const bkBox=()=>{const b=bkGet();const list=[...(b.latest?[{...b.latest,i:-1}]:[]),...b.hist.map((h,i)=>({...h,i}))].filter(x=>bkCount(x.d));
- return `<p class="lbl" style="margin-top:22px">データの保存（バックアップ）</p>
- <div class="rst">
-  <div class="rst1"><span><b>全データをファイルに保存</b><small>結果・応援・プロフィール・報告など、今のデータをすべて1つのファイルにしてこの端末に保存します。大会の前・休憩中・終了後に押しておくと安心です</small></span><button class="btn" type="button" data-bkdl>ファイルに保存</button></div>
-  <div class="rst1"><span><b>保存したファイルから戻す</b><small>「ファイルに保存」で作ったファイルを選ぶと、その時の状態に戻せます。入室IDは変わりません</small></span><label class="btn" style="cursor:pointer">ファイルを選ぶ<input type="file" accept=".json,application/json" data-bkfile hidden></label></div>
-  ${bkPend?`<div class="rst1 sm" style="border-color:#ff3b5c"><span><b>${bkFmt(bkPend.t)} のファイル</b><small>${bkSum(bkPend.d)}</small></span><button class="btn ${armed==="bkf"?"danger":""}" type="button" data-bkgo>${armed==="bkf"?"本当に戻す（もう一度押す）":"この状態に戻す"}</button><button class="btn w" type="button" data-bkno>やめる</button></div>`:""}
-  <div class="rst1 sm" style="background:#f4f4f4"><span><b>この端末の自動バックアップ</b><small>運営でログイン中は、データが変わるたびにこの端末へ自動で控えを残します。データが減ったとき（リセットなど）は、減る前の状態を別に残します</small></span></div>
-  ${list.length?list.map(x=>`<div class="rst1 sm"><span><b>${bkFmt(x.t)}${x.i===-1?"（最新）":""}</b><small>${bkSum(x.d)}</small></span><button class="btn ${armed==="bk"+x.i?"danger":""}" type="button" data-bkr="${x.i}">${armed==="bk"+x.i?"本当に戻す（もう一度押す）":"この状態に戻す"}</button></div>`).join(""):`<div class="rst1 sm"><span><small>まだ控えはありません</small></span></div>`}
- </div>`};
-const bkArm=id=>{armed=id;renderAdmin();setTimeout(()=>{if(armed===id){armed="";if(route().v==="admin")renderAdmin()}},5000)};
-document.addEventListener("click",async e=>{if(!isAdmin())return;if(mode==="fb")try{autoBk(snapshot())}catch(x){}
- if(e.target.closest("[data-bkdl]")){await bkDl();return}
- if(e.target.closest("[data-bkno]")){bkPend=null;armed="";renderAdmin();return}
- if(e.target.closest("[data-bkgo]")&&bkPend){if(armed!=="bkf"){bkArm("bkf");return}armed="";const p=bkPend;bkPend=null;await bkRestore(p.d,bkFmt(p.t));renderAdmin();return}
- const r=e.target.closest("[data-bkr]");if(r){const i=Number(r.dataset.bkr),b=bkGet(),x=i===-1?b.latest:b.hist[i];if(!x)return;if(armed!=="bk"+i){bkArm("bk"+i);return}armed="";await bkRestore(x.d,bkFmt(x.t));renderAdmin();return}
-});
-document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closest("[data-bkfile]");if(!f||!isAdmin()||!f.files||!f.files[0])return;const file=f.files[0];
- file.text().then(t=>{const j=JSON.parse(t);const d=j&&typeof j==="object"&&j.data&&typeof j.data==="object"?j.data:j;if(!d||typeof d!=="object"||!bkCount(d))throw 0;bkPend={t:Date.parse(j.savedAt)||file.lastModified||Date.now(),d};armed="";renderAdmin()})
- .catch(()=>toast("このファイルは読み込めませんでした。「ファイルに保存」で作ったファイルを選んでください","#ff3b5c"));f.value=""});
+const fbSave=async(ps,msg,col)=>{applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="spub")await fbReq("/spub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,str:null,ch:null,frs:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
 const fbStart=()=>{mode="fb";setMode();fbLoad().catch(()=>toast("データを読み込めませんでした。通信を確認してください","#ff3b5c"));
  const go=()=>{try{const es=new EventSource(FB+".json");es.addEventListener("put",fbSoon);es.addEventListener("patch",fbSoon);es.onerror=()=>{es.close();setTimeout(go,3000)}}catch(e){setInterval(fbSoon,4000)}};go();
  addEventListener("visibilitychange",()=>{if(!document.hidden)fbSoon()})};
@@ -1558,6 +1476,11 @@ const fRes=id=>S.fres[id]||{w:[],t:[]};
 const validRep=(id,v)=>{const [mid,g,t]=id.split("_");const m=mById[mid];if(!m||!(g==="0"||g==="1")||(t!==m.a&&t!==m.b)||!v||typeof v!=="object"||(v.r!=="w"&&v.r!=="l"))return null;return {r:v.r,ko:v.ko===true,at:Number(v.at)||0}};
 /* 入室完了：ready/{試合}_{チーム} = {at}。両チームそろうと1戦目のピック時間スタート */
 const validRdy=(id,v)=>{const [mid,t]=id.split("_");const m=mById[mid];if(!m||(t!==m.a&&t!==m.b)||!v||typeof v!=="object")return null;return {at:Number(v.at)||0}};
+/* 決勝のお休み選手：frs/{決勝id}_{何戦目}_{チーム} = {i:メンバー番号, at} */
+const validFrs=(id,v)=>{const [fid,g,t]=String(id).split("_");if(!FIDS.has(fid)||!/^[0-2]$/.test(g)||!by[t]||!v||typeof v!=="object")return null;const i=Number(v.i);if(!(i>=0&&i<by[t].mem.length&&i===Math.floor(i)))return null;return {i,at:Number(v.at)||0}};
+const frsOf=(f,g,t)=>{const v=S.frs[`${f.id}_${g}_${t}`];return v?by[t].mem[v.i]:null};
+const canFrs=t=>isAdmin()||(isLeader()&&myTeam()===t);
+const frsBox=(f,g)=>`<div class="frsx">${[f.a,f.b].map(t=>{const tm=by[t],cur=frsOf(f,g,t),ed=canFrs(t)&&!fRes(f.id).w[g];return `<div class="frsx-r" style="${tv(tm)}"><b>${esc(sn(tm))} の休み</b>${ed?`<span class="frsx-o">${tm.mem.map((n,i)=>`<button type="button" class="frsx-b" data-frs="${f.id}_${g}_${t}" data-v="${i}" aria-pressed="${cur===n}">${im(n)}<span>${esc(lab(tm,n))}</span></button>`).join("")}</span>`:cur?`<span class="frsx-v">${im(cur)}<span>${esc(lab(tm,cur))}</span></span>`:`<span class="frsx-n">未定</span>`}</div>`}).join("")}</div>`;
 const rdyOf=(m,t)=>S.rdy[`${m.id}_${t}`]||null;
 const bothReady=m=>!m.kind&&!!rdyOf(m,m.a)&&!!rdyOf(m,m.b);
 const readyAt=m=>bothReady(m)?Math.max(rdyOf(m,m.a).at,rdyOf(m,m.b).at):null;
@@ -1631,7 +1554,7 @@ let pfRestore=null,profEdit=false;
 const writeReady=async m=>{const t=myTeam();const id=`${m.id}_${t}`;if(rdyOf(m,t))return;const v={at:Date.now()};const both=!!rdyOf(m,opp(m,t));
  await save([["rdy",id,v]],both?"両チームそろいました。ピック時間（1分）スタート！":`${sn(by[opp(m,t)])} の入室完了を待っています`,"#5fe08a")};
 
-const resetMatch=async m=>{const ps=[];Object.keys(S.picks).filter(k=>k.split("_")[0]===m.id).forEach(k=>ps.push(["picks",k,null]));Object.keys(S.rep).filter(k=>k.split("_")[0]===m.id).forEach(k=>ps.push(["rep",k,null]));Object.keys(S.rdy).filter(k=>k.split("_")[0]===m.id).forEach(k=>ps.push(["rdy",k,null]));if(m.kind)ps.push(["fres",m.id,null]);else ps.push(["res",m.id,null]);
+const resetMatch=async m=>{const ps=[];Object.keys(S.picks).filter(k=>k.split("_")[0]===m.id).forEach(k=>ps.push(["picks",k,null]));Object.keys(S.rep).filter(k=>k.split("_")[0]===m.id).forEach(k=>ps.push(["rep",k,null]));Object.keys(S.rdy).filter(k=>k.split("_")[0]===m.id).forEach(k=>ps.push(["rdy",k,null]));if(m.kind){ps.push(["fres",m.id,null]);Object.keys(S.frs).filter(k=>k.split("_")[0]===m.id).forEach(k=>ps.push(["frs",k,null]))}else ps.push(["res",m.id,null]);
  for(const k in draft)if(k.split("_")[0]===m.id)delete draft[k];await save(ps,`${m.lab} をリセットしました`)};
 const resetAll=async()=>{for(const k in draft)delete draft[k];await save([["wipe",null,null]],"すべての結果・ピック・報告・集計をリセットしました")};
 let armed="";
@@ -1674,7 +1597,7 @@ const renderGate=()=>{const b=$("gbody");
  else if(gstep===4){const t=by[gtmp.team];b.innerHTML=`${gsteps(3)}<h2>あなたはだれ？</h2><p>${esc(t.name)} のメンバーから自分を選んでください。</p><div class="pgrid">${t.mem.map(n=>`<button type="button" class="pp" data-name="${esc(n)}">${im(n)}<span class="tag">${esc(lab(t,n))}</span></button>`).join("")}</div><button class="back" type="button" data-gback="2">← 戻る</button>`}
 };
 const _rg=renderGate;
-const enter=x=>{me=x;lsSet("hs-me",me);gstep=3;known=null;presence();markSeen();location.hash="home";rerender();toastNew();toast(`${x.kind==="admin"?"運営":x.kind==="guest"?"観戦":lab(by[x.team],x.name)} として入室しました`,"#5fe08a")};
+const enter=x=>{me=x;lsSet("hs-me",me);gstep=3;known=null;presence();location.hash="home";rerender();toastNew();toast(`${x.kind==="admin"?"運営":x.kind==="guest"?"観戦":lab(by[x.team],x.name)} として入室しました`,"#5fe08a")};
 
 /* ---------- home by role ---------- */
 const nextOf=t=>M.find(m=>(m.a===t||m.b===t)&&stOf(m)!=="done");
@@ -1796,22 +1719,6 @@ const renderRest=()=>{const rc=resvCheck();$("rchk").textContent="リザーブ�
  $("tb").innerHTML=`<thead><tr><th>自チーム ＼ 相手</th>${T.map(t=>`<th style="${tv(t)}">${hc(t)}</th>`).join("")}</tr></thead><tbody>`+ord.map(r=>`<tr><th scope="row" style="${tv(r)}">${hc(r)}</th>${T.map(c=>r.id===c.id?`<td class="x"></td>`:`<td style="${tv(r)}">${vline(r,c)}${rr(r,R[r.id][c.id])}</td>`).join("")}</tr>`).join("")+"</tbody>";
  $("ml").innerHTML=ord.map(r=>`<div class="tmb" style="${tv(r)}">${hc(r)}${T.filter(c=>c.id!==r.id).map(c=>`<div class="op"><span class="vsn" style="--oc:${c.c}"><i></i>vs ${esc(sn(c))}　${vline(r,c)}</span>${rr(r,R[r.id][c.id])}</div>`).join("")}</div>`).join("")};
 
-const validSeen=(k,v)=>pByKey(k)&&Number(v)>0?Number(v):null;
-const SEEN_ON=150000;
-const seenAt=k=>Number(S.seen&&S.seen[k])||0;
-const isOn=k=>Date.now()-seenAt(k)<SEEN_ON&&seenAt(k)>0;
-const myMemKey=()=>{if(me&&(me.kind==="leader"||me.kind==="member")&&me.team){const t=by[me.team];if(t&&me.name&&t.mem.includes(me.name))return pkey(t,me.name)}return null};
-let seenT=0;
-const markSeen=()=>{if(mode!=="fb"||document.hidden)return;const k=myMemKey();if(!k)return;const now=Date.now();if(now-seenT<50000)return;seenT=now;save([["seen",k,now]],"")};
-addEventListener("visibilitychange",()=>{if(!document.hidden)markSeen()});
-addEventListener("focus",markSeen);
-setInterval(markSeen,60000);setTimeout(markSeen,3000);
-const notInCount=()=>{let n=0;T.forEach(t=>t.mem.forEach((_,i)=>{if(!seenAt(t.id+"_"+i))n++}));return n};
-const onlineCount=()=>{let n=0;T.forEach(t=>t.mem.forEach((_,i)=>{if(isOn(t.id+"_"+i))n++}));return n};
-const joinPanel=()=>{const miss=notInCount();return `<p class="lbl" style="margin-top:20px">\u5165\u5ba4\u72b6\u6cc1${miss?` <span class="jn-miss">\u307e\u3060 ${miss}\u4eba\u304c\u672a\u5165\u5ba4</span>`:` <span class="jn-all">\u5168\u54e1\u5165\u5ba4\u6e08\u307f</span>`}</p>
-<div class="jn">${T.map(t=>{const not=t.mem.filter((_,i)=>!seenAt(t.id+"_"+i)).length;return `<div class="jn-t" style="--tc:${t.c}"><div class="jn-th"><b>${esc(t.short||t.name)}</b>${not?`<span class="jn-b">\u672a\u5165\u5ba4 ${not}</span>`:`<span class="jn-b ok">OK</span>`}</div><div class="jn-ms">${t.mem.map((n,i)=>{const k=t.id+"_"+i,at=seenAt(k),st=!at?"no":isOn(k)?"on":"away",ti=at?new Date(at).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"}):"";return `<span class="jn-m ${st}"><i></i>${esc(lab(t,n))}${i===0?"<em>L</em>":""}${st==="away"?`<small>${ti}</small>`:""}</span>`}).join("")}</div></div>`}).join("")}</div>
-<p class="jn-help">\u25cf \u5165\u5ba4\u4e2d\u3000\u25cf \u96e2\u5e2d\uff08\u6700\u5f8c\u306b\u898b\u305f\u6642\u523b\uff09\u3000\u25cb \u307e\u3060\u5165\u5ba4\u3057\u3066\u3044\u307e\u305b\u3093</p>`};
-
 /* ---------- admin ---------- */
 const onlineBy=()=>{const c={admin:0,guest:0};T.forEach(t=>c[t.id]=0);peers.forEach(p=>{const x=p.presence||{};const k=by[x.team]?x.team:x.kind==="admin"?"admin":"guest";c[k]=(c[k]||0)+1});return c};
 let admTab="prog";
@@ -1827,8 +1734,7 @@ const renderAdmin=()=>{
  let body="";const od=overdue();
  const startbox=`<div id="startbox" class="startbox ${S.started?"on":""}"><span><b>${S.started?"大会中":"大会開始前"}</b><small>${S.started?"全員に試合の画面が表示されています（"+new Date(S.started).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"})+" 開始）":"メンバー・リーダー・観戦の人には待機画面が表示されています。リーダーは「全員入室しました」を押せません"}</small></span>${S.started?`<button class="btn w ${armed==="start0"?"danger":""}" type="button" data-start="0">${armed==="start0"?"もう一度押すと開始前に戻ります":"開始前に戻す"}</button>`:`<button class="btn big ${armed==="start1"?"danger":""}" type="button" data-start="1">${armed==="start1"?"もう一度押すと開始します":"大会を開始する"}</button>`}</div>`;
  if(admTab==="prog"){body=startbox+`<p class="lbl">ピック時間超過</p>${od.length?od.map(({m,g,late})=>`<div class="td urgent"><span class="w">${gcode(m,g)}（${m.lab}）：${esc(sn(by[picker(m,g)]))} がまだ選んでいません<small>${venue(m,picker(m,g))}・超過 <span class="ptimer over" data-dl="${pickDl(m,g)}" data-st="${pickStart(m,g)}">+${fmtMS(late)}</span></small></span><a class="btn w" href="#${m.id}">見る</a></div>`).join(""):`<div class="ok">ピック時間を過ぎているチームはありません。</div>`}
- <div style="height:16px"></div>`;body+=`<div class="kp"><div><b>${done}/10</b><small>終わった試合</small></div><div><b>${live.length}</b><small>進行中</small></div><div><b>${M.reduce((a,m)=>a+(resOf(m,0)?1:0)+(resOf(m,1)?1:0),0)}/20</b><small>確定した結果</small></div><div><b>${onlineCount()}</b><small>いま入室中</small></div></div>
-  ${joinPanel()}
+ <div style="height:16px"></div>`;body+=`<div class="kp"><div><b>${done}/10</b><small>終わった試合</small></div><div><b>${live.length}</b><small>進行中</small></div><div><b>${M.reduce((a,m)=>a+(resOf(m,0)?1:0)+(resOf(m,1)?1:0),0)}/20</b><small>確定した結果</small></div><div><b>${room?peers.length:"—"}</b><small>いま入室中</small></div></div>
   <p class="lbl" style="margin-top:20px">いま進行中の試合</p>${live.length?`<div class="rooms">${live.flatMap(m=>[roomCard(m,m.a),roomCard(m,m.b)]).join("")}</div>`:`<div class="ok">${done===10?"予選は全試合終了しました。決勝タブへ。":"—"}</div>`}`}
  else if(admTab==="venue"){const cur=live.length?live:[];const nxt=M.filter(m=>stOf(m)==="wait").slice(0,2);
   const vgrid=ms=>{const byV={};ms.forEach(m=>{byV[m.v+"α"]={m,t:m.a};byV[m.v+"β"]={m,t:m.b}});return `<div class="vg">${["オモテα","オモテβ","ウラα","ウラβ"].map(v=>byV[v]?roomCard(byV[v].m,byV[v].t):`<div class="room empty"><div class="rmh"><b>${v}</b></div><div class="gl"><span class="gs no">使っていません</span></div></div>`).join("")}</div>`};
@@ -1839,9 +1745,8 @@ const renderAdmin=()=>{
   ${room?`<p class="lbl">入室状況</p><div class="ong">${T.map(t=>`<div style="--c:${t.c}"><b>${oc[t.id]||0}</b>${esc(sn(t))}</div>`).join("")}<div style="--c:#fff"><b>${oc.admin}</b>運営</div><div style="--c:#888"><b>${oc.guest}</b>観戦</div></div>`:""}
   <div class="qk"><button class="btn" type="button" data-xlsx>Excelで書き出す</button><a class="btn w" href="#rank">順位表の画像</a><a class="btn w" href="#tally">集計</a></div>
   <p class="lbl" style="margin-top:22px">選手プロフィール</p>${pubBox()}
-  ${bkBox()}
   <p class="lbl" style="margin-top:22px">リセット</p>
-  <div class="rst"><div class="rst1"><span><b>すべてリセット</b><small>全試合の結果・ピック・リーダーの報告・集計・決勝を消して、最初の状態に戻します。<b>応援コメントと選手プロフィールは消えません</b></small></span><button class="btn ${armed==="all"?"danger":""}" type="button" data-rall>${armed==="all"?"本当にリセット（もう一度押す）":"すべてリセット"}</button></div>
+  <div class="rst"><div class="rst1"><span><b>すべてリセット</b><small>全試合の結果・ピック・リーダーの報告・集計・決勝を消して、最初の状態に戻します</small></span><button class="btn ${armed==="all"?"danger":""}" type="button" data-rall>${armed==="all"?"本当にリセット（もう一度押す）":"すべてリセット"}</button></div>
   ${[...M,...FM.map(f=>fObj(f.id))].map(m=>{const has=Object.keys(S.rdy).some(k=>k.split("_")[0]===m.id)||Object.keys(S.picks).some(k=>k.split("_")[0]===m.id)||Object.keys(S.rep).some(k=>k.split("_")[0]===m.id)||(m.kind?fRes(m.id).w.length:!!S.res[m.id]);return `<div class="rst1 sm"><span><b>${m.lab}</b><small>${m.a&&m.b?esc(sn(by[m.a]))+" vs "+esc(sn(by[m.b])):"—"}　${stTag(m)}</small></span><button class="btn w ${armed===m.id?"danger":""}" type="button" data-rone="${m.id}" ${has?"":"disabled"}>${armed===m.id?"本当にリセット":"この試合をリセット"}</button></div>`}).join("")}</div>`}
  $("adm").innerHTML=nav+body};
 /* ---------- standings ---------- */
@@ -1900,7 +1805,7 @@ const fTeamRow=(f,side)=>{const id=side==="a"?f.a:f.b;const sd=f.kind==="semi"?(
 const fCard=f=>{const r=fRes(f.id);const cg=fCur(f);const rows=[];const maxG=f.kind==="final"?3:2;
  for(let g=0;g<maxG;g++){if(g>r.w.length)break;const k=f.id+"_"+g;const w=r.w[g];const P=picker(f,g);
   if(g===r.w.length&&cg<0)break;
-  rows.push(`<div class="fg ${g===cg?"cur":""}"><div class="fgh"><b>${g+1}戦目</b><small>選ぶ：${P?esc(sn(by[P])):"—"}</small>${w?`<span class="wn" style="--c:${by[w==="a"?f.a:f.b].c}">${esc(sn(by[w==="a"?f.a:f.b]))} 勝ち</span>`:""}</div>${f.a&&f.b?(g===cg?pickBox(f,g,k):pk(f,g)?`<div class="chosen sm"><span class="r2">${esc(pk(f,g).rule)}／${esc(pk(f,g).stage)}</span></div>`:`<div class="lock">ルール・ステージの記録なし</div>`):""}${isAdmin()&&g===cg&&f.a&&f.b?`<div class="rsb"><span>結果</span>${["a","b"].map(x=>`<button type="button" class="rb" data-fw="${f.id}" data-v="${x}">${esc(sn(by[x==="a"?f.a:f.b]))} 勝ち</button>`).join("")}</div>`:""}</div>`)}
+  rows.push(`<div class="fg ${g===cg?"cur":""}"><div class="fgh"><b>${g+1}戦目</b><small>選ぶ：${P?esc(sn(by[P])):"—"}</small>${w?`<span class="wn" style="--c:${by[w==="a"?f.a:f.b].c}">${esc(sn(by[w==="a"?f.a:f.b]))} 勝ち</span>`:""}</div>${f.a&&f.b?(g===cg?pickBox(f,g,k):pk(f,g)?`<div class="chosen sm"><span class="r2">${esc(pk(f,g).rule)}／${esc(pk(f,g).stage)}</span></div>`:`<div class="lock">ルール・ステージの記録なし</div>`):""}${f.a&&f.b?frsBox(f,g):""}${isAdmin()&&g===cg&&f.a&&f.b?`<div class="rsb"><span>結果</span>${["a","b"].map(x=>`<button type="button" class="rb" data-fw="${f.id}" data-v="${x}">${esc(sn(by[x==="a"?f.a:f.b]))} 勝ち</button>`).join("")}</div>`:""}</div>`)}
  return `<article class="fc ${f.kind}"><header><b>${f.lab}</b><small>${f.kind==="semi"?"2本先取":"BO3"}・${f.v}α／${f.v}β</small>${fWinner(f)?`<span class="st done">決着</span>`:r.w.length?`<span class="st live">試合中</span>`:""}${isAdmin()&&r.w.length?`<button type="button" class="rb" data-fundo="${f.id}" style="margin-left:auto;color:var(--k);min-height:34px">1つ戻す</button>`:""}</header>${fTeamRow(f,"a")}${fTeamRow(f,"b")}${f.a&&f.b?`<div class="fgs">${rows.join("")}</div>`:""}</article>`};
 const renderFinal=()=>{const sf1=fObj("sf1"),sf2=fObj("sf2"),fin=fObj("fin");const done=prelimDone();const champ=fWinner(fin);
  $("fnl").innerHTML=`${done?"":`<div class="call wait"><b>予選の途中です</b><span>いまの順位で仮の組み合わせを表示しています（予選が全部終わると確定）</span></div>`}
@@ -1942,8 +1847,7 @@ const RLC={"実況":"r1","スーパーアシスタント":"r2","デザイン":"r
 const roleB=(r,big)=>`<span class="rlg ${RLC[r]||""} ${big?"big":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${RLI[r]||""}</svg><span><small>STAFF</small>${esc(r)}</span></span>`;
 const roles=(f,big)=>`<span class="rlgs">${f.r.map(r=>roleB(r,big)).join("")}</span>`;
 const favBy=k=>{const who=STF.map((f,i)=>({f,k:"st_"+i})).filter(x=>(S.prof[x.k]||{}).fav===k);return who.length?`<div class="favby">${who.map(x=>`<a href="#${phash(x.k)}"><i>★</i>運営 <b>${esc(x.f.n)}</b>（${esc(x.f.r[0])}）の注目選手</a>`).join("")}</div>`:""};
-const MANS=[["member","メンバー編","manual_member.pdf"],["leader","リーダー編","manual_leader.pdf"],["admin","運営編","manual_admin.pdf"]];const manFor=k=>{const lv={member:1,leader:2,admin:3}[k]||0;return MANS.filter((m,i)=>i<lv)};const appAdmCard=()=>{const mans=manFor(me&&me.kind);return `<div class="stc stc-adm"><span class="sfp"><span class="sfph"><b>APP</b><small>ベビースター</small></span><img src="img/p13.webp" alt="" onerror="this.remove()"></span><span class="stc-admk">APP ADMIN</span><span class="stc-n">ベビースター</span><span class="stc-admr">アプリ管理者 兼 作成者</span>${mans.length?`<div class="adm-mans">${mans.map(([,label,url])=>`<a class="btn w adm-m" href="${url}" target="_blank" rel="noopener">📄 ${label}</a>`).join("")}</div>`:`<small class="adm-note">マニュアルはメンバー・リーダー・運営で入室すると見られます</small>`}</div>`};
-const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profRaw(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}${stIntro(k)?`<i class="stc-cc">「${esc(stIntro(k).cc)}」</i>`:""}<small>${fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"}</small></a>`}).join("")}${appAdmCard()}</div></section>`;
+const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profRaw(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}${stIntro(k)?`<i class="stc-cc">「${esc(stIntro(k).cc)}」</i>`:""}<small>${fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"}</small></a>`}).join("")}</div></section>`;
 const renderStaff=k=>{const box=$("pf"),f=stfOf(k),i=+k.slice(3),ed=profEdit&&isAdmin();
  const pf=ed&&pfRestore&&pfRestore.k===k?{...profRaw(k),...pfRestore}:profRaw(k);const fv=pByKey(pf.fav);
  const hero=`<div class="sx"><div class="sx-rays" aria-hidden="true"></div><div class="sx-spark" aria-hidden="true">${"<i></i>".repeat(14)}</div>
@@ -2064,7 +1968,7 @@ const FX_OFF_K="hs-fxoff";
 let fxOff=!!lsGet(FX_OFF_K,false);
 const fxSeenK="hs-fxseen";
 let fxSeen=null,fxQ=[],fxBusy=false;
-const playersOf=(m,t,g)=>{const tm=by[t];if(!m.kind&&R[t]&&R[t][opp(m,t)]){const rest=R[t][opp(m,t)][g];return tm.mem.filter(n=>n!==rest)}return tm.mem};
+const playersOf=(m,t,g)=>{const tm=by[t];if(m.kind){const r=frsOf(m,g,t);if(r)return tm.mem.filter(n=>n!==r)}if(!m.kind&&R[t]&&R[t][opp(m,t)]){const rest=R[t][opp(m,t)][g];return tm.mem.filter(n=>n!==rest)}return tm.mem};
 const fxList=()=>{const L=[];
  for(const k in S.picks){const p=S.picks[k];const [mid,gs]=k.split("_");const m=anyM(mid);const g=+gs;if(!m||!m.a||!m.b)continue;L.push({k:"i:"+k,at:p.at||0,type:"intro",m,g,p})}
  for(const mid in S.res){const m=mById[mid];if(!m)continue;const r=S.res[mid];[0,1].forEach(g=>{const w=r["g"+g];if(!w)return;L.push({k:"w:"+mid+":"+g+w,at:r["t"+g]||0,type:"win",m,g,w,ko:!!r["k"+g]})})}
@@ -2146,10 +2050,10 @@ const fxChamp=(e,done)=>{const W=by[e.t];
  setTimeout(()=>{if(L.d.isConnected)stop=confetti(L.d,["#f5c542","#fff3b0",W.c,"#ff4fa3","#3de0ff","#fff"],{n:200,burst:true,loop:true})},3000);L.d.addEventListener("click",()=>stop());setTimeout(()=>stop(),11500)};
 const fxPlay=(e,done)=>{try{if(e.type==="intro")fxIntro(e,done);else if(e.type==="win")fxWin(e,done);else if(e.type==="champ")fxChamp(e,done);else done()}catch(x){console.error(x);done()}};
 const fxReplay=k=>{const e=fxList().find(x=>x.k===k);if(e){fxQ.unshift(e);if(fxOff){const o=fxOff;fxOff=false;fxRun();fxOff=o}else fxRun()}};
-const fxDemo=type=>{if(fxBusy||document.querySelector(".fx:not(.out)")){toast("いま別の演出を再生中です。終わってからもう一度押してください");return}const m=M[0],g=0;const p={rule:"ガチエリア",stage:"ヤガラ市場",by:m.a,at:Date.now()};
+const fxDemo=type=>{const m=M[0],g=0;const p={rule:"ガチエリア",stage:"ヤガラ市場",by:m.a,at:Date.now()};
  const e=type==="intro"?{type,m,g,p}:type==="win"?{type,m,g:0,w:"b",ko:true}:{type:"champ",t:T[0].id};
- if(type==="win"){const save=S.res[m.id],sp=S.picks[m.id+"_0"];S.res[m.id]={g0:"b",k0:true,t0:Date.now()};S.picks[m.id+"_0"]=p;fxBusy=true;fxWin(e,()=>{fxBusy=false;setTimeout(fxRun,300)});if(save)S.res[m.id]=save;else delete S.res[m.id];if(sp)S.picks[m.id+"_0"]=sp;else delete S.picks[m.id+"_0"];return}
- fxBusy=true;fxPlay(e,()=>{fxBusy=false;setTimeout(fxRun,300)})};
+ if(type==="win"){const save=S.res[m.id],sp=S.picks[m.id+"_0"];S.res[m.id]={g0:"b",k0:true,t0:Date.now()};S.picks[m.id+"_0"]=p;fxBusy=true;fxWin(e,()=>{fxBusy=false});if(save)S.res[m.id]=save;else delete S.res[m.id];if(sp)S.picks[m.id+"_0"]=sp;else delete S.picks[m.id+"_0"];return}
+ fxBusy=true;fxPlay(e,()=>{fxBusy=false})};
 
 /* ================= 自動の大会新聞 ================= */
 const newsList=()=>{const A=[];const pts={},seq={};T.forEach(t=>{pts[t.id]=0;seq[t.id]=0});let lead=null;
@@ -2280,6 +2184,7 @@ document.addEventListener("click",async e=>{
  const rs=e.target.closest("[data-rsend]");if(rs&&isLeader()){const k=rs.dataset.rsend;const d=rdraft[k];const [mid,g]=k.split("_");const m=mById[mid];if(!m||!d||!d.r||typeof d.ko!=="boolean"||!isMyCur(m,Number(g))||resOf(m,Number(g)))return;rs.disabled=true;await writeReport(m,Number(g),d.r,d.ko);return}
  const ap=e.target.closest("[data-apply]");if(ap&&isAdmin()){const [mid,g]=ap.dataset.apply.split("_");const m=mById[mid];const c=repCheck(m,Number(g));if(c.ok)await writeRes(m,Number(g),c.w,c.ko);return}
  const fw=e.target.closest("[data-fw]");if(fw&&isAdmin()){const f=fObj(fw.dataset.fw);if(fWinner(f))return;await writeFres(f,[...fRes(f.id).w,fw.dataset.v]);return}
+ const frb=e.target.closest("[data-frs]");if(frb){const k=frb.dataset.frs;const t=k.split("_")[2];if(!canFrs(t))return;const i=Number(frb.dataset.v);const cur=S.frs[k];await save([["frs",k,cur&&cur.i===i?null:{i,at:Date.now()}]],cur&&cur.i===i?"お休みの選択を取り消しました":`お休み：${lab(by[t],by[t].mem[i])}`,"#5fe08a");return}
  const fu=e.target.closest("[data-fundo]");if(fu&&isAdmin()){const f=fObj(fu.dataset.fundo);await writeFres(f,fRes(f.id).w.slice(0,-1));return}
  const ppb=e.target.closest("[data-ppub]");if(ppb&&isAdmin()){await writePub(ppb.dataset.ppub==="1");return}
  const xb=e.target.closest("[data-xlsx]");if(xb&&isAdmin()){await exportXlsx(xb);return}
