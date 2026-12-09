@@ -1497,10 +1497,10 @@ const getTpl=async()=>{if(tplText)return tplText;try{const r=await fetch("tpl.tx
 const buildHTML=t=>t.replace(MARK,JSON.stringify(snapshot()).replace(/</g,"\\u003c"));
 const LOCAL_MSG="保存できません：Claudeにサインインして、運営から編集者として招待された人だけが入力できます（見るだけならこのままでOK）";
 const RO_MSG="この画面は閲覧専用です。入力できるのは、運営から編集者として招待された人だけです";
-const stashUI=()=>{const f=document.getElementById("pform");let pf=null;if(f){pf={k:f.dataset.k};["w","fav","fy","ap","hb","msg"].forEach(x=>pf[x]=f.elements[x]?f.elements[x].value:"")}ss.set("hs-ui",{h:location.hash,y:scrollY,draft,rdraft,profEdit,pf})};
+const stashUI=()=>{const f=document.getElementById("pform");let pf=null;if(f){pf={k:f.dataset.k};["w","fav","fy","ap","hb","msg","cc","ld","a0","a1","a2"].forEach(x=>pf[x]=f.elements[x]?f.elements[x].value:"")}ss.set("hs-ui",{h:location.hash,y:scrollY,draft,rdraft,profEdit,pf})};
 const FB=(()=>{try{const u=String(window.HS_DB||"").trim().replace(/\/+$/,"");return (/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(u)||/^http:\/\/localhost:\d+\/fb$/.test(u))?u+"/"+(String(window.HS_KEY||"hs4").replace(/[^a-zA-Z0-9_-]/g,"")||"hs4"):""}catch(e){return ""}})();
 let fbBusy=0,fbT=null;
-const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);const d=await r.json();if(fbBusy)return;const f=document.getElementById("pform");if(f){pfRestore={k:f.dataset.k};["w","fav","fy","ap","hb","msg"].forEach(x=>pfRestore[x]=f.elements[x]?f.elements[x].value:"")}loadFrom(d||{});S.loaded=true;try{autoBk(d||{})}catch(e){}const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){fbLater=true}else{setMode();rerender()}toastNew();autoSettle()};
+const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);const d=await r.json();if(fbBusy)return;const f=document.getElementById("pform");if(f){pfRestore={k:f.dataset.k};["w","fav","fy","ap","hb","msg","cc","ld","a0","a1","a2"].forEach(x=>pfRestore[x]=f.elements[x]?f.elements[x].value:"")}loadFrom(d||{});S.loaded=true;try{autoBk(d||{})}catch(e){}const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){fbLater=true}else{setMode();rerender()}toastNew();autoSettle()};
 /* 両リーダーの報告が一致しているのに結果が入っていない試合を、リーダー・運営の端末が自動で反映する（同時に報告したときの取りこぼし対策） */
 let settling=false;const autoSettle=()=>{if(settling||mode!=="fb"||!S.loaded||!(isAdmin()||isLeader()))return;const ps=[];
  M.forEach(m=>{if(!isAdmin()&&![m.a,m.b].includes(myTeam()))return;let cur=null;[0,1].forEach(g=>{if(resOf(m,g))return;const c=repCheck(m,g);if(c.n===2&&c.ok){cur=cur||{...(S.res[m.id]||{})};cur["g"+g]=c.w;cur["t"+g]=c.at||Date.now();cur["k"+g]=!!c.ko}});if(cur)ps.push(["res",m.id,cur])});
@@ -1590,8 +1590,9 @@ const pByKey=k=>{const [tid,i]=String(k).split("_");const t=by[tid];return t&&t.
 const STF=[{n:"おいら",img:"img/st0.webp",r:["実況"]},{n:"コンクリ",img:"img/st1.webp",r:["スーパーアシスタント"]},{n:"ひかり",img:"img/st2.webp",r:["デザイン","ロゴ作成","サポート"]}];
 const isStf=k=>/^st_[0-2]$/.test(String(k));const stfOf=k=>isStf(k)?STF[+String(k).slice(3)]:null;
 const stImg=(k,cls)=>{const f=stfOf(k);return `<span class="sfp ${cls||""}"><span class="sfph"><b>PHOTO</b><small>${esc(f.n)}</small></span><img src="${f.img}" alt="" onerror="this.remove()"></span>`};
+const SQ=["注目選手は？","大会の準備で大変だったことは？","大会を盛り上げるにあたって"];const SF=[["cc",40],["ld",200],["a0",200],["a1",200],["a2",200]];
 const PF=[["w","もち武器",40],["fy","注目した理由",200],["ap","アピールポイント",200],["hb","最近はまっていること",200],["msg","試合に向けての意気込み",200]];
-const validProf=(k,v)=>{if(!v||typeof v!=="object")return null;if(isStf(k))return {at:Number(v.at)||0,w:"",ap:"",hb:"",msg:"",fy:typeof v.fy==="string"?v.fy.slice(0,200):"",fav:pByKey(v.fav)?v.fav:""};if(!pByKey(k))return null;const o={at:Number(v.at)||0};PF.forEach(([f,,mx])=>{o[f]=typeof v[f]==="string"?v[f].slice(0,mx):""});o.fav=pByKey(v.fav)&&v.fav!==k?v.fav:"";return o};
+const validProf=(k,v)=>{if(!v||typeof v!=="object")return null;if(isStf(k)){const o={at:Number(v.at)||0,w:"",ap:"",hb:"",msg:"",fy:typeof v.fy==="string"?v.fy.slice(0,200):"",fav:pByKey(v.fav)?v.fav:""};SF.forEach(([f,mx])=>{o[f]=typeof v[f]==="string"?v[f].slice(0,mx):""});return o}if(!pByKey(k))return null;const o={at:Number(v.at)||0};PF.forEach(([f,,mx])=>{o[f]=typeof v[f]==="string"?v[f].slice(0,mx):""});o.fav=pByKey(v.fav)&&v.fav!==k?v.fav:"";return o};
 const PBLANK={w:"",fav:"",fy:"",ap:"",hb:"",msg:"",at:0};const profRaw=k=>S.prof[k]||PBLANK;const profVis=k=>S.ppub||canEditProf(k);const profOf=k=>profVis(k)?profRaw(k):PBLANK;
 const canEditProf=k=>isAdmin()||!isStf(k)&&(!!me&&!!me.team&&pkey(by[me.team],me.name)===k);
 const phash=k=>"pf-"+k.replace("_","-");
@@ -1966,20 +1967,24 @@ const roleB=(r,big)=>`<span class="rlg ${RLC[r]||""} ${big?"big":""}"><svg viewB
 const roles=(f,big)=>`<span class="rlgs">${f.r.map(r=>roleB(r,big)).join("")}</span>`;
 const favBy=k=>{const who=STF.map((f,i)=>({f,k:"st_"+i})).filter(x=>(S.prof[x.k]||{}).fav===k);return who.length?`<div class="favby">${who.map(x=>`<a href="#${phash(x.k)}"><i>★</i>運営 <b>${esc(x.f.n)}</b>（${esc(x.f.r[0])}）の注目選手</a>`).join("")}</div>`:""};
 const MANS=[["member","メンバー編","manual_member.pdf"],["leader","リーダー編","manual_leader.pdf"],["admin","運営編","manual_admin.pdf"]];const manFor=k=>{const lv={member:1,leader:2,admin:3}[k]||0;return MANS.filter((m,i)=>i<lv)};const appAdmCard=()=>{const mans=manFor(me&&me.kind);return `<div class="stc stc-adm"><span class="sfp"><span class="sfph"><b>APP</b><small>ベビースター</small></span><img src="img/p13.webp" alt="" onerror="this.remove()"></span><span class="stc-admk">APP ADMIN</span><span class="stc-n">ベビースター</span><span class="stc-admr">アプリ管理者 兼 作成者</span>${mans.length?`<div class="adm-mans">${mans.map(([,label,url])=>`<a class="btn w adm-m" href="${url}" target="_blank" rel="noopener">📄 ${label}</a>`).join("")}</div>`:`<small class="adm-note">マニュアルはメンバー・リーダー・運営で入室すると見られます</small>`}</div>`};
-const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profRaw(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}${stIntro(k)?`<i class="stc-cc">「${esc(stIntro(k).cc)}」</i>`:""}<small>${fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"}</small></a>`}).join("")}${appAdmCard()}</div></section>`;
+const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profRaw(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}${stIntro(k)&&stIntro(k).cc?`<i class="stc-cc">「${esc(stIntro(k).cc)}」</i>`:""}<small>${fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"}</small></a>`}).join("")}${appAdmCard()}</div></section>`;
 const renderStaff=k=>{const box=$("pf"),f=stfOf(k),i=+k.slice(3),ed=profEdit&&isAdmin();
  const pf=ed&&pfRestore&&pfRestore.k===k?{...profRaw(k),...pfRestore}:profRaw(k);const fv=pByKey(pf.fav);
  const hero=`<div class="sx"><div class="sx-rays" aria-hidden="true"></div><div class="sx-spark" aria-hidden="true">${"<i></i>".repeat(14)}</div>
   <div class="sx-ring">${stImg(k,"big")}${onAir(k)}</div>
-  <div class="sx-tx"><span class="sx-k">OFFICIAL STAFF</span><h2 class="sx-n">${esc(f.n)}</h2><p class="sx-r">${roles(f,true)}</p><p class="sx-ev">第四回 ハイパースプラ大会 運営</p>${stIntro(k)?`<p class="sx-cc">“${esc(stIntro(k).cc)}”</p>`:""}${strShown(k)?`<a class="stlive" href="#stream">配信中 ▶ 見る</a>`:""}</div></div>`;
+  <div class="sx-tx"><span class="sx-k">OFFICIAL STAFF</span><h2 class="sx-n">${esc(f.n)}</h2><p class="sx-r">${roles(f,true)}</p><p class="sx-ev">第四回 ハイパースプラ大会 運営</p>${stIntro(k)&&stIntro(k).cc?`<p class="sx-cc">“${esc(stIntro(k).cc)}”</p>`:""}${strShown(k)?`<a class="stlive" href="#stream">配信中 ▶ 見る</a>`:""}</div></div>`;
  let body;
  if(ed){const opts=T.map(tt=>`<optgroup label="${esc(sn(tt))}">${tt.mem.map((nn,j)=>{const kk=tt.id+"_"+j;return `<option value="${kk}" ${pf.fav===kk?"selected":""}>${esc(lab(tt,nn))}</option>`}).join("")}</optgroup>`).join("");
-  body=`<form id="pform" class="pform sx-form" data-k="${k}"><p class="hint" style="margin:0">${esc(f.n)}さんの注目選手を入力します（運営だけが編集できます）</p>
+  body=`<form id="pform" class="pform sx-form" data-k="${k}"><p class="hint" style="margin:0">${esc(f.n)}さんの${stHard(k)?"注目選手":"注目選手と紹介文"}を入力します（運営だけが編集できます）</p>
   <label>注目選手<select name="fav"><option value="">選ばない</option>${opts}</select></label>
   <label>その人に注目した理由<textarea name="fy" maxlength="200" rows="4" placeholder="例：予選の動きがずば抜けていたから">${esc(pf.fy||"")}</textarea></label>
+  ${stHard(k)?"":`<p class="lbl" style="margin:10px 0 0">STAFF PROFILE（紹介文）</p>
+  <label>キャッチコピー（40文字まで）<input name="cc" maxlength="40" value="${esc(pf.cc||"")}" placeholder="例：裏方から大会を全力サポート！"></label>
+  <label>ひとこと紹介<textarea name="ld" maxlength="200" rows="3" placeholder="例：第四回ハイパースプラ大会で〇〇を担当。">${esc(pf.ld||"")}</textarea></label>
+  ${SQ.map((q,i)=>`<label>${esc(q)}<textarea name="a${i}" maxlength="200" rows="3">${esc(pf["a"+i]||"")}</textarea></label>`).join("")}`}
   <div class="qk"><button class="btn" type="submit">保存する</button><button class="btn w" type="button" data-pcancel>やめる</button></div></form>`}
  else body=`<div class="sx-fav"><p class="sx-h"><span>${esc(f.n)}の注目選手</span></p>${fv?`<a class="sx-pick" href="#${phash(pf.fav)}" style="${tv(fv.t)}">${tbg(fv.t)}<span class="sx-pi">${im(fv.n)}</span><span class="sx-pn"><small>PICK UP PLAYER</small><b>${esc(lab(fv.t,fv.n))}</b><span class="sx-pt">${sq(fv.t)}${esc(fv.t.name)}</span></span></a>${pf.fy?`<blockquote class="sx-q"><small>注目した理由</small>${esc(pf.fy).replace(/\n/g,"<br>")}</blockquote>`:""}`:`<p class="sx-none">注目選手はまだ発表されていません</p>`}</div>
-  ${isAdmin()?`${!S.ppub?`<p class="hint" style="margin-top:12px">いまは非公開です。プロフィールを公開すると全員に見えます。</p>`:""}<p class="qk"><button class="btn" type="button" data-pedit>${pf.at?"注目選手を編集":"注目選手を入力する"}</button></p>`:""}`;
+  ${isAdmin()?`${!S.ppub?`<p class="hint" style="margin-top:12px">いまは非公開です。プロフィールを公開すると全員に見えます。</p>`:""}<p class="qk"><button class="btn" type="button" data-pedit>${stHard(k)?(pf.at?"注目選手を編集":"注目選手を入力する"):(pf.at?"注目選手・紹介文を編集":"注目選手・紹介文を入力する")}</button></p>`:""}`;
  const sib=STF.map((ff,j)=>`<a href="#${phash("st_"+j)}" class="${j===i?"on":""}" title="${esc(ff.n)}">${stImg("st_"+j)}</a>`).join("");
  const fi=stIntro(k);box.innerHTML=`<div class="sxwrap"><p style="margin:0 0 12px"><a class="btn w" href="#players">← 選手一覧</a></p>${hero}<div class="psib sx-sib">${sib}</div>${body}${fi?introHTML(fi):""}</div>`};
 
@@ -2082,7 +2087,7 @@ const FEAT=[
       ["大会の準備で大変だったことは？","いつも使っているツールが使えなくて、スマホで作業していたので大変だった。"],
       ["大会を盛り上げるにあたって","それこそロゴやサムネイルを作成して、デザインでみんなをサポートして盛り上げます！"]]}
 ];
-const stIntro=k=>FEAT.find(x=>x.st===k);
+const stHard=k=>FEAT.find(x=>x.st===k);const stIntro=k=>{const h=stHard(k);if(h)return h;const p=profRaw(k);if(!(p.cc||p.ld||p.a0||p.a1||p.a2))return null;return {st:k,cc:p.cc||"",lead:p.ld||"",qa:SQ.map((q,i)=>[q,p["a"+i]||""]).filter(x=>x[1])}};
 const introHTML=f=>`<section class="sxi"><div class="sxi-glow" aria-hidden="true"></div><header class="sxi-hd"><span class="sx-k">STAFF PROFILE</span><h3>${esc(f.cc)}</h3><p>${esc(f.lead)}</p></header>
  <div class="sxi-qa">${f.qa.map(([q,a],i)=>`<div class="sxi-item" style="--i:${i}"><span class="sxi-n">${String(i+1).padStart(2,"0")}</span><div><b>${esc(q)}</b><p>${esc(a)}</p></div></div>`).join("")}</div></section>`;
 
@@ -2270,7 +2275,7 @@ const rerender=()=>{const {v,h}=route();renderChrome();setTimeout(tickTimers,0);
 addEventListener("hashchange",()=>{profEdit=false;$("feed").classList.remove("on");rerender();scrollTo(0,0)});
 
 /* ---------- interactions ---------- */
-document.addEventListener("submit",e=>{if(e.target.id==="pform"){e.preventDefault();const f=e.target,k=f.dataset.k;if(!canEditProf(k))return;const v={};["w","fav","fy","ap","hb","msg"].forEach(x=>v[x]=((f.elements[x]?f.elements[x].value:"")||"").trim());writeProf(k,v);return}if(e.target.id==="gid"){e.preventDefault();const c=cleanCode($("gcode").value);gtmp.code=c;if(c&&c===S.acode){enter({room:c,kind:"admin"})}else if(c&&c===S.lcode){gtmp.kind="leader";gstep=2;renderGate()}else if(c&&c===S.gcode){enter({room:c,kind:"guest"})}else if(c&&c===S.code){gtmp.kind="member";gstep=2;renderGate()}else{$("gerr").textContent=c?"入室IDがちがいます":"入室IDを入れてください"}}});
+document.addEventListener("submit",e=>{if(e.target.id==="pform"){e.preventDefault();const f=e.target,k=f.dataset.k;if(!canEditProf(k))return;const v={};["w","fav","fy","ap","hb","msg","cc","ld","a0","a1","a2"].forEach(x=>v[x]=((f.elements[x]?f.elements[x].value:"")||"").trim());writeProf(k,v);return}if(e.target.id==="gid"){e.preventDefault();const c=cleanCode($("gcode").value);gtmp.code=c;if(c&&c===S.acode){enter({room:c,kind:"admin"})}else if(c&&c===S.lcode){gtmp.kind="leader";gstep=2;renderGate()}else if(c&&c===S.gcode){enter({room:c,kind:"guest"})}else if(c&&c===S.code){gtmp.kind="member";gstep=2;renderGate()}else{$("gerr").textContent=c?"入室IDがちがいます":"入室IDを入れてください"}}});
 document.addEventListener("click",async e=>{
  if(e.target.closest("[data-tutx]")){tutClose();return}if(e.target.closest("[data-tutn]")&&tutS){if(tutS.i>=TUT[tutS.k].length-1)tutClose();else{tutS.i++;tutShow()}return}if(e.target.closest("[data-tutp]")&&tutS){tutS.i--;tutShow();return}if(e.target.closest("[data-tut]")){tutOpen(true);return}
  const sto=e.target.closest("[data-start]");if(sto&&isAdmin()){const on=sto.dataset.start==="1";const key="start"+(on?1:0);if(armed!==key){armed=key;renderAdmin();setTimeout(()=>{if(armed===key){armed="";if(route().v==="admin")renderAdmin()}},5000);return}armed="";await writeStart(on);return}
