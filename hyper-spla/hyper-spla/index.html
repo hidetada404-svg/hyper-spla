@@ -1311,7 +1311,7 @@ td.x{background:repeating-linear-gradient(135deg,#d6d6dc 0 6px,#ebebef 6px 12px)
   <article class="hc2" id="h-ad"><h3><i>運</i>運営の使い方</h3><ol>
    <li><b>運営</b> 画面の「設定」で、運営・リーダー・メンバー（観戦）の3つの入室IDを決めて、それぞれの人に伝えます。</li><li><b>集計</b> 画面で、集計表と同じ形（試合ごとの勝利チーム・ノックアウト・勝ち点、チームごとの合計）を見ながら結果を入力できます。</li>
    <li>進行は <b>自動</b> です。両チームのリーダーの報告が一致して2ゲームの結果がそろうと、その試合は終了になり、次の試合のチームに準備の合図が出ます。</li><li>運営画面は <b>進行／会場／対戦／連絡／設定</b> のタブに分かれています。「会場」でオモテα・オモテβ・ウラα・ウラβに今どのチームがいるか、「対戦」で全試合の状況が見られます。</li>
-   <li>結果は <b>リーダー2人の報告が一致すると自動で集計に反映</b> されます。運営は「会場」「対戦」タブで、報告が一致していない試合を確認して直接声をかけてください。</li><li><b>設定</b> タブから「すべてリセット」「この試合をリセット」ができます（押したあと、もう一度押すと実行）。</li><li>決勝トーナメントは <b>決勝</b> タブで、勝ったチームのボタンを押して進めます。予選の順位から組み合わせが自動で決まります。</li><li><span class="kbd">Excelで書き出す</span> で、いつもの集計表と同じ形のファイルを保存できます。</li>
+   <li>結果は <b>リーダー2人の報告が一致すると自動で集計に反映</b> されます。運営は「会場」「対戦」タブで、報告が一致していない試合を確認して直接声をかけてください。</li><li><b>設定</b> タブから「すべてリセット」「この試合をリセット」ができます（押したあと、もう一度押すと実行）。応援コメントと選手プロフィールはリセットでは消えません。</li><li><b>設定</b> タブの「ファイルに保存」で全データを控えておけます。運営でログイン中の端末には自動の控えも残り、「この状態に戻す」で戻せます。</li><li>決勝トーナメントは <b>決勝</b> タブで、勝ったチームのボタンを押して進めます。予選の順位から組み合わせが自動で決まります。</li><li><span class="kbd">Excelで書き出す</span> で、いつもの集計表と同じ形のファイルを保存できます。</li>
    <li><b>順位</b> タブ → <span class="kbd">画像を作る</span> → <span class="kbd">画像を保存</span> で、Discordの結果チャンネルに貼れる画像ができます。</li>
    <li>チームが決めたステージ・ルールと、<b>ピック時間（1分）の超過</b> は、ベルと「連絡の記録」に届きます。「進行」タブにも超過しているチームが出ます。</li>
   </ol></article>
@@ -1475,9 +1475,9 @@ const loadLocal=()=>loadFrom(readEmbedded());
 const snapshot=()=>({picks:S.picks,res:S.res,fres:S.fres,rep:S.rep,rdy:S.rdy,prof:S.prof,str:S.str,ch:S.ch,seen:S.seen,code:S.code,lcode:S.lcode,acode:S.acode,gcode:S.gcode,ppub:S.ppub,spub:S.spub,started:S.started||null});
 const saveLocal=()=>lsSet("hs-demo4",snapshot());
 let art=null,readOnly=false,tplText=null;
-const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="spub"){S.spub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy","str","seen"].forEach(x=>S[x]={});S.started=0;return}if(v===null)delete S[c][k];else S[c][k]=v});
+const applyP=ps=>ps.forEach(([c,k,v])=>{if(CODEK.includes(c)){S[c]=v;return}if(c==="ppub"){S.ppub=!!v;return}if(c==="spub"){S.spub=!!v;return}if(c==="started"){S.started=Number(v)||0;return}if(c==="wipe"){["picks","res","fres","rep","rdy","str","seen"].forEach(x=>S[x]={});S.started=0;return}if(c==="restore"){loadFrom(Object.assign({},snapshot(),v));return}if(v===null)delete S[c][k];else S[c][k]=v});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="spub"?S.spub===!!v:c==="started"?S.started===(Number(v)||0):c==="wipe"?["picks","res","fres","rep","rdy","str"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
+const satisfied=ps=>ps.every(([c,k,v])=>CODEK.includes(c)?S[c]===v:c==="ppub"?S.ppub===!!v:c==="spub"?S.spub===!!v:c==="started"?S.started===(Number(v)||0):c==="restore"?true:c==="wipe"?["picks","res","fres","rep","rdy","str"].every(x=>!Object.keys(S[x]).length):v===null?!(k in S[c]):same(S[c][k],v));
 const MARK="__HS_"+"STATE__";
 const getTpl=async()=>{if(tplText)return tplText;try{const r=await fetch("tpl.txt",{cache:"no-store"});if(r.ok){const t=await r.text();if(t.includes(MARK)&&/^<!DOCTYPE html>/i.test(t.trim())){tplText=t;return t}}}catch(e){}return null};
 const buildHTML=t=>t.replace(MARK,JSON.stringify(snapshot()).replace(/</g,"\\u003c"));
@@ -1486,11 +1486,56 @@ const RO_MSG="この画面は閲覧専用です。入力できるのは、運営
 const stashUI=()=>{const f=document.getElementById("pform");let pf=null;if(f){pf={k:f.dataset.k};["w","fav","fy","ap","hb","msg"].forEach(x=>pf[x]=f.elements[x]?f.elements[x].value:"")}ss.set("hs-ui",{h:location.hash,y:scrollY,draft,rdraft,profEdit,pf})};
 const FB=(()=>{try{const u=String(window.HS_DB||"").trim().replace(/\/+$/,"");return (/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(u)||/^http:\/\/localhost:\d+\/fb$/.test(u))?u+"/"+(String(window.HS_KEY||"hs4").replace(/[^a-zA-Z0-9_-]/g,"")||"hs4"):""}catch(e){return ""}})();
 let fbBusy=0,fbT=null;
-const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);const d=await r.json();if(fbBusy)return;const f=document.getElementById("pform");if(f){pfRestore={k:f.dataset.k};["w","fav","fy","ap","hb","msg"].forEach(x=>pfRestore[x]=f.elements[x]?f.elements[x].value:"")}loadFrom(d||{});S.loaded=true;const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){fbLater=true}else{setMode();rerender()}toastNew()};
+const fbLoad=async()=>{const r=await fetch(FB+".json",{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);const d=await r.json();if(fbBusy)return;const f=document.getElementById("pform");if(f){pfRestore={k:f.dataset.k};["w","fav","fy","ap","hb","msg"].forEach(x=>pfRestore[x]=f.elements[x]?f.elements[x].value:"")}loadFrom(d||{});S.loaded=true;try{autoBk(d||{})}catch(e){}const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){fbLater=true}else{setMode();rerender()}toastNew()};
 let fbLater=false;addEventListener("focusout",()=>setTimeout(()=>{const ae=document.activeElement;if(fbLater&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){fbLater=false;rerender()}},50));
 const fbSoon=()=>{clearTimeout(fbT);fbT=setTimeout(()=>fbLoad().catch(()=>{}),250)};
 const fbReq=(path,method,body)=>fetch(FB+path+".json",{method,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error("http "+r.status);return r});
-const fbSave=async(ps,msg,col)=>{applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="spub")await fbReq("/spub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,str:null,seen:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
+const fbSave=async(ps,msg,col)=>{try{autoBk(snapshot())}catch(e){}applyP(ps);rerender();fbBusy++;try{for(const [c,k,v] of ps){if(CODEK.includes(c))await fbReq("/"+c,"PUT",v);else if(c==="ppub")await fbReq("/ppub","PUT",!!v);else if(c==="spub")await fbReq("/spub","PUT",!!v);else if(c==="started")await fbReq("/started","PUT",Number(v)||null);else if(c==="restore")await fbReq("","PATCH",v);else if(c==="wipe")await fbReq("","PATCH",{picks:null,res:null,fres:null,rep:null,rdy:null,str:null,seen:null,started:null});else if(v===null)await fbReq("/"+c+"/"+k,"DELETE");else await fbReq("/"+c+"/"+k,"PUT",v)}if(msg)toast(msg,col);return true}catch(e){toast("保存できませんでした。通信を確認してもう一度押してください","#ff3b5c");return false}finally{fbBusy--;fbSoon()}};
+
+/* ---------- backup ---------- */
+const BKF=["picks","res","fres","rep","rdy","prof","str","ch","started"];
+const BKK=()=>"hs-bk-"+((FB||"").split("/").pop()||"local");
+const bkData=d=>{const o={};BKF.forEach(k=>{if(d&&d[k]!=null&&d[k]!==0)o[k]=d[k]});return o};
+const bkN=(d,k)=>Object.keys((d&&d[k])||{}).length;
+const bkCount=d=>["ch","res","fres","prof","picks","rep","rdy","str"].reduce((n,k)=>n+bkN(d,k),0);
+const bkGet=()=>{const b=lsGet(BKK(),null);return b&&typeof b==="object"&&Array.isArray(b.hist)?b:{latest:null,hist:[]}};
+const bkPush=(b,e)=>{if(!e||!bkCount(e.d))return;if(b.hist.some(h=>same(h.d,e.d)))return;b.hist.unshift(e);b.hist=b.hist.slice(0,8)};
+const autoBk=d=>{if(!isAdmin())return;const b=bkGet(),cur=bkData(d),now=Date.now(),L=b.latest;
+ if(L&&same(L.d,cur))return;
+ if(L&&(bkCount(cur)<bkCount(L.d)||!b.hist.length||now-b.hist[0].t>1800000))bkPush(b,L);
+ b.latest={t:now,d:cur};lsSet(BKK(),b)};
+const bkFmt=t=>{const x=new Date(t),p=n=>String(n).padStart(2,"0");return `${x.getMonth()+1}/${x.getDate()} ${p(x.getHours())}:${p(x.getMinutes())}`};
+const bkSum=d=>`応援 ${bkN(d,"ch")}件・結果 ${bkN(d,"res")+bkN(d,"fres")}件・プロフィール ${bkN(d,"prof")}件・報告 ${bkN(d,"rep")}件`;
+let bkPend=null;
+const bkDl=async()=>{let d=null;try{if(FB){const r=await fetch(FB+".json",{cache:"no-store"});if(r.ok)d=await r.json()}}catch(e){}if(!d)d=snapshot();
+ const t=new Date(),p=n=>String(n).padStart(2,"0");
+ const o={app:"hyper-spla",key:(FB||"").split("/").pop()||"local",savedAt:t.toISOString(),data:d};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));
+ a.download=`hyperspla_backup_${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}_${p(t.getHours())}${p(t.getMinutes())}.json`;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+ toast(`バックアップを保存しました（${bkSum(d)}）`)};
+const bkRestore=async(d,label)=>{const b=bkGet();bkPush(b,{t:Date.now(),d:bkData(snapshot())});lsSet(BKK(),b);
+ const o=bkData(d),v={};BKF.forEach(k=>v[k]=o[k]===undefined?null:o[k]);
+ return save([["restore",null,v]],`${label}の状態に戻しました`)};
+const bkBox=()=>{const b=bkGet();const list=[...(b.latest?[{...b.latest,i:-1}]:[]),...b.hist.map((h,i)=>({...h,i}))].filter(x=>bkCount(x.d));
+ return `<p class="lbl" style="margin-top:22px">データの保存（バックアップ）</p>
+ <div class="rst">
+  <div class="rst1"><span><b>全データをファイルに保存</b><small>結果・応援・プロフィール・報告など、今のデータをすべて1つのファイルにしてこの端末に保存します。大会の前・休憩中・終了後に押しておくと安心です</small></span><button class="btn" type="button" data-bkdl>ファイルに保存</button></div>
+  <div class="rst1"><span><b>保存したファイルから戻す</b><small>「ファイルに保存」で作ったファイルを選ぶと、その時の状態に戻せます。入室IDは変わりません</small></span><label class="btn" style="cursor:pointer">ファイルを選ぶ<input type="file" accept=".json,application/json" data-bkfile hidden></label></div>
+  ${bkPend?`<div class="rst1 sm" style="border-color:#ff3b5c"><span><b>${bkFmt(bkPend.t)} のファイル</b><small>${bkSum(bkPend.d)}</small></span><button class="btn ${armed==="bkf"?"danger":""}" type="button" data-bkgo>${armed==="bkf"?"本当に戻す（もう一度押す）":"この状態に戻す"}</button><button class="btn w" type="button" data-bkno>やめる</button></div>`:""}
+  <div class="rst1 sm" style="background:#f4f4f4"><span><b>この端末の自動バックアップ</b><small>運営でログイン中は、データが変わるたびにこの端末へ自動で控えを残します。データが減ったとき（リセットなど）は、減る前の状態を別に残します</small></span></div>
+  ${list.length?list.map(x=>`<div class="rst1 sm"><span><b>${bkFmt(x.t)}${x.i===-1?"（最新）":""}</b><small>${bkSum(x.d)}</small></span><button class="btn ${armed==="bk"+x.i?"danger":""}" type="button" data-bkr="${x.i}">${armed==="bk"+x.i?"本当に戻す（もう一度押す）":"この状態に戻す"}</button></div>`).join(""):`<div class="rst1 sm"><span><small>まだ控えはありません</small></span></div>`}
+ </div>`};
+const bkArm=id=>{armed=id;renderAdmin();setTimeout(()=>{if(armed===id){armed="";if(route().v==="admin")renderAdmin()}},5000)};
+document.addEventListener("click",async e=>{if(!isAdmin())return;if(mode==="fb")try{autoBk(snapshot())}catch(x){}
+ if(e.target.closest("[data-bkdl]")){await bkDl();return}
+ if(e.target.closest("[data-bkno]")){bkPend=null;armed="";renderAdmin();return}
+ if(e.target.closest("[data-bkgo]")&&bkPend){if(armed!=="bkf"){bkArm("bkf");return}armed="";const p=bkPend;bkPend=null;await bkRestore(p.d,bkFmt(p.t));renderAdmin();return}
+ const r=e.target.closest("[data-bkr]");if(r){const i=Number(r.dataset.bkr),b=bkGet(),x=i===-1?b.latest:b.hist[i];if(!x)return;if(armed!=="bk"+i){bkArm("bk"+i);return}armed="";await bkRestore(x.d,bkFmt(x.t));renderAdmin();return}
+});
+document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closest("[data-bkfile]");if(!f||!isAdmin()||!f.files||!f.files[0])return;const file=f.files[0];
+ file.text().then(t=>{const j=JSON.parse(t);const d=j&&typeof j==="object"&&j.data&&typeof j.data==="object"?j.data:j;if(!d||typeof d!=="object"||!bkCount(d))throw 0;bkPend={t:Date.parse(j.savedAt)||file.lastModified||Date.now(),d};armed="";renderAdmin()})
+ .catch(()=>toast("このファイルは読み込めませんでした。「ファイルに保存」で作ったファイルを選んでください","#ff3b5c"));f.value=""});
 const fbStart=()=>{mode="fb";setMode();fbLoad().catch(()=>toast("データを読み込めませんでした。通信を確認してください","#ff3b5c"));
  const go=()=>{try{const es=new EventSource(FB+".json");es.addEventListener("put",fbSoon);es.addEventListener("patch",fbSoon);es.onerror=()=>{es.close();setTimeout(go,3000)}}catch(e){setInterval(fbSoon,4000)}};go();
  addEventListener("visibilitychange",()=>{if(!document.hidden)fbSoon()})};
@@ -1794,6 +1839,7 @@ const renderAdmin=()=>{
   ${room?`<p class="lbl">入室状況</p><div class="ong">${T.map(t=>`<div style="--c:${t.c}"><b>${oc[t.id]||0}</b>${esc(sn(t))}</div>`).join("")}<div style="--c:#fff"><b>${oc.admin}</b>運営</div><div style="--c:#888"><b>${oc.guest}</b>観戦</div></div>`:""}
   <div class="qk"><button class="btn" type="button" data-xlsx>Excelで書き出す</button><a class="btn w" href="#rank">順位表の画像</a><a class="btn w" href="#tally">集計</a></div>
   <p class="lbl" style="margin-top:22px">選手プロフィール</p>${pubBox()}
+  ${bkBox()}
   <p class="lbl" style="margin-top:22px">リセット</p>
   <div class="rst"><div class="rst1"><span><b>すべてリセット</b><small>全試合の結果・ピック・リーダーの報告・集計・決勝を消して、最初の状態に戻します。<b>応援コメントと選手プロフィールは消えません</b></small></span><button class="btn ${armed==="all"?"danger":""}" type="button" data-rall>${armed==="all"?"本当にリセット（もう一度押す）":"すべてリセット"}</button></div>
   ${[...M,...FM.map(f=>fObj(f.id))].map(m=>{const has=Object.keys(S.rdy).some(k=>k.split("_")[0]===m.id)||Object.keys(S.picks).some(k=>k.split("_")[0]===m.id)||Object.keys(S.rep).some(k=>k.split("_")[0]===m.id)||(m.kind?fRes(m.id).w.length:!!S.res[m.id]);return `<div class="rst1 sm"><span><b>${m.lab}</b><small>${m.a&&m.b?esc(sn(by[m.a]))+" vs "+esc(sn(by[m.b])):"—"}　${stTag(m)}</small></span><button class="btn w ${armed===m.id?"danger":""}" type="button" data-rone="${m.id}" ${has?"":"disabled"}>${armed===m.id?"本当にリセット":"この試合をリセット"}</button></div>`}).join("")}</div>`}
@@ -2100,10 +2146,10 @@ const fxChamp=(e,done)=>{const W=by[e.t];
  setTimeout(()=>{if(L.d.isConnected)stop=confetti(L.d,["#f5c542","#fff3b0",W.c,"#ff4fa3","#3de0ff","#fff"],{n:200,burst:true,loop:true})},3000);L.d.addEventListener("click",()=>stop());setTimeout(()=>stop(),11500)};
 const fxPlay=(e,done)=>{try{if(e.type==="intro")fxIntro(e,done);else if(e.type==="win")fxWin(e,done);else if(e.type==="champ")fxChamp(e,done);else done()}catch(x){console.error(x);done()}};
 const fxReplay=k=>{const e=fxList().find(x=>x.k===k);if(e){fxQ.unshift(e);if(fxOff){const o=fxOff;fxOff=false;fxRun();fxOff=o}else fxRun()}};
-const fxDemo=type=>{const m=M[0],g=0;const p={rule:"ガチエリア",stage:"ヤガラ市場",by:m.a,at:Date.now()};
+const fxDemo=type=>{if(fxBusy||document.querySelector(".fx:not(.out)")){toast("いま別の演出を再生中です。終わってからもう一度押してください");return}const m=M[0],g=0;const p={rule:"ガチエリア",stage:"ヤガラ市場",by:m.a,at:Date.now()};
  const e=type==="intro"?{type,m,g,p}:type==="win"?{type,m,g:0,w:"b",ko:true}:{type:"champ",t:T[0].id};
- if(type==="win"){const save=S.res[m.id],sp=S.picks[m.id+"_0"];S.res[m.id]={g0:"b",k0:true,t0:Date.now()};S.picks[m.id+"_0"]=p;fxBusy=true;fxWin(e,()=>{fxBusy=false});if(save)S.res[m.id]=save;else delete S.res[m.id];if(sp)S.picks[m.id+"_0"]=sp;else delete S.picks[m.id+"_0"];return}
- fxBusy=true;fxPlay(e,()=>{fxBusy=false})};
+ if(type==="win"){const save=S.res[m.id],sp=S.picks[m.id+"_0"];S.res[m.id]={g0:"b",k0:true,t0:Date.now()};S.picks[m.id+"_0"]=p;fxBusy=true;fxWin(e,()=>{fxBusy=false;setTimeout(fxRun,300)});if(save)S.res[m.id]=save;else delete S.res[m.id];if(sp)S.picks[m.id+"_0"]=sp;else delete S.picks[m.id+"_0"];return}
+ fxBusy=true;fxPlay(e,()=>{fxBusy=false;setTimeout(fxRun,300)})};
 
 /* ================= 自動の大会新聞 ================= */
 const newsList=()=>{const A=[];const pts={},seq={};T.forEach(t=>{pts[t.id]=0;seq[t.id]=0});let lead=null;
