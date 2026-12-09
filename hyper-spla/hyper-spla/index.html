@@ -235,12 +235,12 @@ button{font:inherit;color:inherit}
 .chdel{margin-top:6px;padding:4px 12px!important;font-size:13px!important}
 .chrk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .chrk a{display:grid;grid-template-columns:34px minmax(70px,auto) 1fr auto;align-items:center;gap:8px;padding:6px 10px;background:#fff;color:var(--k);text-decoration:none;border-left:6px solid var(--c);border-radius:6px}
-.chrk img{width:34px;height:34px;border-radius:50%;object-fit:cover}.chrk .bar{height:10px;background:#eee;border-radius:99px;overflow:hidden}.chrk .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff6fb5,#ff2d6f)}.chrk em{font-style:normal;font-weight:800;color:#ff2d6f}
+.chrk img{width:34px;height:34px;border-radius:50%;object-fit:cover}.chrk .chbar{height:10px;background:#eee;border-radius:99px;overflow:hidden}.chrk .chbar i{display:block;height:100%;background:linear-gradient(90deg,#ff6fb5,#ff2d6f)}.chrk em{font-style:normal;font-weight:800;color:#ff2d6f}
 .chnow{font-weight:800;background:#fff0f6;padding:8px 12px;border-radius:8px}
 .chform textarea{background:#fff;color:var(--k);font:500 16px "M PLUS Rounded 1c",sans-serif;border:2px solid var(--k);border-radius:8px;padding:8px 10px;width:100%}
 .chpick .wp:has(input:checked){background:#ffe3ef;box-shadow:0 0 0 3px #ff4f8b}
 .chbd{font-weight:800;font-size:11px;color:#777}
-.chrk .bar{position:relative;height:auto;background:none;border-radius:0;overflow:visible;display:grid;gap:2px}.chrk .bar i{height:10px;border-radius:99px;background:linear-gradient(90deg,#ff6fb5,#ff2d6f);box-shadow:inset 0 0 0 0 #eee}.chrk .bar small{font-weight:800;font-size:11px;color:#777}
+.chrk .chbar{position:relative;height:auto;background:none;border-radius:0;overflow:visible;display:grid;gap:2px}.chrk .chbar i{height:10px;border-radius:99px;background:linear-gradient(90deg,#ff6fb5,#ff2d6f);box-shadow:inset 0 0 0 0 #eee}.chrk .chbar small{font-weight:800;font-size:11px;color:#777}
 /* staff profile intro (gorgeous) */
 .sx-cc{margin:12px 0 0;font:400 clamp(16px,2.6vw,24px) "Mochiy Pop One",sans-serif;color:#fff3b0;text-shadow:0 0 18px rgba(245,197,66,.7)}
 .stc-cc{font-style:normal;font-weight:800;font-size:12px;color:#fff3b0;text-align:center;line-height:1.4}
@@ -653,6 +653,10 @@ button{font:inherit;color:inherit}
 .frsx-b[aria-pressed="true"]{border-color:var(--k);background:var(--c);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .frsx-v{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}
 .frsx-n{font-size:13px;color:#999;font-weight:800}
+</style><style>
+.smw .se-f{box-shadow:0 0 0 3px #f5c542}
+.smw-h{color:#d9ccff!important;margin:8px 0 0}
+.smw-on{font-weight:800;font-size:13px;color:#1a1030;background:#f5c542;padding:6px 12px;border-radius:99px}
 </style></head>
 <body>
 <svg id="bgsp" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></svg>
@@ -1994,32 +1998,37 @@ const strShown=k=>!!S.str[k]&&(S.spub||isAdmin()||k===myStrKey());
 const onAir=k=>strShown(k)?`<span class="onair"><i></i>配信中</span>`:"";
 const offIcon=`<span class="sfp"><span class="sfph off"><b>LIVE</b></span></span>`;
 const strOwner=k=>k==="off"?{n:"公式配信",sub:"運営視点",c:"#f5c542",img:offIcon,v:"sop"}:isStf(k)?{n:stfOf(k).n,sub:"運営視点・"+stfOf(k).r.join("・"),c:"#f5c542",img:stImg(k),v:"sop"}:(()=>{const P=pByKey(k);return {n:lab(P.t,P.n),sub:"個人視点・"+sn(P.t),c:P.t.c,img:im(P.n),v:"sme"}})();
-let strSig="";const strOpen=new Set();
+let strSig="";const strOpen=new Set();let stMain=(()=>{try{return localStorage.getItem("hs-stmain")||""}catch(e){return ""}})(),curMain="";
 const strEmb=(i,big)=>i.emb?`<div class="se-f ${big?"big":""}"><iframe src="${esc(i.emb)}" title="配信" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:"";
 const pfName=i=>i.p==="yt"?"YouTube":"Twitch";
 const strCard=k=>{const v=S.str[k],i=strInfo(v.u),o=strOwner(k);if(!i)return "";const open=strOpen.has(k)&&i.emb;
  return `<article class="scd ${o.v}" style="--c:${o.c}"><header><span class="sci">${o.img}<span class="onair"><i></i>配信中</span></span><span class="scn"><b>${esc(o.n)}</b><small>${esc(o.sub)}</small></span><em class="pf ${i.p}">${pfName(i)}</em></header>
  <p class="sc-say">${esc(v.t||(o.v==="sop"?"運営視点で配信しています":`${o.n} が配信しています`))}</p>
  ${open?strEmb(i):`<div class="se-th">${i.th?`<img src="${esc(i.th)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${pfName(i)} で配信中</span></div>`}
- <div class="qk">${i.emb?(open?`<button class="btn w" type="button" data-sclose="${k}">閉じる</button>`:`<button class="btn" type="button" data-sopen="${k}">ここで見る ▶</button>`):`<span class="hint">ここでは再生できないURLです</span>`}<a class="btn w" href="${esc(i.u)}" target="_blank" rel="noopener">${pfName(i)}で開く</a>${isAdmin()||k===myStrKey()?`<button class="btn w" type="button" data-sdel="${k}">削除</button>`:""}</div></article>`};
+ <div class="qk">${i.emb?(k===curMain?`<span class="smw-on">▶ 大きい窓で表示中</span>`:`<button class="btn" type="button" data-smain="${k}">大きい窓で見る ▶</button>`):`<span class="hint">ここでは再生できないURLです</span>`}<a class="btn w" href="${esc(i.u)}" target="_blank" rel="noopener">${pfName(i)}で開く</a>${isAdmin()||k===myStrKey()?`<button class="btn w" type="button" data-sdel="${k}">削除</button>`:""}</div></article>`};
 const spubBox=()=>isAdmin()?`<div class="pubbox ${S.spub?"on":""}"><span><b>配信ページ：${S.spub?"公開中":"非公開"}</b><small>${S.spub?"全員が配信を見られます。アイコンに「配信中」が表示されています":"いまは運営と、登録した本人だけが見られます。公開すると全員に見えます"}</small></span><button class="btn ${S.spub?"w":""}" type="button" data-spub="${S.spub?0:1}">${S.spub?"非公開に戻す":"配信を公開する"}</button></div>`:(S.spub?"":`<div class="pubbox"><span><b>配信はまだ公開されていません</b><small>運営が公開すると、運営視点・個人視点の配信が見られるようになります。自分の配信URLは今のうちに登録できます（公開まで自分と運営だけが見られます）</small></span></div>`);
 const whoPick=(sel)=>{const it=(k,img,n)=>`<label class="wp ${S.str[k]?"has":""}"><input type="radio" name="k" value="${k}" ${sel===k?"checked":""} required><span class="wpi">${img}${S.str[k]?`<span class="onair"><i></i>配信中</span>`:""}</span><b>${esc(n)}</b></label>`;
  return `<div class="wpg"><p class="wph sop">運営視点</p><div class="wpr">${it("off",offIcon,"公式配信")}${STF.map((f,i)=>it("st_"+i,stImg("st_"+i),f.n)).join("")}</div>
  <p class="wph sme">個人視点</p>${T.map(t=>`<div class="wpt" style="--c:${t.c}"><small>${esc(sn(t))}</small><div class="wpr">${t.mem.map((n,j)=>it(t.id+"_"+j,im(n),lab(t,n))).join("")}</div></div>`).join("")}</div>`};
-const renderStream=()=>{const el=$("strm");const sig=JSON.stringify([S.str,S.spub,me&&me.kind,me&&me.name,[...strOpen]]);if(sig===strSig&&el.innerHTML)return;strSig=sig;
+const renderStream=()=>{const el=$("strm");const sig=JSON.stringify([S.str,S.spub,me&&me.kind,me&&me.name,[...strOpen],stMain]);if(sig===strSig&&el.innerHTML)return;strSig=sig;
  const vis=k=>strShown(k)&&strInfo(S.str[k].u);
  const off=vis("off")?S.str.off:null,oi=off&&strInfo(off.u);const mk=myStrKey();
  const ops=STF.map((f,i)=>"st_"+i).filter(vis);
  const mes=Object.keys(S.str).filter(k=>pByKey(k)&&vis(k)).sort((a,b)=>S.str[b].at-S.str[a].at);
  const form=isAdmin()?`<form id="sform" class="sform"><b>配信を登録する（運営）</b><small>だれの視点かをアイコンから選んでください。「配信中」が付いている人は登録ずみです（選ぶとURLが入ります）。</small><div class="wpbox">${whoPick("")}</div><label>配信ページのURL<input name="u" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=… / https://www.twitch.tv/…" required></label><label>ひとこと（なくてもOK）<input name="t" maxlength="40" placeholder="例：〇〇チーム視点で配信中"></label><button class="btn" type="submit">登録する</button><p class="hint" id="serr"></p></form>`
   :mk?(()=>{const P=pByKey(mk);return `<form id="sform" class="sform" data-k="${mk}"><b>自分の配信を登録する（個人視点）</b><div class="wpme" style="--c:${P.t.c}"><span class="wpi">${im(P.n)}${S.str[mk]?`<span class="onair"><i></i>配信中</span>`:""}</span><span><b>${esc(lab(P.t,P.n))}</b><small>${esc(sn(P.t))}・個人視点</small></span></div><small>YouTubeは配信ページのURL（watch?v=… や youtube.com/live/…）、Twitchはチャンネルのページ（twitch.tv/名前）を貼ってください。</small><label>配信ページのURL<input name="u" type="url" inputmode="url" value="${S.str[mk]?esc(S.str[mk].u):""}" placeholder="https://www.youtube.com/live/… / https://www.twitch.tv/…" required></label><label>ひとこと（なくてもOK）<input name="t" maxlength="40" value="${S.str[mk]?esc(S.str[mk].t):""}" placeholder="例：〇〇視点で配信してます"></label><div class="qk"><button class="btn" type="submit">${S.str[mk]?"更新する":"登録する"}</button>${S.str[mk]?`<button class="btn w" type="button" data-sdel="${mk}">削除</button>`:""}</div><p class="hint" id="serr"></p></form>`})():"";
- const opSec=`<section class="soff"><header><span class="sx-k">OFFICIAL</span><b>運営視点</b><small>${off?esc(off.t||"公式配信"):(S.spub||isAdmin()?"公式配信のURLが決まったらここに表示されます":"公開までお待ちください")}</small></header>${oi?`${oi.emb?strEmb(oi,true):""}<div class="qk"><a class="btn" href="${esc(oi.u)}" target="_blank" rel="noopener">${pfName(oi)}で開く</a>${isAdmin()?`<button class="btn w" type="button" data-sdel="off">削除</button>`:""}</div>`:""}${ops.length?`<div class="sgrid sop">${ops.map(strCard).join("")}</div>`:""}</section>`;
+ const all=[...(off?["off"]:[]),...ops,...mes].filter(k=>{const i=strInfo(S.str[k].u);return i&&i.emb});
+ const mk2=all.includes(stMain)?stMain:(all[0]||"");curMain=mk2;
+ const mv=mk2?S.str[mk2]:null,mi=mv&&strInfo(mv.u),mo=mk2?strOwner(mk2):null;
+ const mainSec=`<section class="soff smw"><header><span class="sx-k">${mk2?"NOW WATCHING":"OFFICIAL"}</span><b>${mo?esc(mo.n):"運営視点"}</b><small>${mo?esc(mv.t||mo.sub):(S.spub||isAdmin()?"配信のURLが登録されるとここに大きく表示されます":"公開までお待ちください")}</small></header>${mi?`${strEmb(mi,true)}<div class="qk"><a class="btn" href="${esc(mi.u)}" target="_blank" rel="noopener">${pfName(mi)}で開く</a></div><p class="hint smw-h">下の一覧の「大きい窓で見る」を押すと、見たい配信に切り替えられます</p>`:""}</section>`;
+ const opSec=`${mainSec}${off||ops.length?`<p class="lbl" style="margin-top:22px">運営視点 <small>${(off?1:0)+ops.length}件</small></p><div class="sgrid sop">${[...(off?["off"]:[]),...ops].map(strCard).join("")}</div>`:""}`;
  el.innerHTML=`${spubBox()}${opSec}${form}<p class="lbl" style="margin-top:22px">個人視点 <small>${mes.length}件</small></p>${mes.length?`<div class="sgrid">${mes.map(strCard).join("")}</div>`:`<div class="ok">${S.spub||isAdmin()?"まだ登録された配信はありません":"運営が公開すると見られます"}</div>`}`};
 document.addEventListener("change",e=>{const r=e.target;if(r.name!=="k"||!r.closest("#sform"))return;const f=r.form,v=S.str[r.value];f.elements.u.value=v?v.u:"";f.elements.t.value=v?v.t:""});
 document.addEventListener("submit",async e=>{if(e.target.id!=="sform")return;e.preventDefault();const f=e.target;const k=isAdmin()?(f.elements.k&&f.elements.k.value):f.dataset.k;const er=$("serr");if(!k){if(er)er.textContent="だれの視点かを選んでください";return}if(!(isAdmin()||k===myStrKey()))return;
  const v=validStr(k,{u:f.elements.u.value,t:(f.elements.t.value||"").trim(),at:Date.now()});if(!v){if(er)er.textContent="YouTubeかTwitchの配信ページのURLを入れてください";return}
  strSig="";await save([["str",k,v]],"配信を登録しました","#5fe08a")});
-document.addEventListener("click",async e=>{const o=e.target.closest("[data-sopen]");if(o){strOpen.add(o.dataset.sopen);strSig="";renderStream();return}
+document.addEventListener("click",async e=>{const sm=e.target.closest("[data-smain]");if(sm){stMain=sm.dataset.smain;try{localStorage.setItem("hs-stmain",stMain)}catch(x){}strSig="";renderStream();const w=document.querySelector(".smw");if(w)w.scrollIntoView({behavior:"smooth",block:"start"});return}
+ const o=e.target.closest("[data-sopen]");if(o){strOpen.add(o.dataset.sopen);strSig="";renderStream();return}
  const c=e.target.closest("[data-sclose]");if(c){strOpen.delete(c.dataset.sclose);strSig="";renderStream();return}
  const sp=e.target.closest("[data-spub]");if(sp&&isAdmin()){strSig="";await save([["spub",null,sp.dataset.spub==="1"]],sp.dataset.spub==="1"?"配信を全員に公開しました":"配信を非公開に戻しました",sp.dataset.spub==="1"?"#5fe08a":undefined);return}
  const d=e.target.closest("[data-sdel]");if(d){const k=d.dataset.sdel;if(!(isAdmin()||k===myStrKey()))return;if(d.dataset.arm!=="1"){d.dataset.arm="1";d.textContent="もう一度押すと削除";return}strOpen.delete(k);strSig="";await save([["str",k,null]],"配信を削除しました")}});
@@ -2051,7 +2060,7 @@ const renderCheer=()=>{const el=$("chm");const f=$("chform");const dr=f?{k:(f.el
  const form=canCheer()?`<form id="chform" class="sform chform"><b>${mine?"応援を変更する":"応援する選手を選ぶ"}</b><small>応援できるのは1人だけです（あとから何度でも変更できます）。${myStrKey()?"自分は選べません。":""}</small>${mine?`<div class="chnow">いま応援中：<a href="#${phash(mine.k)}">${esc(lab(pByKey(mine.k).t,pByKey(mine.k).n))}</a></div>`:""}${pick}<label>ニックネーム（なくてもOK）<input name="n" maxlength="12" placeholder="例：ひよこ" value="${esc(dr?dr.n:(mine?mine.n:""))}"></label><label>応援メッセージ（なくてもOK・100文字まで）<textarea name="m" maxlength="100" rows="3" placeholder="例：決勝で大暴れしてください！">${esc(dr?dr.m:(mine?mine.m:""))}</textarea></label><div class="qk"><button class="btn" type="submit">${mine?"変更する":"応援する ♥"}</button>${mine?`<button class="btn w" type="button" data-chcancel>応援をやめる</button>`:""}</div><p class="hint" id="cherr"></p></form>`
   :`<div class="pubbox"><span><b>${isAdmin()?"観戦の人の応援が集まります":"応援は観戦の人ができます"}</b><small>${isAdmin()?"よくないメッセージは「削除」で消せます":"観戦で入室した人が、選手を1人選んで応援とメッセージを送れます"}</small></span></div>`;
  const r=chRank(),ms=chMsgs();
- el.innerHTML=`${chTop()}${form}<p class="lbl" style="margin-top:22px">注目ポイント <small>応援${Object.keys(S.ch).length}人＋選手・運営の注目選手</small></p>${r.length?`<ol class="chrk">${r.map(([k,c])=>{const P=pByKey(k),mx=r[0][1];return `<li><a href="#${phash(k)}" style="--c:${P.t.c}">${im(P.n)}<b>${esc(lab(P.t,P.n))}</b><span class="bar"><i style="width:${Math.round(c/mx*100)}%"></i><small>${esc(ptsTxt(chPts(k)))}</small></span><em>★${c}</em></a></li>`}).join("")}</ol>`:`<div class="ok">まだ応援はありません</div>`}
+ el.innerHTML=`${chTop()}${form}<p class="lbl" style="margin-top:22px">注目ポイント <small>応援${Object.keys(S.ch).length}人＋選手・運営の注目選手</small></p>${r.length?`<ol class="chrk">${r.map(([k,c])=>{const P=pByKey(k),mx=r[0][1];return `<li><a href="#${phash(k)}" style="--c:${P.t.c}">${im(P.n)}<b>${esc(lab(P.t,P.n))}</b><span class="chbar"><i style="width:${Math.round(c/mx*100)}%"></i><small>${esc(ptsTxt(chPts(k)))}</small></span><em>★${c}</em></a></li>`}).join("")}</ol>`:`<div class="ok">まだ応援はありません</div>`}
  <p class="lbl" style="margin-top:22px">応援メッセージ <small>${ms.length}件</small></p>${ms.length?`<ul class="chml">${ms.map(x=>chMsgHTML(x,true)).join("")}</ul>`:`<div class="ok">まだメッセージはありません</div>`}`};
 document.addEventListener("submit",async e=>{if(e.target.id!=="chform")return;e.preventDefault();if(!canCheer())return;const f=e.target,er=$("cherr");const k=f.elements.k&&f.elements.k.value;if(!k){if(er)er.textContent="応援する選手を選んでください";return}if(k===myStrKey()){if(er)er.textContent="自分は応援できません";return}
  const v=validCh(DEV,{k,n:f.elements.n.value,m:f.elements.m.value,at:Date.now()});if(!v)return;chSel="";chSig="";if(f.elements.k)[...f.querySelectorAll("input[name=k]")].forEach(x=>x.checked=false);f.elements.n.value="";f.elements.m.value="";
