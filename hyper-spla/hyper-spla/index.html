@@ -635,19 +635,14 @@ button{font:inherit;color:inherit}
 .jn-all{font-size:13px;color:#2e9e4f;font-weight:800}
 .jn-help{font-size:12px;color:#999;margin:9px 0 0;line-height:1.6}
 </style><style>
-.appadm{margin-top:14px;border:2px solid #f5c542;border-radius:14px;background:linear-gradient(135deg,#1a1630,#241d44);color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.appadm-h{display:flex;align-items:center;gap:12px}
-.appadm-ic img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #f5c542;box-shadow:0 0 14px rgba(245,197,66,.5);background:#fff;display:block}
-.appadm-t{line-height:1.3}
-.appadm-k{font-size:10px;font-weight:900;letter-spacing:.14em;color:#f5c542}
-.appadm-t b{display:block;font-size:18px;font-weight:900}
-.appadm-t small{font-size:12px;opacity:.85;font-weight:700}
-.appadm-man{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.appadm-lbl{font-size:12px;font-weight:800;opacity:.8}
-.appadm-btns{display:flex;gap:8px;flex-wrap:wrap}
-.appadm-b{font-size:13px}
-.appadm-note{opacity:.75;font-weight:700}
-@media(max-width:560px){.appadm-man{margin-left:0;width:100%}}
+.stsec .stgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:680px){.stsec .stgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stc-adm{border:2px solid #f5c542;background:linear-gradient(135deg,rgba(245,197,66,.12),rgba(255,79,163,.08));box-shadow:0 0 0 1px rgba(245,197,66,.4) inset}
+.stc-admk{font-size:10px;font-weight:900;letter-spacing:.14em;color:#f5c542;margin-top:2px}
+.stc-admr{font-size:12px;font-weight:700;opacity:.85;text-align:center;line-height:1.35}
+.adm-mans{display:flex;flex-direction:column;gap:6px;width:100%;max-width:200px;padding:0 6px;margin-top:6px}
+.adm-m{font-size:12px;padding:7px 8px}
+.adm-note{font-size:11px;opacity:.7;text-align:center;line-height:1.5;padding:0 8px;margin-top:4px}
 </style></head>
 <body>
 <svg id="bgsp" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></svg>
@@ -1901,8 +1896,8 @@ const RLC={"実況":"r1","スーパーアシスタント":"r2","デザイン":"r
 const roleB=(r,big)=>`<span class="rlg ${RLC[r]||""} ${big?"big":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${RLI[r]||""}</svg><span><small>STAFF</small>${esc(r)}</span></span>`;
 const roles=(f,big)=>`<span class="rlgs">${f.r.map(r=>roleB(r,big)).join("")}</span>`;
 const favBy=k=>{const who=STF.map((f,i)=>({f,k:"st_"+i})).filter(x=>(S.prof[x.k]||{}).fav===k);return who.length?`<div class="favby">${who.map(x=>`<a href="#${phash(x.k)}"><i>★</i>運営 <b>${esc(x.f.n)}</b>（${esc(x.f.r[0])}）の注目選手</a>`).join("")}</div>`:""};
-const MANS=[["member","メンバー編","manual_member.pdf"],["leader","リーダー編","manual_leader.pdf"],["admin","運営編","manual_admin.pdf"]];const manFor=k=>{const lv={member:1,leader:2,admin:3}[k]||0;return MANS.filter((m,i)=>i<lv)};const appAdmSec=()=>{const mans=manFor(me&&me.kind);return `<div class="appadm"><div class="appadm-h"><span class="appadm-ic"><img src="img/p13.webp" alt="" onerror="this.remove()"></span><div class="appadm-t"><span class="appadm-k">APP ADMIN</span><b>ベビースター</b><small>アプリ管理者 兼 作成者</small></div></div>${mans.length?`<div class="appadm-man"><span class="appadm-lbl">マニュアル</span><div class="appadm-btns">${mans.map(([,label,url])=>`<a class="btn w appadm-b" href="${url}" target="_blank" rel="noopener">📄 ${label}</a>`).join("")}</div></div>`:`<div class="appadm-man"><small class="appadm-note">マニュアルはメンバー・リーダー・運営で入室すると見られます</small></div>`}</div>`};
-const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profRaw(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}${stIntro(k)?`<i class="stc-cc">「${esc(stIntro(k).cc)}」</i>`:""}<small>${fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"}</small></a>`}).join("")}</div>${appAdmSec()}</section>`;
+const MANS=[["member","メンバー編","manual_member.pdf"],["leader","リーダー編","manual_leader.pdf"],["admin","運営編","manual_admin.pdf"]];const manFor=k=>{const lv={member:1,leader:2,admin:3}[k]||0;return MANS.filter((m,i)=>i<lv)};const appAdmCard=()=>{const mans=manFor(me&&me.kind);return `<div class="stc stc-adm"><span class="sfp"><span class="sfph"><b>APP</b><small>ベビースター</small></span><img src="img/p13.webp" alt="" onerror="this.remove()"></span><span class="stc-admk">APP ADMIN</span><span class="stc-n">ベビースター</span><span class="stc-admr">アプリ管理者 兼 作成者</span>${mans.length?`<div class="adm-mans">${mans.map(([,label,url])=>`<a class="btn w adm-m" href="${url}" target="_blank" rel="noopener">📄 ${label}</a>`).join("")}</div>`:`<small class="adm-note">マニュアルはメンバー・リーダー・運営で入室すると見られます</small>`}</div>`};
+const stfSec=()=>`<section class="stsec"><header><span class="stsec-k">OFFICIAL STAFF</span><span class="tn">運営スタッフ</span><small>当日の大会と配信を支えるメンバー</small></header><div class="stgrid">${STF.map((f,i)=>{const k="st_"+i,pf=profRaw(k),fv=pByKey(pf.fav);return `<a class="stc" href="#${phash(k)}">${onAir(k)}${stImg(k)}<span class="stc-n">${esc(f.n)}</span>${roles(f)}${stIntro(k)?`<i class="stc-cc">「${esc(stIntro(k).cc)}」</i>`:""}<small>${fv?`注目：${esc(lab(fv.t,fv.n))}`:"注目選手：まだ"}</small></a>`}).join("")}${appAdmCard()}</div></section>`;
 const renderStaff=k=>{const box=$("pf"),f=stfOf(k),i=+k.slice(3),ed=profEdit&&isAdmin();
  const pf=ed&&pfRestore&&pfRestore.k===k?{...profRaw(k),...pfRestore}:profRaw(k);const fv=pByKey(pf.fav);
  const hero=`<div class="sx"><div class="sx-rays" aria-hidden="true"></div><div class="sx-spark" aria-hidden="true">${"<i></i>".repeat(14)}</div>
